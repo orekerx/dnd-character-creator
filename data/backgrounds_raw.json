@@ -1,0 +1,2242 @@
+[
+ {
+  "id": 932,
+  "slug": "aberrant-heir",
+  "name": "Аберрантный наследник",
+  "en": "Aberrant Heir",
+  "source": "Eberron: Forge of the Artificer",
+  "abilities": [
+   "str",
+   "con",
+   "cha"
+  ],
+  "feat": {
+   "id": 439,
+   "name": "Аберрантная метка",
+   "html": "<a data-feat=\"439\">Аберрантная метка</a>"
+  },
+  "skills": [
+   "intimidation",
+   "history"
+  ],
+  "tools": {
+   "text": "Набор для грима",
+   "html": "<a href=\"https://next.dnd.su/equipment/14369-disguise-kit\" target=\"_blank\" rel=\"noopener\">Набор для грима</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Кинжал, Набор для грима, Костюм, Дорожная одежда, 16 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/4-dagger\" target=\"_blank\" rel=\"noopener\">Кинжал</a>, <a href=\"https://next.dnd.su/equipment/14369-disguise-kit\" target=\"_blank\" rel=\"noopener\">Набор для грима</a>, <a href=\"https://next.dnd.su/equipment/227-costume\" target=\"_blank\" rel=\"noopener\">Костюм</a>, <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a>, 16 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/4-dagger\" data-name=\"Кинжал [Dagger]\">Кинжал</a>, <a href=\"/equipment/14369-disguise-kit\" data-name=\"Набор для грима [Disguise Kit]\">Набор для грима</a>, <a href=\"/equipment/227-costume\" data-name=\"Костюм [Costume]\">Костюм</a>, <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler\" s=\"\" clothes]'=\"\">Дорожная одежда</a>, 16 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Ваша аберрантная драконья метка с самого проявления делала жизнь непростой. Возможно, большую часть жизни вам удавалось успешно её скрывать или избегать лишнего внимания — а возможно, вы сталкивались с подозрениями, страхом, а то и с открытой враждебностью одного или нескольких домов с драконьими метками. Вы могли связаться с домом Тарканан, преступной организацией, названной в честь одного из самых печально известных лидеров обладателей аберрантных меток во время Войны Метки двадцать пять веков назад; или же вы пытаетесь найти собственный путь в мире, полагаясь на смекалку и силу своей метки.</p>",
+  "other": {}
+ },
+ {
+  "id": 954,
+  "slug": "agent-of-the-ninth-quill",
+  "name": "Агент Девятого пера",
+  "en": "Agent of the Ninth Quill",
+  "source": "Arcana Unleashed",
+  "abilities": [
+   "dex",
+   "int",
+   "cha"
+  ],
+  "feat": {
+   "id": 511,
+   "name": "Мистический лазутчик",
+   "html": "<a data-feat=\"511\">Мистический лазутчик</a>"
+  },
+  "skills": [
+   "sleightOfHand",
+   "arcana"
+  ],
+  "tools": {
+   "text": "Воровские инструменты",
+   "html": "<a href=\"https://next.dnd.su/equipment/14379-thieves-tools\" target=\"_blank\" rel=\"noopener\">Воровские инструменты</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Кинжал, Лёгкий молот, Воровские инструменты, Железные шипы, Верёвка, Дорожная одежда, 17 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/4-dagger\" target=\"_blank\" rel=\"noopener\">Кинжал</a>, <a href=\"https://next.dnd.su/equipment/6-light-hammer\" target=\"_blank\" rel=\"noopener\">Лёгкий молот</a>, <a href=\"https://next.dnd.su/equipment/14379-thieves-tools\" target=\"_blank\" rel=\"noopener\">Воровские инструменты</a>, <a href=\"https://next.dnd.su/equipment/266-iron-spikes\" target=\"_blank\" rel=\"noopener\">Железные шипы</a>, <a href=\"https://next.dnd.su/equipment/262-rope\" target=\"_blank\" rel=\"noopener\">Верёвка</a>, <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a>, 17 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/4-dagger\" data-name=\"Кинжал [Dagger]\">Кинжал</a>, <a href=\"/equipment/6-light-hammer\" data-name=\"Лёгкий молот [Light Hammer]\">Лёгкий молот</a>, <a href=\"/equipment/14379-thieves-tools\" data-name=\"Воровские инструменты [Thieves’ Tools]\">Воровские инструменты</a>, <a href=\"/equipment/266-iron-spikes\" data-name=\"Железные шипы [Iron Spikes]\">Железные шипы</a>, <a href=\"/equipment/262-rope\" data-name=\"Верёвка [Rope]\">Верёвка</a>, <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler\">Дорожная одежда</a>, 17 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Ваш острый ум и отточенные навыки проникновения привели вас в ряды Девятой иглы, организации воров, шпионов и саботажников, крадущих у других магические реликвии и знания. Авантюры, в которые вы ввязались для них — от кражи магических предметов до подрыва деятельности целых групп магов — позволили вам ещё лучше развить ваши ловкость и магические уловки.</p>",
+  "other": {}
+ },
+ {
+  "id": 934,
+  "slug": "house-agent",
+  "name": "Агент дома",
+  "en": "House Agent",
+  "source": "Eberron: Forge of the Artificer",
+  "abilities": [
+   "str",
+   "int",
+   "cha"
+  ],
+  "feat": {
+   "id": 313,
+   "name": "Везучий",
+   "html": "<a data-feat=\"313\">Везучий</a>"
+  },
+  "skills": [
+   "investigation",
+   "persuasion"
+  ],
+  "tools": {
+   "text": "Ремесленные инструменты",
+   "html": "<a href=\"https://next.dnd.su/equipment/?type=13\" target=\"_blank\" rel=\"noopener\">Ремесленные инструменты</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Ремесленные инструменты (выбранные выше), Отличная одежда, 20 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) Ремесленные инструменты (выбранные выше), <a href=\"https://next.dnd.su/equipment/224-fine-clothes\" target=\"_blank\" rel=\"noopener\">Отличная одежда</a>, 20 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) Ремесленные инструменты (выбранные выше), <a href=\"/equipment/224-fine-clothes\" data-name=\"Отличная одежда [Fine Clothes]\">Отличная одежда</a>, 20 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Вы связаны с одним из домов с драконьими метками, но у вас (пока) драконья метка не проявилась. Вы можете быть членом семьи по рождению или сотрудником дома, не связанным с ним родством. Вы зарабатывали на жизнь, выполняя дела дома, служа руками, ногами и глазами верхушки дома в большом мире. В доме, которому вы служите, у вас может быть много старых друзей, наставников и соперников, а в других домах — союзники или враги.</p>",
+  "other": {}
+ },
+ {
+  "id": 895,
+  "slug": "entertainer",
+  "name": "Артист",
+  "en": "Entertainer",
+  "source": "Player's Handbook 2024",
+  "abilities": [
+   "str",
+   "dex",
+   "cha"
+  ],
+  "feat": {
+   "id": 315,
+   "name": "Музыкант",
+   "html": "<a data-feat=\"315\">Музыкант</a>"
+  },
+  "skills": [
+   "acrobatics",
+   "performance"
+  ],
+  "tools": {
+   "text": "Музыкальный инструмент",
+   "html": "<a href=\"https://next.dnd.su/equipment/14380-musical-instrument\" target=\"_blank\" rel=\"noopener\">Музыкальный инструмент</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Музыкальный инструмент (выбранный выше), 2 Костюма, Зеркало, Духи, Дорожная одежда, 11 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) Музыкальный инструмент (выбранный выше), 2 Костюма, Зеркало, Духи, Дорожная одежда, 11 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) Музыкальный инструмент (выбранный выше), 2 Костюма, Зеркало, Духи, Дорожная одежда, 11 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Вы провели большую часть своей юности следуя за бродячими ярмарками и карнавалами, иногда работая на музыкантов и акробатов в обмен на уроки. Возможно, вы научились ходить по канату, играть на лютне в особом стиле или декламировать стихи с безупречной дикцией. По сей день вы наслаждаетесь аплодисментами и стремитесь на сцену.</p>",
+  "other": {}
+ },
+ {
+  "id": 913,
+  "slug": "harper",
+  "name": "Арфист",
+  "en": "Harper",
+  "source": "Forgotten Realms: Heroes of Faerun",
+  "abilities": [
+   "dex",
+   "int",
+   "cha"
+  ],
+  "feat": {
+   "id": 387,
+   "name": "Агент Арфистов",
+   "html": "<a data-feat=\"387\">Агент Арфистов</a>"
+  },
+  "skills": [
+   "performance",
+   "sleightOfHand"
+  ],
+  "tools": {
+   "text": "Набор для грима",
+   "html": "<a href=\"https://next.dnd.su/equipment/14369-disguise-kit\" target=\"_blank\" rel=\"noopener\">Набор для грима</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Набор для грима, Спальник, Костюм, Крюк-кошка, Верёвка, Дорожная одежда и 14 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/14369-disguise-kit\" target=\"_blank\" rel=\"noopener\">Набор для грима</a>, <a href=\"https://next.dnd.su/equipment/210-bedroll\" target=\"_blank\" rel=\"noopener\">Спальник</a>, <a href=\"https://next.dnd.su/equipment/227-costume\" target=\"_blank\" rel=\"noopener\">Костюм</a>, <a href=\"https://next.dnd.su/equipment/231-grappling-hook\" target=\"_blank\" rel=\"noopener\">Крюк-кошка</a>, <a href=\"https://next.dnd.su/equipment/262-rope\" target=\"_blank\" rel=\"noopener\">Верёвка</a>, <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a> и 14 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/14369-disguise-kit\" data-name=\"Набор для грима [Disguise Kit]\">Набор для грима</a>, <a href=\"/equipment/210-bedroll\" data-name=\"Спальник [Bedroll]\">Спальник</a>, <a href=\"/equipment/227-costume\" data-name=\"Костюм [Costume]\">Костюм</a>, <a href=\"/equipment/231-grappling-hook\" data-name=\"Крюк-кошка [Grappling Hook]\">Крюк-кошка</a>, <a href=\"/equipment/262-rope\" data-name=\"Верёвка [Rope]\">Верёвка</a>, <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler's Clothes]\">Дорожная одежда</a> и 14 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Вы приняли предложение присоединиться к Арфистам и принесли обет соблюдать кодекс Арфистов и работать во имя всеобщего блага. Как и каждый Арфист, вы понимаете, как ценна командная работа, а когда стоит отправиться на задание в одиночку. Ветераны Арфистов раскрыли вам секреты ордена: магические мелодии, тайные пароли, хитрые движения рук — и как использовать эти знания в борьбе с силами зла.</p>",
+  "other": {}
+ },
+ {
+  "id": 933,
+  "slug": "archaeologist",
+  "name": "Археолог",
+  "en": "Archaeologist",
+  "source": "Eberron: Forge of the Artificer",
+  "abilities": [
+   "dex",
+   "int",
+   "wis"
+  ],
+  "feat": {
+   "id": 317,
+   "name": "Одарённый",
+   "html": "<a data-feat=\"317\">Одарённый</a>"
+  },
+  "skills": [
+   "survival",
+   "history"
+  ],
+  "tools": {
+   "text": "Инструменты картографа",
+   "html": "<a href=\"https://next.dnd.su/equipment/14355-cartographers-tools\" target=\"_blank\" rel=\"noopener\">Инструменты картографа</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Инструменты картографа, Направленный фонарь, Карта, Тубус для карт и свитков, Лопата, Палатка, Дорожная одежда, 17 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/14355-cartographers-tools\" target=\"_blank\" rel=\"noopener\">Инструменты картографа</a>, <a href=\"https://next.dnd.su/equipment/241-bullseye-lantern\" target=\"_blank\" rel=\"noopener\">Направленный фонарь</a>, <a href=\"https://next.dnd.su/equipment/246-map\" target=\"_blank\" rel=\"noopener\">Карта</a>, <a href=\"https://next.dnd.su/equipment/220-map-or-scroll-case\" target=\"_blank\" rel=\"noopener\">Тубус для карт и свитков</a>, <a href=\"https://next.dnd.su/equipment/264-shovel\" target=\"_blank\" rel=\"noopener\">Лопата</a>, <a href=\"https://next.dnd.su/equipment/269-tent\" target=\"_blank\" rel=\"noopener\">Палатка</a>, <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a>, 17 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/14355-cartographers-tools\" data-name=\"Инструменты картографа [Cartographer’s Tools]\">Инструменты картографа</a>, <a href=\"/equipment/241-bullseye-lantern\" data-name=\"Направленный фонарь [Bullseye Lantern]\">Направленный фонарь</a>, <a href=\"/equipment/246-map\" data-name=\"Карта [Map]\">Карта</a>, <a href=\"/equipment/220-map-or-scroll-case\" data-name=\"Тубус для карт и свитков [Map or Scroll Case]\">Тубус для карт и свитков</a>, <a href=\"/equipment/264-shovel\" data-name=\"Лопата [Shovel]\">Лопата</a>, <a href=\"/equipment/269-tent\" data-name=\"Палатка [Tent]\">Палатка</a>, <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler\" s=\"\" clothes]'=\"\">Дорожная одежда</a>, 17 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Вы посвятили жизнь изучению утраченных и павших культур прошлого: посещали руины, расшифровывали письменные источники и исследовали уцелевшие шедевры. Возможно, вы учились в Университете Моргрейва или похожем учреждении, сочетая библиотечные занятия с полевой работой среди древних руин в отдалённых местах. Некоторые археологи разграбляют сокровища прошлого в погоне за богатством или славой, но большинство считает своим призванием учиться у прошлого. Как бы то ни было, археологи Эберрона сочетают качества учёных историков с хваткой охотников за сокровищами.</p>",
+  "other": {}
+ },
+ {
+  "id": 906,
+  "slug": "wayfarer",
+  "name": "Бродяга",
+  "en": "Wayfarer",
+  "source": "Player's Handbook 2024",
+  "abilities": [
+   "dex",
+   "wis",
+   "cha"
+  ],
+  "feat": {
+   "id": 313,
+   "name": "Везучий",
+   "html": "<a data-feat=\"313\">Везучий</a>"
+  },
+  "skills": [
+   "insight",
+   "stealth"
+  ],
+  "tools": {
+   "text": "Воровские инструменты",
+   "html": "<a href=\"https://next.dnd.su/equipment/14379-thieves-tools\" target=\"_blank\" rel=\"noopener\">Воровские инструменты</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) 2 Кинжала, Воровские инструменты, Игровой набор (любой), Спальник, 2 Кошеля, Дорожная одежда, 16 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) 2 <a href=\"https://next.dnd.su/equipment/4-dagger\" target=\"_blank\" rel=\"noopener\">Кинжала</a>, <a href=\"https://next.dnd.su/equipment/14379-thieves-tools\" target=\"_blank\" rel=\"noopener\">Воровские инструменты</a>, <a href=\"https://next.dnd.su/equipment/14371-gaming-set\" target=\"_blank\" rel=\"noopener\">Игровой набор</a> (любой), <a href=\"https://next.dnd.su/equipment/210-bedroll\" target=\"_blank\" rel=\"noopener\">Спальник</a>, 2 <a href=\"https://next.dnd.su/equipment/257-pouch\" target=\"_blank\" rel=\"noopener\">Кошеля</a>, <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a>, 16 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) 2 <a href=\"/equipment/4-dagger\" data-name=\"Кинжал [Dagger]\">Кинжала</a>, <a href=\"/equipment/14379-thieves-tools\" data-name=\"Воровские инструменты [Thieves’ Tools]\">Воровские инструменты</a>, <a href=\"/equipment/14371-gaming-set\" data-name=\"Игровой набор [Gaming Set]\">Игровой набор</a> (любой), <a href=\"/equipment/210-bedroll\" data-name=\"Спальник [Bedroll]\">Спальник</a>, 2 <a href=\"/equipment/257-pouch\" data-name=\"Кошель [Pouch]\">Кошеля</a>, <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler's Clothes]\">Дорожная одежда</a>, 16 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Вы выросли на улицах в окружении таких же злосчастных отбросов общества; с кем-то из них вы дружили, с кем-то соперничали. Вы спали, где придётся, перебиваясь подработками. Временами, когда голод становился невыносимым, вы прибегали к воровству. Тем не менее, вы никогда не теряли своей гордости и не оставляли надежды. Судьба ещё может вам улыбнуться.</p>",
+  "other": {}
+ },
+ {
+  "id": 916,
+  "slug": "lords-alliance-vassal",
+  "name": "Вассал Альянса лордов",
+  "en": "Lords’ Alliance Vassal",
+  "source": "Forgotten Realms: Heroes of Faerun",
+  "abilities": [
+   "str",
+   "int",
+   "cha"
+  ],
+  "feat": {
+   "id": 388,
+   "name": "Агент Альянса лордов",
+   "html": "<a data-feat=\"388\">Агент Альянса лордов</a>"
+  },
+  "skills": [
+   "insight",
+   "persuasion"
+  ],
+  "tools": {
+   "text": "Инструменты каллиграфа",
+   "html": "<a href=\"https://next.dnd.su/equipment/14353-calligraphers-supplies\" target=\"_blank\" rel=\"noopener\">Инструменты каллиграфа</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) 2 Метательных копья, Инструменты каллиграфа, Отличная одежда, Чернила, 5 Писчих перьев, 9 листов Пергамента и 13 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) 2 <a href=\"https://next.dnd.su/equipment/7-javelin\" target=\"_blank\" rel=\"noopener\">Метательных копья</a>, <a href=\"https://next.dnd.su/equipment/14353-calligraphers-supplies\" target=\"_blank\" rel=\"noopener\">Инструменты каллиграфа</a>, <a href=\"https://next.dnd.su/equipment/224-fine-clothes\" target=\"_blank\" rel=\"noopener\">Отличная одежда</a>, <a href=\"https://next.dnd.su/equipment/236-ink\" target=\"_blank\" rel=\"noopener\">Чернила</a>, 5 <a href=\"https://next.dnd.su/equipment/237-ink-pen\" target=\"_blank\" rel=\"noopener\">Писчих перьев</a>, 9 листов <a href=\"https://next.dnd.su/equipment/251-parchment\" target=\"_blank\" rel=\"noopener\">Пергамента</a> и 13 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) 2 <a href=\"/equipment/7-javelin\" data-name=\"Метательное копьё [Javelin]\" data-dis=\"5\" data-acc=\"30\" data-pos=\"0\">Метательных копья</a>, <a href=\"/equipment/14353-calligraphers-supplies\" data-name=\"Инструменты каллиграфа [Calligrapher’s Supplies]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Инструменты каллиграфа</a>, <a href=\"/equipment/224-fine-clothes\" data-name=\"Отличная одежда [Fine Clothes]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Отличная одежда</a>, <a href=\"/equipment/236-ink\" data-name=\"Чернила [Ink]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Чернила</a>, 5 <a href=\"/equipment/237-ink-pen\" data-name=\"Писчее перо [Ink Pen]\" data-dis=\"8\" data-acc=\"62\" data-pos=\"false\">Писчих перьев</a>, 9 листов <a href=\"/equipment/251-parchment\" data-name=\"Пергамент [Parchment]\" data-dis=\"2\" data-acc=\"20\" data-pos=\"0\">Пергамента</a> и 13 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Вы принесли клятву верности одному из городов Альянса лордов. Как агент Альянса, вы обязались чтить догматы Альянса и работать над процветанием и безопасностью всего Побережья мечей. Вы поклялись нести честь и славу дому вашего сюзерена, будь то обеспечение безопасности торговых городов для лорда торговли Глубоководья или уничтожение монстров на реке у Даггерфорда. Вас обучали как фехтованию, так и управлению, и клинок ваш так же остёр, как кончик пера.</p>",
+  "other": {}
+ },
+ {
+  "id": 901,
+  "slug": "noble",
+  "name": "Дворянин",
+  "en": "Noble",
+  "source": "Player's Handbook 2024",
+  "abilities": [
+   "str",
+   "int",
+   "cha"
+  ],
+  "feat": {
+   "id": 317,
+   "name": "Одарённый",
+   "html": "<a data-feat=\"317\">Одарённый</a>"
+  },
+  "skills": [
+   "history",
+   "persuasion"
+  ],
+  "tools": {
+   "text": "Игровой набор",
+   "html": "<a href=\"https://next.dnd.su/equipment/14371-gaming-set\" target=\"_blank\" rel=\"noopener\">Игровой набор</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Игровой набор (выбранный выше), Отличная одежда, Духи, 29 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/14371-gaming-set\" target=\"_blank\" rel=\"noopener\">Игровой набор</a> (выбранный выше), <a href=\"https://next.dnd.su/equipment/224-fine-clothes\" target=\"_blank\" rel=\"noopener\">Отличная одежда</a>, <a href=\"https://next.dnd.su/equipment/252-perfume\" target=\"_blank\" rel=\"noopener\">Духи</a>, 29 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/14371-gaming-set\" data-name=\"Игровой набор [Gaming Set]\">Игровой набор</a> (выбранный выше), <a href=\"/equipment/224-fine-clothes\" data-name=\"Отличная одежда [Fine Clothes]\">Отличная одежда</a>, <a href=\"/equipment/252-perfume\" data-name=\"Духи [Perfume]\">Духи</a>, 29 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Вы выросли в замке, окруженные богатством, властью и привилегиями. Ваша семья, из мелких аристократов, позаботилась о том, чтобы вы получили первоклассное образование; часть его вы ценили, часть вызывала у вас негодование. Ваше пребывание в замке, особенно долгие часы наблюдений за своей семьей при дворе, также многому научили вас в вопросах лидерства.</p>",
+  "other": {}
+ },
+ {
+  "id": 959,
+  "slug": "familiar-trainer",
+  "name": "Дрессировщик фамильяров",
+  "en": "Familiar Trainer",
+  "source": "Arcana Unleashed",
+  "abilities": [
+   "con",
+   "int",
+   "wis"
+  ],
+  "feat": {
+   "id": 516,
+   "name": "Друг-фамильяр",
+   "html": "<a data-feat=\"516\">Друг-фамильяр</a>"
+  },
+  "skills": [
+   "animalHandling",
+   "arcana"
+  ],
+  "tools": {
+   "text": "Игровой набор",
+   "html": "<a href=\"https://next.dnd.su/equipment/14371-gaming-set\" target=\"_blank\" rel=\"noopener\">Игровой набор</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Боевой посох, Игровой набор (выбранный выше), Спальник, Колокольчик, Леска, Трутница, Дорожная одежда, Бурдюк, 44 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/1-quarterstaff\" target=\"_blank\" rel=\"noopener\">Боевой посох</a>, <a href=\"https://next.dnd.su/equipment/14371-gaming-set\" target=\"_blank\" rel=\"noopener\">Игровой набор</a> (выбранный выше), <a href=\"https://next.dnd.su/equipment/210-bedroll\" target=\"_blank\" rel=\"noopener\">Спальник</a>, <a href=\"https://next.dnd.su/equipment/211-bell\" target=\"_blank\" rel=\"noopener\">Колокольчик</a>, <a href=\"https://next.dnd.su/equipment/268-string\" target=\"_blank\" rel=\"noopener\">Леска</a>, <a href=\"https://next.dnd.su/equipment/270-tinderbox\" target=\"_blank\" rel=\"noopener\">Трутница</a>, <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a>, <a href=\"https://next.dnd.su/equipment/273-waterskin\" target=\"_blank\" rel=\"noopener\">Бурдюк</a>, 44 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/1-quarterstaff\" data-name=\"Боевой посох [Quarterstaff]\">Боевой посох</a>, <a href=\"/equipment/14371-gaming-set\" data-name=\"Игровой набор [Gaming Set]\">Игровой набор</a> (выбранный выше), <a href=\"/equipment/210-bedroll\" data-name=\"Спальник [Bedroll]\">Спальник</a>, <a href=\"/equipment/211-bell\" data-name=\"Колокольчик [Bell]\">Колокольчик</a>, <a href=\"/equipment/268-string\" data-name=\"Леска [String]\">Леска</a>, <a href=\"/equipment/270-tinderbox\" data-name=\"Трутница [Tinderbox]\">Трутница</a>, <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler\">Дорожная одежда</a>, <a href=\"/equipment/273-waterskin\" data-name=\"Бурдюк [Waterskin]\">Бурдюк</a>, 44 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Магический фамильяр подружился с вами, когда вы были ещё ребёнком, и вы взрослели вместе. Теперь вы не можете представить вашу жизнь без пушистого (пернатого, чешуйчатого или слизистого) друга. Вы научились работать с ним в паре, и когда в приключениях вы сталкиваетесь с трудностями, ваш фамильяр напоминает вам о радостях жизни.</p>",
+  "other": {}
+ },
+ {
+  "id": 912,
+  "slug": "genie-touched",
+  "name": "Затронутый гением",
+  "en": "Genie Touched",
+  "source": "Forgotten Realms: Heroes of Faerun",
+  "abilities": [
+   "dex",
+   "wis",
+   "cha"
+  ],
+  "feat": {
+   "id": 314,
+   "name": "Посвящённый в магию (Волшебник)",
+   "html": "<a data-feat=\"314\">Посвящённый в магию</a> (Волшебник)"
+  },
+  "skills": [
+   "perception",
+   "persuasion"
+  ],
+  "tools": {
+   "text": "Инструменты стеклодува",
+   "html": "<a href=\"https://next.dnd.su/equipment/14359-glassblowers-tools\" target=\"_blank\" rel=\"noopener\">Инструменты стеклодува</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Лёгкий молот, Инструменты стеклодува, Отличная одежда, Лампа, 3 фляги Масла, Бурдюк и 2 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/6-light-hammer\" target=\"_blank\" rel=\"noopener\">Лёгкий молот</a>, <a href=\"https://next.dnd.su/equipment/14359-glassblowers-tools\" target=\"_blank\" rel=\"noopener\">Инструменты стеклодува</a>, <a href=\"https://next.dnd.su/equipment/224-fine-clothes\" target=\"_blank\" rel=\"noopener\">Отличная одежда</a>, <a href=\"https://next.dnd.su/equipment/240-lamp\" target=\"_blank\" rel=\"noopener\">Лампа</a>, 3 фляги <a href=\"https://next.dnd.su/equipment/249-oil\" target=\"_blank\" rel=\"noopener\">Масла</a>, <a href=\"https://next.dnd.su/equipment/273-waterskin\" target=\"_blank\" rel=\"noopener\">Бурдюк</a> и 2 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/6-light-hammer\" data-name=\"Лёгкий молот [Light Hammer]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Лёгкий молот</a>, <a href=\"/equipment/14359-glassblowers-tools\" data-name=\"Инструменты стеклодува [Glassblower’s Tools]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Инструменты стеклодува</a>, <a href=\"/equipment/224-fine-clothes\" data-name=\"Отличная одежда [Fine Clothes]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Отличная одежда</a>, <a href=\"/equipment/240-lamp\" data-name=\"Лампа [Lamp]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Лампа</a>, 3 фляги <a href=\"/equipment/249-oil\" data-name=\"Масло [Oil]\" data-dis=\"1\" data-acc=\"20\" data-pos=\"false\">Масла</a>, <a href=\"/equipment/273-waterskin\" data-name=\"Бурдюк [Waterskin]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Бурдюк</a> и 2 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Гении нынче не правят Калимшаном, но их магию ещё несложно найти в землях вашей родины. Может быть, вы случайно выпустили джинна из волшебной лампы, а может, набрели на оазис, где живёт марид. Возможно, дао спас вас из оползня, или вы заключили сделку с ифритом, в которой разбогатели быстро, но ненадолго. Что бы с вами ни случилось, из встречи с гением вы вынесли острый глаз, дар убеждения и толику магии.</p>",
+  "other": {}
+ },
+ {
+  "id": 922,
+  "slug": "shadowmasters-exile",
+  "name": "Изгнанник Владык теней",
+  "en": "Shadowmasters Exile",
+  "source": "Forgotten Realms: Heroes of Faerun",
+  "abilities": [
+   "dex",
+   "int",
+   "cha"
+  ],
+  "feat": {
+   "id": 316,
+   "name": "Неистово атакующий",
+   "html": "<a data-feat=\"316\">Неистово атакующий</a>"
+  },
+  "skills": [
+   "acrobatics",
+   "stealth"
+  ],
+  "tools": {
+   "text": "Воровские инструменты",
+   "html": "<a href=\"https://next.dnd.su/equipment/14379-thieves-tools\" target=\"_blank\" rel=\"noopener\">Воровские инструменты</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) 2 Кинжала, Воровские инструменты, Калтропы, Крюк-кошка, Железные шипы, Зеркало, 2 Кошеля, Верёвка, Дорожная одежда и 3 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) 2 <a href=\"https://next.dnd.su/equipment/4-dagger\" target=\"_blank\" rel=\"noopener\">Кинжала</a>, <a href=\"https://next.dnd.su/equipment/14379-thieves-tools\" target=\"_blank\" rel=\"noopener\">Воровские инструменты</a>, <a href=\"https://next.dnd.su/equipment/217-caltrops\" target=\"_blank\" rel=\"noopener\">Калтропы</a>, <a href=\"https://next.dnd.su/equipment/231-grappling-hook\" target=\"_blank\" rel=\"noopener\">Крюк-кошка</a>, <a href=\"https://next.dnd.su/equipment/266-iron-spikes\" target=\"_blank\" rel=\"noopener\">Железные шипы</a>, <a href=\"https://next.dnd.su/equipment/247-mirror\" target=\"_blank\" rel=\"noopener\">Зеркало</a>, 2 <a href=\"https://next.dnd.su/equipment/257-pouch\" target=\"_blank\" rel=\"noopener\">Кошеля</a>, <a href=\"https://next.dnd.su/equipment/262-rope\" target=\"_blank\" rel=\"noopener\">Верёвка</a>, <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a> и 3 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) 2 <a href=\"/equipment/4-dagger\" data-name=\"Кинжал [Dagger]\" data-dis=\"2\" data-acc=\"29\" data-pos=\"0\">Кинжала</a>, <a href=\"/equipment/14379-thieves-tools\" data-name=\"Воровские инструменты [Thieves’ Tools]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Воровские инструменты</a>, <a href=\"/equipment/217-caltrops\" data-name=\"Калтропы [Caltrops]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Калтропы</a>, <a href=\"/equipment/231-grappling-hook\" data-name=\"Крюк-кошка [Grappling Hook]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Крюк-кошка</a>, <a href=\"/equipment/266-iron-spikes\" data-name=\"Железные шипы [Iron Spikes]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Железные шипы</a>, <a href=\"/equipment/247-mirror\" data-name=\"Зеркало [Mirror]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Зеркало</a>, 2 <a href=\"/equipment/257-pouch\" data-name=\"Кошель [Pouch]\" data-dis=\"1\" data-acc=\"17\" data-pos=\"0\">Кошеля</a>, <a href=\"/equipment/262-rope\" data-name=\"Верёвка [Rope]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Верёвка</a>, <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler's Clothes]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Дорожная одежда</a> и 3 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Всю жизнь вы готовились к тому, чтобы вступить в ряды Владык теней, таинственной воровской гильдии, втайне управляющей всем королевством Теска. Обучение скрытности и быстроте рефлексов было только началом этого пути, и вам нужно было отточить безжалостность, обеспечивая сохранность секретов гильдии — но один неверный шаг привёл к вашему изгнанию. Теперь вы должны идти своим путём.</p>",
+  "other": {}
+ },
+ {
+  "id": 958,
+  "slug": "crucible-storm-chaser",
+  "name": "Ищущий бурю Горнила",
+  "en": "Crucible Storm Chaser",
+  "source": "Arcana Unleashed",
+  "abilities": [
+   "str",
+   "con",
+   "int"
+  ],
+  "feat": {
+   "id": 513,
+   "name": "Магическая перегрузка",
+   "html": "<a data-feat=\"513\">Магическая перегрузка</a>"
+  },
+  "skills": [
+   "athletics",
+   "nature"
+  ],
+  "tools": {
+   "text": "Инструменты стеклодува",
+   "html": "<a href=\"https://next.dnd.su/equipment/14359-glassblowers-tools\" target=\"_blank\" rel=\"noopener\">Инструменты стеклодува</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Инструменты стеклодува, Рюкзак, Верёвка, Дорожная одежда, 15 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/14359-glassblowers-tools\" target=\"_blank\" rel=\"noopener\">Инструменты стеклодува</a>, <a href=\"https://next.dnd.su/equipment/206-backpack\" target=\"_blank\" rel=\"noopener\">Рюкзак</a>, <a href=\"https://next.dnd.su/equipment/262-rope\" target=\"_blank\" rel=\"noopener\">Верёвка</a>, <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a>, 15 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/14359-glassblowers-tools\" data-name=\"Инструменты стеклодува [Glassblower’s Tools]\">Инструменты стеклодува</a>, <a href=\"/equipment/206-backpack\" data-name=\"Рюкзак [Backpack]\">Рюкзак</a>, <a href=\"/equipment/262-rope\" data-name=\"Верёвка [Rope]\">Верёвка</a>, <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler\">Дорожная одежда</a>, 15 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Ваша жажда острых ощущений и натура сорвиголовы привела вас к Смотрителям Горнила, организации, изучающей природные и магические катастрофы. Если выбирать между изучением вулканического стекла и забегом в глаз бури — вы лучше себя чувствуете, когда катаклизм у вас под боком.</p>",
+  "other": {}
+ },
+ {
+  "id": 909,
+  "slug": "dragon-cultist",
+  "name": "Культист Дракона",
+  "en": "Dragon Cultist",
+  "source": "Forgotten Realms: Heroes of Faerun",
+  "abilities": [
+   "dex",
+   "con",
+   "int"
+  ],
+  "feat": {
+   "id": 385,
+   "name": "Посвящённый Культа дракона",
+   "html": "<a data-feat=\"385\">Посвящённый Культа дракона</a>"
+  },
+  "skills": [
+   "deception",
+   "stealth"
+  ],
+  "tools": {
+   "text": "Инструменты каллиграфа",
+   "html": "<a href=\"https://next.dnd.su/equipment/14353-calligraphers-supplies\" target=\"_blank\" rel=\"noopener\">Инструменты каллиграфа</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Инструменты каллиграфа, Кинжал, Стеклянная бутылка, Лампа, Кандалы, 5 фляг Масла, 2 Кошеля, Мантия, Верёвка и 30 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/14353-calligraphers-supplies\" target=\"_blank\" rel=\"noopener\">Инструменты каллиграфа</a>, <a href=\"https://next.dnd.su/equipment/4-dagger\" target=\"_blank\" rel=\"noopener\">Кинжал</a>, <a href=\"https://next.dnd.su/equipment/215-glass-bottle\" target=\"_blank\" rel=\"noopener\">Стеклянная бутылка</a>, <a href=\"https://next.dnd.su/equipment/240-lamp\" target=\"_blank\" rel=\"noopener\">Лампа</a>, <a href=\"https://next.dnd.su/equipment/245-manacles\" target=\"_blank\" rel=\"noopener\">Кандалы</a>, 5 фляг <a href=\"https://next.dnd.su/equipment/249-oil\" target=\"_blank\" rel=\"noopener\">Масла</a>, 2 <a href=\"https://next.dnd.su/equipment/257-pouch\" target=\"_blank\" rel=\"noopener\">Кошеля</a>, <a href=\"https://next.dnd.su/equipment/261-robe\" target=\"_blank\" rel=\"noopener\">Мантия</a>, <a href=\"https://next.dnd.su/equipment/262-rope\" target=\"_blank\" rel=\"noopener\">Верёвка</a> и 30 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/14353-calligraphers-supplies\" data-name=\"Инструменты каллиграфа [Calligrapher’s Supplies]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Инструменты каллиграфа</a>, <a href=\"/equipment/4-dagger\" data-name=\"Кинжал [Dagger]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Кинжал</a>, <a href=\"/equipment/215-glass-bottle\" data-name=\"Стеклянная бутылка [Glass Bottle]\" data-dis=\"4\" data-acc=\"24\" data-pos=\"0\">Стеклянная бутылка</a>, <a href=\"/equipment/240-lamp\" data-name=\"Лампа [Lamp]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Лампа</a>, <a href=\"/equipment/245-manacles\" data-name=\"Кандалы [Manacles]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Кандалы</a>, 5 фляг <a href=\"/equipment/249-oil\" data-name=\"Масло [Oil]\" data-dis=\"1\" data-acc=\"20\" data-pos=\"false\">Масла</a>, 2 <a href=\"/equipment/257-pouch\" data-name=\"Кошель [Pouch]\" data-dis=\"1\" data-acc=\"17\" data-pos=\"0\">Кошеля</a>, <a href=\"/equipment/261-robe\" data-name=\"Мантия [Robe]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Мантия</a>, <a href=\"/equipment/262-rope\" data-name=\"Верёвка [Rope]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Верёвка</a> и 30 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Вы были посвящены в Культ дракона. Сами вы раскрыли существование ячейки или вас привели туда, в ячейке вы служили живым примером ценностей Культа: двуличности, скрытности, целеустремлённости. Приняв обет служения Культу, вы получили как общество таких же поклоняющихся драконам, так и возможность в дальнейшем помочь вам в изучении магии и оккультизма.</p>",
+  "other": {}
+ },
+ {
+  "id": 926,
+  "slug": "carouser",
+  "name": "Кутила",
+  "en": "Carouser",
+  "source": "Astarion's Book of Hungers",
+  "abilities": [
+   "dex",
+   "int",
+   "cha"
+  ],
+  "feat": {
+   "id": 421,
+   "name": "Неустанный гуляка",
+   "html": "<a data-feat=\"421\">Неустанный гуляка</a>"
+  },
+  "skills": [
+   "deception",
+   "persuasion"
+  ],
+  "tools": {
+   "text": "Игровой набор",
+   "html": "<a href=\"https://next.dnd.su/equipment/14371-gaming-set\" target=\"_blank\" rel=\"noopener\">Игровой набор</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Кинжал, Игровой набор (выбранный выше), Отличная одежда, Стеклянная бутылка, Зеркало, Духи, Кошель, Трутница, 19 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/4-dagger\" target=\"_blank\" rel=\"noopener\">Кинжал</a>, <a href=\"https://next.dnd.su/equipment/14371-gaming-set\" target=\"_blank\" rel=\"noopener\">Игровой набор</a> (выбранный выше), <a href=\"https://next.dnd.su/equipment/224-fine-clothes\" target=\"_blank\" rel=\"noopener\">Отличная одежда</a>, <a href=\"https://next.dnd.su/equipment/215-glass-bottle\" target=\"_blank\" rel=\"noopener\">Стеклянная бутылка</a>, <a href=\"https://next.dnd.su/equipment/247-mirror\" target=\"_blank\" rel=\"noopener\">Зеркало</a>, <a href=\"https://next.dnd.su/equipment/252-perfume\" target=\"_blank\" rel=\"noopener\">Духи</a>, <a href=\"https://next.dnd.su/equipment/257-pouch\" target=\"_blank\" rel=\"noopener\">Кошель</a>, <a href=\"https://next.dnd.su/equipment/270-tinderbox\" target=\"_blank\" rel=\"noopener\">Трутница</a>, 19 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/4-dagger\" data-name=\"Кинжал [Dagger]\">Кинжал</a>, <a href=\"/equipment/14371-gaming-set\" data-name=\"Игровой набор [Gaming Set]\">Игровой набор</a> (выбранный выше), <a href=\"/equipment/224-fine-clothes\" data-name=\"Отличная одежда [Fine Clothes]\">Отличная одежда</a>, <a href=\"/equipment/215-glass-bottle\" data-name=\"Стеклянная бутылка [Glass Bottle]\">Стеклянная бутылка</a>, <a href=\"/equipment/247-mirror\" data-name=\"Зеркало [Mirror]\">Зеркало</a>, <a href=\"/equipment/252-perfume\" data-name=\"Духи [Perfume]\">Духи</a>, <a href=\"/equipment/257-pouch\" data-name=\"Кошель [Pouch]\">Кошель</a>, <a href=\"/equipment/270-tinderbox\" data-name=\"Трутница [Tinderbox]\">Трутница</a>, 19 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Вы выросли в самом сердце большого города, такого как Врата Балдура. Вы провели бесчисленное количество вечеров в тавернах, игорных домах, приёмных залах и театрах, наслаждаясь всеми удовольствиями, которые город только мог предложить. Вы отлично умеете узнавать тайны собеседников, будь то на званом вечере или в игре с высокими ставками. Возможно, вас однажды вышвырнули из заведения — возможно, даже из многих... но эти ребята просто не умеют веселиться.</p>",
+  "other": {}
+ },
+ {
+  "id": 953,
+  "slug": "spirit-medium",
+  "name": "Медиум",
+  "en": "Spirit Medium",
+  "source": "Ravenloft: The Horrors Within",
+  "abilities": [
+   "con",
+   "int",
+   "wis"
+  ],
+  "feat": {
+   "id": null,
+   "name": "Черта Тёмного дара на ваш выбор (рекомендуется Сонм голосов)",
+   "html": "<a href=\"https://next.dnd.su/feats/?category=dark_gift\" target=\"_blank\" rel=\"noopener\">Черта Тёмного дара</a> на ваш выбор (рекомендуется Сонм голосов)"
+  },
+  "skills": [
+   "insight",
+   "religion"
+  ],
+  "tools": {
+   "text": "Игровой набор",
+   "html": "<a href=\"https://next.dnd.su/equipment/14371-gaming-set\" target=\"_blank\" rel=\"noopener\">Игровой набор</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Кинжал, Игровой набор (выбранный выше), Корзина, Колокольчик, 8 Свеч, Чернила, Писчее перо, 5 листов Бумаги, Трутница, Дорожная одежда, 32 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/4-dagger\" target=\"_blank\" rel=\"noopener\">Кинжал</a>, <a href=\"https://next.dnd.su/equipment/14371-gaming-set\" target=\"_blank\" rel=\"noopener\">Игровой набор</a> (выбранный выше), <a href=\"https://next.dnd.su/equipment/209-basket\" target=\"_blank\" rel=\"noopener\">Корзина</a>, <a href=\"https://next.dnd.su/equipment/211-bell\" target=\"_blank\" rel=\"noopener\">Колокольчик</a>, 8 <a href=\"https://next.dnd.su/equipment/218-candle\" target=\"_blank\" rel=\"noopener\">Свеч</a>, <a href=\"https://next.dnd.su/equipment/236-ink\" target=\"_blank\" rel=\"noopener\">Чернила</a>, <a href=\"https://next.dnd.su/equipment/237-ink-pen\" target=\"_blank\" rel=\"noopener\">Писчее перо</a>, 5 листов <a href=\"https://next.dnd.su/equipment/250-paper\" target=\"_blank\" rel=\"noopener\">Бумаги</a>, <a href=\"https://next.dnd.su/equipment/270-tinderbox\" target=\"_blank\" rel=\"noopener\">Трутница</a>, <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a>, 32 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/4-dagger\" data-name=\"Кинжал [Dagger]\">Кинжал</a>, <a href=\"/equipment/14371-gaming-set\" data-name=\"Игровой набор [Gaming Set]\">Игровой набор</a> (выбранный выше), <a href=\"/equipment/209-basket\" data-name=\"Корзина [Basket]\">Корзина</a>, <a href=\"/equipment/211-bell\" data-name=\"Колокольчик [Bell]\">Колокольчик</a>, 8 <a href=\"/equipment/218-candle\" data-name=\"Свеча [Candle]\">Свеч</a>, <a href=\"/equipment/236-ink\" data-name=\"Чернила [Ink]\">Чернила</a>, <a href=\"/equipment/237-ink-pen\" data-name=\"Писчее перо [Ink Pen]\">Писчее перо</a>, 5 листов <a href=\"/equipment/250-paper\" data-name=\"Бумага [Paper]\">Бумаги</a>, <a href=\"/equipment/270-tinderbox\" data-name=\"Трутница [Tinderbox]\">Трутница</a>, <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler\">Дорожная одежда</a>, 32 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>В ходе странных ритуалов или судьбоносных встреч вы обнаружили, что обладаете уникальной возможности связываться с духами мёртвых и проклятых. Ваше тело - проводник для этих духов, и это даёт вам доступ к познаниям с того света. Намерения духов, однако, не всегда невинны, и за их дары порой приходится платить пугающую цену.</p>",
+  "other": {}
+ },
+ {
+  "id": 903,
+  "slug": "sailor",
+  "name": "Моряк",
+  "en": "Sailor",
+  "source": "Player's Handbook 2024",
+  "abilities": [
+   "str",
+   "dex",
+   "wis"
+  ],
+  "feat": {
+   "id": 318,
+   "name": "Дебошир",
+   "html": "<a data-feat=\"318\">Дебошир</a>"
+  },
+  "skills": [
+   "acrobatics",
+   "perception"
+  ],
+  "tools": {
+   "text": "Инструменты навигатора",
+   "html": "<a href=\"https://next.dnd.su/equipment/14377-navigators-tools\" target=\"_blank\" rel=\"noopener\">Инструменты навигатора</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Кинжал, Инструменты навигатора, Верёвка, Дорожная одежда, 20 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) Кинжал, Инструменты навигатора, Верёвка, Дорожная одежда, 20 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) Кинжал, Инструменты навигатора, Верёвка, Дорожная одежда, 20 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Вы жили на морских просторах, ветер дул вам в спину, и палуба покачивалась под вашими ногами. Вы сидели в большем количестве портовых баров, чем можете припомнить, проходили через сильные шторма и болтали с подводными обитателями.</p>",
+  "other": {}
+ },
+ {
+  "id": 902,
+  "slug": "sage",
+  "name": "Мудрец",
+  "en": "Sage",
+  "source": "Player's Handbook 2024",
+  "abilities": [
+   "con",
+   "int",
+   "wis"
+  ],
+  "feat": {
+   "id": 314,
+   "name": "Посвящённый в магию (Волшебник)",
+   "html": "<a data-feat=\"314\">Посвящённый в магию</a> (Волшебник)"
+  },
+  "skills": [
+   "history",
+   "arcana"
+  ],
+  "tools": {
+   "text": "Инструменты каллиграфа",
+   "html": "<a href=\"https://next.dnd.su/equipment/14353-calligraphers-supplies\" target=\"_blank\" rel=\"noopener\">Инструменты каллиграфа</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Боевой посох, Инструменты каллиграфа, Книга (история), Пергамент (8 листов), Мантия, 8 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/1-quarterstaff\" target=\"_blank\" rel=\"noopener\">Боевой посох</a>, <a href=\"https://next.dnd.su/equipment/14353-calligraphers-supplies\" target=\"_blank\" rel=\"noopener\">Инструменты каллиграфа</a>, <a href=\"https://next.dnd.su/equipment/214-book\" target=\"_blank\" rel=\"noopener\">Книга</a> (история), <a href=\"https://next.dnd.su/equipment/251-parchment\" target=\"_blank\" rel=\"noopener\">Пергамент</a> (8 листов), <a href=\"https://next.dnd.su/equipment/261-robe\" target=\"_blank\" rel=\"noopener\">Мантия</a>, 8 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/1-quarterstaff\" data-name=\"Боевой посох [Quarterstaff]\">Боевой посох</a>, <a href=\"/equipment/14353-calligraphers-supplies\" data-name=\"Инструменты каллиграфа [Calligrapher’s Supplies]\">Инструменты каллиграфа</a>, <a href=\"/equipment/214-book\" data-name=\"Книга [Book]\">Книга</a> (история), <a href=\"/equipment/251-parchment\" data-name=\"Пергамент [Parchment]\">Пергамент</a> (8 листов), <a href=\"/equipment/261-robe\" data-name=\"Мантия [Robe]\">Мантия</a>, 8 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Вы провели свои юные годы, путешествуя между поместьями и монастырями, выполняя для них работу и оказывая услуги в обмен на доступ к их библиотекам. Вы провели много долгих вечеров за книгами и свитками; вы изучали знания о мультивселенной, и даже основы магии — и ваш разум жаждет большего.</p>",
+  "other": {}
+ },
+ {
+  "id": 924,
+  "slug": "zhentarim-mercenary",
+  "name": "Наёмник Жентарима",
+  "en": "Zhentarim Mercenary",
+  "source": "Forgotten Realms: Heroes of Faerun",
+  "abilities": [
+   "str",
+   "dex",
+   "cha"
+  ],
+  "feat": {
+   "id": 392,
+   "name": "Бандит Жентарима",
+   "html": "<a data-feat=\"392\">Бандит Жентарима</a>"
+  },
+  "skills": [
+   "perception",
+   "intimidation"
+  ],
+  "tools": {
+   "text": "Набор для фальсификации",
+   "html": "<a href=\"https://next.dnd.su/equipment/14370-forgery-kit\" target=\"_blank\" rel=\"noopener\">Набор для фальсификации</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Дубинка, Кинжал, Набор для фальсификации, Отличная одежда, Направленный фонарь, 3 фляги Масла, 2 Кошеля, Леска, Трутница и 11 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/3-club\" target=\"_blank\" rel=\"noopener\">Дубинка</a>, <a href=\"https://next.dnd.su/equipment/4-dagger\" target=\"_blank\" rel=\"noopener\">Кинжал</a>, <a href=\"https://next.dnd.su/equipment/14370-forgery-kit\" target=\"_blank\" rel=\"noopener\">Набор для фальсификации</a>, <a href=\"https://next.dnd.su/equipment/224-fine-clothes\" target=\"_blank\" rel=\"noopener\">Отличная одежда</a>, <a href=\"https://next.dnd.su/equipment/241-bullseye-lantern\" target=\"_blank\" rel=\"noopener\">Направленный фонарь</a>, 3 фляги <a href=\"https://next.dnd.su/equipment/249-oil\" target=\"_blank\" rel=\"noopener\">Масла</a>, 2 <a href=\"https://next.dnd.su/equipment/257-pouch\" target=\"_blank\" rel=\"noopener\">Кошеля</a>, <a href=\"https://next.dnd.su/equipment/268-string\" target=\"_blank\" rel=\"noopener\">Леска</a>, <a href=\"https://next.dnd.su/equipment/270-tinderbox\" target=\"_blank\" rel=\"noopener\">Трутница</a> и 11 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/3-club\" data-name=\"Дубинка [Club]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Дубинка</a>, <a href=\"/equipment/4-dagger\" data-name=\"Кинжал [Dagger]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Кинжал</a>, <a href=\"/equipment/14370-forgery-kit\" data-name=\"Набор для фальсификации [Forgery Kit]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Набор для фальсификации</a>, <a href=\"/equipment/224-fine-clothes\" data-name=\"Отличная одежда [Fine Clothes]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Отличная одежда</a>, <a href=\"/equipment/241-bullseye-lantern\" data-name=\"Направленный фонарь [Bullseye Lantern]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Направленный фонарь</a>, 3 фляги <a href=\"/equipment/249-oil\" data-name=\"Масло [Oil]\" data-dis=\"1\" data-acc=\"20\" data-pos=\"false\">Масла</a>, 2 <a href=\"/equipment/257-pouch\" data-name=\"Кошель [Pouch]\" data-dis=\"1\" data-acc=\"17\" data-pos=\"0\">Кошеля</a>, <a href=\"/equipment/268-string\" data-name=\"Леска [String]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Леска</a>, <a href=\"/equipment/270-tinderbox\" data-name=\"Трутница [Tinderbox]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Трутница</a> и 11 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Может быть, вам нужны были деньги. Может быть, вы хотели почувствовать себя в составе семьи, пусть даже настолько сомнительной. Может быть, вы просто хороши в выполнении задачи любыми средствами. Так или иначе, вы вступили в Жентарим, печально известную гильдию наёмников, \"работающую\" по всем Забытым Королевствам. Хотя лидеры Жентарима заявляют, что гильдия — скорее семья, чем теневой синдикат, мало в какой семье можно найти столько обмана, кумовства и взяточничества. Продвигаясь по иерархии Жентарима, вы отточили хитрость, скорость — и свой клинок.</p>",
+  "other": {}
+ },
+ {
+  "id": 911,
+  "slug": "flaming-fist-mercenary",
+  "name": "Наёмник Пламенного кулака",
+  "en": "Flaming Fist Mercenary",
+  "source": "Forgotten Realms: Heroes of Faerun",
+  "abilities": [
+   "str",
+   "con",
+   "cha"
+  ],
+  "feat": {
+   "id": 319,
+   "name": "Крепкий",
+   "html": "<a data-feat=\"319\">Крепкий</a>"
+  },
+  "skills": [
+   "perception",
+   "intimidation"
+  ],
+  "tools": {
+   "text": "Инструменты кузнеца",
+   "html": "<a href=\"https://next.dnd.su/equipment/14365-smiths-tools\" target=\"_blank\" rel=\"noopener\">Инструменты кузнеца</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Булава, Инструменты кузнеца, Отличная одежда, Кандалы, Портативный таран и 4 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/2-mace\" target=\"_blank\" rel=\"noopener\">Булава</a>, <a href=\"https://next.dnd.su/equipment/14365-smiths-tools\" target=\"_blank\" rel=\"noopener\">Инструменты кузнеца</a>, <a href=\"https://next.dnd.su/equipment/224-fine-clothes\" target=\"_blank\" rel=\"noopener\">Отличная одежда</a>, <a href=\"https://next.dnd.su/equipment/245-manacles\" target=\"_blank\" rel=\"noopener\">Кандалы</a>, <a href=\"https://next.dnd.su/equipment/259-portable-ram\" target=\"_blank\" rel=\"noopener\">Портативный таран</a> и 4 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/2-mace\" data-name=\"Булава [Mace]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Булава</a>, <a href=\"/equipment/14365-smiths-tools\" data-name=\"Инструменты кузнеца [Smith's Tools]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Инструменты кузнеца</a>, <a href=\"/equipment/224-fine-clothes\" data-name=\"Отличная одежда [Fine Clothes]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Отличная одежда</a>, <a href=\"/equipment/245-manacles\" data-name=\"Кандалы [Manacles]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Кандалы</a>, <a href=\"/equipment/259-portable-ram\" data-name=\"Портативный таран [Portable Ram]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Портативный таран</a> и 4 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Пламенный кулак — это гильдия силовиков-наёмников, управляемая Великим герцогом Врат Балдура, а заодно и главное средство поддержания в этом городе закона и порядка. Некогда вы служили в Кулаке и научились там, как грозным взглядом предотвратить потасовку, и как держать удар, когда пришлось вступить в бой. Наёмники Пламенного кулака, как настоящие, так и бывшие, считаются одними из самых крепких бойцов по всему Побережью мечей, и вы стараетесь поддерживать эту репутацию.</p>",
+  "other": {}
+ },
+ {
+  "id": 947,
+  "slug": "house-vadalis-heir",
+  "name": "Наследник дома Вадалис",
+  "en": "House Vadalis Heir",
+  "source": "Eberron: Forge of the Artificer",
+  "abilities": [
+   "con",
+   "wis",
+   "cha"
+  ],
+  "feat": {
+   "id": 442,
+   "name": "Метка обхождения",
+   "html": "<a data-feat=\"442\">Метка обхождения</a>"
+  },
+  "skills": [
+   "animalHandling",
+   "nature"
+  ],
+  "tools": {
+   "text": "Набор травника",
+   "html": "<a href=\"https://next.dnd.su/equipment/14376-herbalism-kit\" target=\"_blank\" rel=\"noopener\">Набор травника</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Набор травника, Отличная одежда, Сеть, 29 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/14376-herbalism-kit\" target=\"_blank\" rel=\"noopener\">Набор травника</a>, <a href=\"https://next.dnd.su/equipment/224-fine-clothes\" target=\"_blank\" rel=\"noopener\">Отличная одежда</a>, <a href=\"https://next.dnd.su/equipment/248-net\" target=\"_blank\" rel=\"noopener\">Сеть</a>, 29 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/14376-herbalism-kit\" data-name=\"Набор травника [Herbalism Kit]\">Набор травника</a>, <a href=\"/equipment/224-fine-clothes\" data-name=\"Отличная одежда [Fine Clothes]\">Отличная одежда</a>, <a href=\"/equipment/248-net\" data-name=\"Сеть [Net]\">Сеть</a>, 29 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Вы выросли с уважением и к семье, и к природе. Вы понимаете культуру Пяти Наций, но не ввязываетесь в игры амбиций и статуса, в которые играют другие. Вам известны красота и сила, заключённые в жизни, тайны рождения и смерти — и чудеса между ними. Ваше понимание природного мира позволяет видеть насквозь ложь и уловки горожан — но никогда не показывать, насколько хорошо вы распознаёте их интриги.</p>",
+  "other": {}
+ },
+ {
+  "id": 937,
+  "slug": "house-ghallanda-heir",
+  "name": "Наследник дома Галланда",
+  "en": "House Ghallanda Heir",
+  "source": "Eberron: Forge of the Artificer",
+  "abilities": [
+   "dex",
+   "wis",
+   "cha"
+  ],
+  "feat": {
+   "id": 444,
+   "name": "Метка гостеприимства",
+   "html": "<a data-feat=\"444\">Метка гостеприимства</a>"
+  },
+  "skills": [
+   "insight",
+   "persuasion"
+  ],
+  "tools": {
+   "text": "Инструменты повара",
+   "html": "<a href=\"https://next.dnd.su/equipment/14358-cooks-utensils\" target=\"_blank\" rel=\"noopener\">Инструменты повара</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Инструменты повара, Отличная одежда, Железный горшок, Лампа, 5 фляг Масла, Духи, 26 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/14358-cooks-utensils\" target=\"_blank\" rel=\"noopener\">Инструменты повара</a>, <a href=\"https://next.dnd.su/equipment/224-fine-clothes\" target=\"_blank\" rel=\"noopener\">Отличная одежда</a>, <a href=\"https://next.dnd.su/equipment/255-iron-pot\" target=\"_blank\" rel=\"noopener\">Железный горшок</a>, <a href=\"https://next.dnd.su/equipment/240-lamp\" target=\"_blank\" rel=\"noopener\">Лампа</a>, 5 фляг <a href=\"https://next.dnd.su/equipment/249-oil\" target=\"_blank\" rel=\"noopener\">Масла</a>, <a href=\"https://next.dnd.su/equipment/252-perfume\" target=\"_blank\" rel=\"noopener\">Духи</a>, 26 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/14358-cooks-utensils\" data-name=\"Инструменты повара [Cook’s Utensils]\">Инструменты повара</a>, <a href=\"/equipment/224-fine-clothes\" data-name=\"Отличная одежда [Fine Clothes]\">Отличная одежда</a>, <a href=\"/equipment/255-iron-pot\" data-name=\"Железный горшок [Iron Pot]\">Железный горшок</a>, <a href=\"/equipment/240-lamp\" data-name=\"Лампа [Lamp]\">Лампа</a>, 5 фляг <a href=\"/equipment/249-oil\" data-name=\"Масло [Oil]\">Масла</a>, <a href=\"/equipment/252-perfume\" data-name=\"Духи [Perfume]\">Духи</a>, 26 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Благодаря связям с домом Галланда вы выросли, привыкши к удобствам, оживлённым беседам, хорошим напиткам и вкусной еде. Вы можете быть обаятельным и остроумным наследником дома, который больше всего любит приятный вечер у тёплого очага, или можете быть интриганом, использующим узы доверия и дружбы, чтобы подчинять других своей воле. Вы могли выбрать путь приключенца, чтобы освоить кухни других культур и эпох, расширить сеть полезных знакомств или заработать достаточно денег, чтобы открыть собственную гостиницу.</p>",
+  "other": {}
+ },
+ {
+  "id": 936,
+  "slug": "house-deneith-heir",
+  "name": "Наследник дома Денейт",
+  "en": "House Deneith Heir",
+  "source": "Eberron: Forge of the Artificer",
+  "abilities": [
+   "str",
+   "con",
+   "wis"
+  ],
+  "feat": {
+   "id": 448,
+   "name": "Метка стража",
+   "html": "<a data-feat=\"448\">Метка стража</a>"
+  },
+  "skills": [
+   "perception",
+   "insight"
+  ],
+  "tools": {
+   "text": "Игровой набор",
+   "html": "<a href=\"https://next.dnd.su/equipment/14371-gaming-set\" target=\"_blank\" rel=\"noopener\">Игровой набор</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Копьё, Короткий лук, 20 Стрелы, Игровой набор (выбранный выше), Отличная одежда, Комплект целителя, Колчан, 1 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/5-spear\" target=\"_blank\" rel=\"noopener\">Копьё</a>, <a href=\"https://next.dnd.su/equipment/30-shortbow\" target=\"_blank\" rel=\"noopener\">Короткий лук</a>, 20 <a href=\"https://next.dnd.su/equipment/41-arrows\" target=\"_blank\" rel=\"noopener\">Стрелы</a>, <a href=\"https://next.dnd.su/equipment/14371-gaming-set\" target=\"_blank\" rel=\"noopener\">Игровой набор</a> (выбранный выше), <a href=\"https://next.dnd.su/equipment/224-fine-clothes\" target=\"_blank\" rel=\"noopener\">Отличная одежда</a>, <a href=\"https://next.dnd.su/equipment/232-healers-kit\" target=\"_blank\" rel=\"noopener\">Комплект целителя</a>, <a href=\"https://next.dnd.su/equipment/258-quiver\" target=\"_blank\" rel=\"noopener\">Колчан</a>, 1 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/5-spear\" data-name=\"Копьё [Spear]\">Копьё</a>, <a href=\"/equipment/30-shortbow\" data-name=\"Короткий лук [Shortbow]\">Короткий лук</a>, 20 <a href=\"/equipment/41-arrows\" data-name=\"Стрелы [Arrows]\">Стрелы</a>, <a href=\"/equipment/14371-gaming-set\" data-name=\"Игровой набор [Gaming Set]\">Игровой набор</a> (выбранный выше), <a href=\"/equipment/224-fine-clothes\" data-name=\"Отличная одежда [Fine Clothes]\">Отличная одежда</a>, <a href=\"/equipment/232-healers-kit\" data-name=\"Комплект целителя [Healer\" s=\"\" kit]'=\"\">Комплект целителя</a>, <a href=\"/equipment/258-quiver\" data-name=\"Колчан [Quiver]\">Колчан</a>, 1 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Как наследника дома Денейт, вас обучали бою — не для того, чтобы искать его, но и не для того, чтобы от него уклоняться. Вы усвоили важность долга, чести и законов, которые управляют обществом, когда долг и честь дают сбой. Утверждая своё имя в доме, вы могли работать телохранителем при каком-нибудь мелком сановнике, наёмником или маршалом, выслеживающим беглецов. Теперь вы готовы занять своё законное место в могущественнейшем из домов с драконьими метками.</p>",
+  "other": {}
+ },
+ {
+  "id": 938,
+  "slug": "house-jorasco-heir",
+  "name": "Наследник дома Джораско",
+  "en": "House Jorasco Heir",
+  "source": "Eberron: Forge of the Artificer",
+  "abilities": [
+   "dex",
+   "con",
+   "wis"
+  ],
+  "feat": {
+   "id": 443,
+   "name": "Метка исцеления",
+   "html": "<a data-feat=\"443\">Метка исцеления</a>"
+  },
+  "skills": [
+   "medicine",
+   "stealth"
+  ],
+  "tools": {
+   "text": "Набор травника",
+   "html": "<a href=\"https://next.dnd.su/equipment/14376-herbalism-kit\" target=\"_blank\" rel=\"noopener\">Набор травника</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Набор травника, Отличная одежда, Комплект целителя, 25 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/14376-herbalism-kit\" target=\"_blank\" rel=\"noopener\">Набор травника</a>, <a href=\"https://next.dnd.su/equipment/224-fine-clothes\" target=\"_blank\" rel=\"noopener\">Отличная одежда</a>, <a href=\"https://next.dnd.su/equipment/232-healers-kit\" target=\"_blank\" rel=\"noopener\">Комплект целителя</a>, 25 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/14376-herbalism-kit\" data-name=\"Набор травника [Herbalism Kit]\">Набор травника</a>, <a href=\"/equipment/224-fine-clothes\" data-name=\"Отличная одежда [Fine Clothes]\">Отличная одежда</a>, <a href=\"/equipment/232-healers-kit\" data-name=\"Комплект целителя [Healer\" s=\"\" kit]'=\"\">Комплект целителя</a>, 25 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Дом Джораско учит, что болезни и раны преследуют живых, словно призраки, отнимая здоровье и долголетие. Вас обучили способам бороться с этими бедами — и магическими, и медицинскими. Вас также научили применять эти навыки на службе другим — и следить за тем, чтобы этот труд всегда оплачивался должным образом, поддерживая здоровье и долголетие дома Джораско. Вы можете быть как добрым целителем, не терпящим сражений, так и бесстрастным специалистом, точно знающим, как вывести врага из строя или убить его выверенными ударами.</p>",
+  "other": {}
+ },
+ {
+  "id": 935,
+  "slug": "house-cannith-heir",
+  "name": "Наследник дома Каннит",
+  "en": "House Cannith Heir",
+  "source": "Eberron: Forge of the Artificer",
+  "abilities": [
+   "str",
+   "dex",
+   "int"
+  ],
+  "feat": {
+   "id": 445,
+   "name": "Метка создания",
+   "html": "<a data-feat=\"445\">Метка создания</a>"
+  },
+  "skills": [
+   "sleightOfHand",
+   "investigation"
+  ],
+  "tools": {
+   "text": "Ремесленные инструменты",
+   "html": "<a href=\"https://next.dnd.su/equipment/?type=13\" target=\"_blank\" rel=\"noopener\">Ремесленные инструменты</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Ремесленные инструменты (выбранные выше), Ломик, Отличная одежда, 2 Кошеля, 17 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) Ремесленные инструменты (выбранные выше), <a href=\"https://next.dnd.su/equipment/228-crowbar\" target=\"_blank\" rel=\"noopener\">Ломик</a>, <a href=\"https://next.dnd.su/equipment/224-fine-clothes\" target=\"_blank\" rel=\"noopener\">Отличная одежда</a>, 2 <a href=\"https://next.dnd.su/equipment/257-pouch\" target=\"_blank\" rel=\"noopener\">Кошеля</a>, 17 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) Ремесленные инструменты (выбранные выше), <a href=\"/equipment/228-crowbar\" data-name=\"Ломик [Crowbar]\">Ломик</a>, <a href=\"/equipment/224-fine-clothes\" data-name=\"Отличная одежда [Fine Clothes]\">Отличная одежда</a>, 2 <a href=\"/equipment/257-pouch\" data-name=\"Кошель [Pouch]\" data-dis=\"1\" data-acc=\"17\" data-pos=\"0\">Кошеля</a>, 17 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Вы несёте гордое наследие дома Каннит. Каннит создаёт чудеса современного мира, и от вас ожидают вклада в дальнейший успех дома через изобретения, науку, предприятия или дипломатию. Единственное, что может встать на вашем пути к этому, — глубокий раскол внутри самого дома. Чем скорее три барона решат, кто из них истинный глава дома (и у вас, несомненно, есть свой фаворит), тем скорее дом Каннит сможет занять своё законное место лидера среди всех домов с драконьими метками.</p>",
+  "other": {}
+ },
+ {
+  "id": 939,
+  "slug": "house-kundarak-heir",
+  "name": "Наследник дома Кундарак",
+  "en": "House Kundarak Heir",
+  "source": "Eberron: Forge of the Artificer",
+  "abilities": [
+   "str",
+   "con",
+   "int"
+  ],
+  "feat": {
+   "id": 451,
+   "name": "Метка охранения",
+   "html": "<a data-feat=\"451\">Метка охранения</a>"
+  },
+  "skills": [
+   "investigation",
+   "arcana"
+  ],
+  "tools": {
+   "text": "Воровские инструменты",
+   "html": "<a href=\"https://next.dnd.su/equipment/14379-thieves-tools\" target=\"_blank\" rel=\"noopener\">Воровские инструменты</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Воровские инструменты, Отличная одежда, 10 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/14379-thieves-tools\" target=\"_blank\" rel=\"noopener\">Воровские инструменты</a>, <a href=\"https://next.dnd.su/equipment/224-fine-clothes\" target=\"_blank\" rel=\"noopener\">Отличная одежда</a>, 10 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/14379-thieves-tools\" data-name=\"Воровские инструменты [Thieves’ Tools]\">Воровские инструменты</a>, <a href=\"/equipment/224-fine-clothes\" data-name=\"Отличная одежда [Fine Clothes]\">Отличная одежда</a>, 10 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Как наследник дома Кундарак, вы глубоко гордитесь своей семьёй и её деятельностью по защите ценностей Кхорвайра. Ваш дом всегда был одним из лидеров кланов Мрорских Держав. Хотя он никогда не был королевским домом, за ним закрепилась репутация профессионализма, чести и порядка. Вы можете стремиться поддерживать эту репутацию, ставить собственное понимание чести выше семейного или вовсе восстать против ожиданий дома и отвергнуть требования чести.</p>",
+  "other": {}
+ },
+ {
+  "id": 940,
+  "slug": "house-lyrandar-heir",
+  "name": "Наследник дома Лирандар",
+  "en": "House Lyrandar Heir",
+  "source": "Eberron: Forge of the Artificer",
+  "abilities": [
+   "str",
+   "dex",
+   "cha"
+  ],
+  "feat": {
+   "id": 450,
+   "name": "Метка бури",
+   "html": "<a data-feat=\"450\">Метка бури</a>"
+  },
+  "skills": [
+   "acrobatics",
+   "nature"
+  ],
+  "tools": {
+   "text": "Инструменты навигатора",
+   "html": "<a href=\"https://next.dnd.su/equipment/14377-navigators-tools\" target=\"_blank\" rel=\"noopener\">Инструменты навигатора</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Инструменты навигатора, Отличная одежда, 10 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/14377-navigators-tools\" target=\"_blank\" rel=\"noopener\">Инструменты навигатора</a>, <a href=\"https://next.dnd.su/equipment/224-fine-clothes\" target=\"_blank\" rel=\"noopener\">Отличная одежда</a>, 10 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/14377-navigators-tools\" data-name=\"Инструменты навигатора [Navigator’s Tools]\">Инструменты навигатора</a>, <a href=\"/equipment/224-fine-clothes\" data-name=\"Отличная одежда [Fine Clothes]\">Отличная одежда</a>, 10 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Как наследник дома Лирандар, вы дружны с ветром, море и небо — ваши владения. Несмотря на разрушения Последней войны, ваш дом идёт на подъём за счёт своего мастерства в новой технологии создания воздушных кораблей. В начале карьеры вы могли служить на море моряком или штурманом, быть корабелом или состоять в гильдии Дождезовов, управляя погодой и помогая в орошении и других общественных работах. А может быть, вы были одним из первых в доме, кто поднялся в небо в составе экипажа воздушного корабля. Служба дому может привести вас к охоте на пиратов в Лазарском море, к исследованию древних руин в поисках магических технологий связывания стихийных сил или к спасению разбившегося воздушного корабля в Мёртвых Землях.</p>",
+  "other": {}
+ },
+ {
+  "id": 941,
+  "slug": "house-medani-heir",
+  "name": "Наследник дома Медани",
+  "en": "House Medani Heir",
+  "source": "Eberron: Forge of the Artificer",
+  "abilities": [
+   "dex",
+   "int",
+   "wis"
+  ],
+  "feat": {
+   "id": 440,
+   "name": "Метка обнаружения",
+   "html": "<a data-feat=\"440\">Метка обнаружения</a>"
+  },
+  "skills": [
+   "insight",
+   "investigation"
+  ],
+  "tools": {
+   "text": "Набор для грима",
+   "html": "<a href=\"https://next.dnd.su/equipment/14369-disguise-kit\" target=\"_blank\" rel=\"noopener\">Набор для грима</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Набор для грима, Отличная одежда, 10 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/14369-disguise-kit\" target=\"_blank\" rel=\"noopener\">Набор для грима</a>, <a href=\"https://next.dnd.su/equipment/224-fine-clothes\" target=\"_blank\" rel=\"noopener\">Отличная одежда</a>, 10 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/14369-disguise-kit\" data-name=\"Набор для грима [Disguise Kit]\">Набор для грима</a>, <a href=\"/equipment/224-fine-clothes\" data-name=\"Отличная одежда [Fine Clothes]\">Отличная одежда</a>, 10 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Ваша жизнь как члена дома Медани вращается вокруг тайных интриг — но вы не плетёте их, а мешаете другим делать это. Вы видите мир как сложную сеть замыслов, заговоров и контрзаговоров. Оценивая диапазон возможностей, вы полагаетесь на чутьё, чтобы предугадывать угрозы вашим клиентам и отражать их задолго до того, как они станут реальной опасностью. Отразить клинок убийцы может любой наёмник Денейта или силовик Тарашка; сделать так, чтобы этот клинок вообще не был обнажён, и есть путь Медани.</p>",
+  "other": {}
+ },
+ {
+  "id": 942,
+  "slug": "house-orien-heir",
+  "name": "Наследник дома Ориен",
+  "en": "House Orien Heir",
+  "source": "Eberron: Forge of the Artificer",
+  "abilities": [
+   "dex",
+   "con",
+   "int"
+  ],
+  "feat": {
+   "id": 446,
+   "name": "Метка прохода",
+   "html": "<a data-feat=\"446\">Метка прохода</a>"
+  },
+  "skills": [
+   "acrobatics",
+   "athletics"
+  ],
+  "tools": {
+   "text": "Инструменты картографа",
+   "html": "<a href=\"https://next.dnd.su/equipment/14355-cartographers-tools\" target=\"_blank\" rel=\"noopener\">Инструменты картографа</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Инструменты картографа, Отличная одежда, Карта, Тубус для карт и свитков, 18 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/14355-cartographers-tools\" target=\"_blank\" rel=\"noopener\">Инструменты картографа</a>, <a href=\"https://next.dnd.su/equipment/224-fine-clothes\" target=\"_blank\" rel=\"noopener\">Отличная одежда</a>, <a href=\"https://next.dnd.su/equipment/246-map\" target=\"_blank\" rel=\"noopener\">Карта</a>, <a href=\"https://next.dnd.su/equipment/220-map-or-scroll-case\" target=\"_blank\" rel=\"noopener\">Тубус для карт и свитков</a>, 18 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/14355-cartographers-tools\" data-name=\"Инструменты картографа [Cartographer’s Tools]\">Инструменты картографа</a>, <a href=\"/equipment/224-fine-clothes\" data-name=\"Отличная одежда [Fine Clothes]\">Отличная одежда</a>, <a href=\"/equipment/246-map\" data-name=\"Карта [Map]\">Карта</a>, <a href=\"/equipment/220-map-or-scroll-case\" data-name=\"Тубус для карт и свитков [Map or Scroll Case]\">Тубус для карт и свитков</a>, 18 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>До Последней войны влияние Ориена распространялось на весь Кхорвайр, а его торговые тракты и молниевые железные дороги были жизненными артериями процветающего королевства. Но война перерезала эти артерии, оставив Галифар мёртвым, а дом Ориен — израненным. Хотя курьеры и перевозчики дома по-прежнему обеспечивают движение товаров по обе стороны континента, главным приоритетом дома остаётся восстановление путей через Мёртвые Земли. Пока эта цель не достигнута, приключенцы Ориена могут служить дому, расследуя исчезновения курьеров, возвращая похищенные из караванов грузы, и устраняя сбои на молниевой железной дороге.</p>",
+  "other": {}
+ },
+ {
+  "id": 944,
+  "slug": "house-sivis-heir",
+  "name": "Наследник дома Сивис",
+  "en": "House Sivis Heir",
+  "source": "Eberron: Forge of the Artificer",
+  "abilities": [
+   "int",
+   "wis",
+   "cha"
+  ],
+  "feat": {
+   "id": 447,
+   "name": "Метка письма",
+   "html": "<a data-feat=\"447\">Метка письма</a>"
+  },
+  "skills": [
+   "perception",
+   "history"
+  ],
+  "tools": {
+   "text": "Инструменты каллиграфа",
+   "html": "<a href=\"https://next.dnd.su/equipment/14353-calligraphers-supplies\" target=\"_blank\" rel=\"noopener\">Инструменты каллиграфа</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Инструменты каллиграфа, Отличная одежда, Чернила, 5 Писчее перо, 30 листов Бумаги, 9 листов Пергамента, 8 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/14353-calligraphers-supplies\" target=\"_blank\" rel=\"noopener\">Инструменты каллиграфа</a>, <a href=\"https://next.dnd.su/equipment/224-fine-clothes\" target=\"_blank\" rel=\"noopener\">Отличная одежда</a>, <a href=\"https://next.dnd.su/equipment/236-ink\" target=\"_blank\" rel=\"noopener\">Чернила</a>, 5 <a href=\"https://next.dnd.su/equipment/237-ink-pen\" target=\"_blank\" rel=\"noopener\">Писчее перо</a>, 30 листов <a href=\"https://next.dnd.su/equipment/250-paper\" target=\"_blank\" rel=\"noopener\">Бумаги</a>, 9 листов <a href=\"https://next.dnd.su/equipment/251-parchment\" target=\"_blank\" rel=\"noopener\">Пергамента</a>, 8 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/14353-calligraphers-supplies\" data-name=\"Инструменты каллиграфа [Calligrapher’s Supplies]\">Инструменты каллиграфа</a>, <a href=\"/equipment/224-fine-clothes\" data-name=\"Отличная одежда [Fine Clothes]\">Отличная одежда</a>, <a href=\"/equipment/236-ink\" data-name=\"Чернила [Ink]\">Чернила</a>, 5 <a href=\"/equipment/237-ink-pen\" data-name=\"Писчее перо [Ink Pen]\">Писчее перо</a>, 30 листов <a href=\"/equipment/250-paper\" data-name=\"Бумага [Paper]\">Бумаги</a>, 9 листов <a href=\"/equipment/251-parchment\" data-name=\"Пергамент [Parchment]\">Пергамента</a>, 8 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Почти уже тридцать веков ваша семья трудится над поддержанием порядка. Общение — вот нить, связывающая цивилизацию воедино, и ваши предки улаживали споры владык и помогали домам с драконьими метками найти своё место в мире. Немногие осознают, какое влияние дом Сивис оказал на облик современной эпохи — как и немногие понимают, насколько часто королевский советник обладает большей властью, чем сам правитель. Пока другие дома с драконьими метками борются за славу и признание, дом Сивис ведёт долгую игру тонкого закулисного влияния, сохраняя порядок среди хаоса бесконечных интриг.</p>",
+  "other": {}
+ },
+ {
+  "id": 945,
+  "slug": "house-tharashk-heir",
+  "name": "Наследник дома Тарашк",
+  "en": "House Tharashk Heir",
+  "source": "Eberron: Forge of the Artificer",
+  "abilities": [
+   "con",
+   "int",
+   "wis"
+  ],
+  "feat": {
+   "id": 441,
+   "name": "Метка поиска",
+   "html": "<a data-feat=\"441\">Метка поиска</a>"
+  },
+  "skills": [
+   "perception",
+   "survival"
+  ],
+  "tools": {
+   "text": "Игровой набор",
+   "html": "<a href=\"https://next.dnd.su/equipment/14371-gaming-set\" target=\"_blank\" rel=\"noopener\">Игровой набор</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Игровой набор (выбранный выше), Комплект для лазания, Отличная одежда, Охотничий капкан, Кандалы, 2 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/14371-gaming-set\" target=\"_blank\" rel=\"noopener\">Игровой набор</a> (выбранный выше), <a href=\"https://next.dnd.su/equipment/223-climbers-kit\" target=\"_blank\" rel=\"noopener\">Комплект для лазания</a>, <a href=\"https://next.dnd.su/equipment/224-fine-clothes\" target=\"_blank\" rel=\"noopener\">Отличная одежда</a>, <a href=\"https://next.dnd.su/equipment/235-hunting-trap\" target=\"_blank\" rel=\"noopener\">Охотничий капкан</a>, <a href=\"https://next.dnd.su/equipment/245-manacles\" target=\"_blank\" rel=\"noopener\">Кандалы</a>, 2 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/14371-gaming-set\" data-name=\"Игровой набор [Gaming Set]\">Игровой набор</a> (выбранный выше), <a href=\"/equipment/223-climbers-kit\" data-name=\"Комплект для лазания [Climber\" s=\"\" kit]'=\"\">Комплект для лазания</a>, <a href=\"/equipment/224-fine-clothes\" data-name=\"Отличная одежда [Fine Clothes]\">Отличная одежда</a>, <a href=\"/equipment/235-hunting-trap\" data-name=\"Охотничий капкан [Hunting Trap]\">Охотничий капкан</a>, <a href=\"/equipment/245-manacles\" data-name=\"Кандалы [Manacles]\">Кандалы</a>, 2 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Наследники других домов живут в роскоши, но в доме Тарашк вы с ранних лет учились быть самостоятельным. Может быть, вашему молодому дому не хватает ресурсов, но духа и решимости ему не занимать. У Тарашка есть предназначение, и в этом предназначении отведена роль и вам. В бою и в общении вы научились действовать как охотник: изучать врагов, использовать их слабости и делать то, что требуется для победы.</p>",
+  "other": {}
+ },
+ {
+  "id": 946,
+  "slug": "house-thuranni-heir",
+  "name": "Наследник дома Туранни",
+  "en": "House Thuranni Heir",
+  "source": "Eberron: Forge of the Artificer",
+  "abilities": [
+   "dex",
+   "int",
+   "cha"
+  ],
+  "feat": {
+   "id": 449,
+   "name": "Метка тени",
+   "html": "<a data-feat=\"449\">Метка тени</a>"
+  },
+  "skills": [
+   "performance",
+   "stealth"
+  ],
+  "tools": {
+   "text": "Музыкальный инструмент",
+   "html": "<a href=\"https://next.dnd.su/equipment/14380-musical-instrument\" target=\"_blank\" rel=\"noopener\">Музыкальный инструмент</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Музыкальный инструмент (выбранный выше), Костюм, Отличная одежда, 13 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/14380-musical-instrument\" target=\"_blank\" rel=\"noopener\">Музыкальный инструмент</a> (выбранный выше), <a href=\"https://next.dnd.su/equipment/227-costume\" target=\"_blank\" rel=\"noopener\">Костюм</a>, <a href=\"https://next.dnd.su/equipment/224-fine-clothes\" target=\"_blank\" rel=\"noopener\">Отличная одежда</a>, 13 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/14380-musical-instrument\" data-name=\"Музыкальный инструмент [Musical Instrument]\">Музыкальный инструмент</a> (выбранный выше), <a href=\"/equipment/227-costume\" data-name=\"Костюм [Costume]\">Костюм</a>, <a href=\"/equipment/224-fine-clothes\" data-name=\"Отличная одежда [Fine Clothes]\">Отличная одежда</a>, 13 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Учитывая недолгую историю дома Туранни и его сосредоточенность на шпионаже, его лидеры ожидают, что вы при любом удобном случае будете продвигать интересы дома. В годы становления дома как независимой силы за каждым вашим шагом внимательно следили. Это не значит, что каждый наследник Туранни обязан постоянно шпионить по приказу старейшин, но даже самые непубличные художники и ремесленники дома должны следить за текущими политическими событиями и передавать или собирать сведения, когда это требуется.</p>",
+  "other": {}
+ },
+ {
+  "id": 943,
+  "slug": "house-phiarlan-heir",
+  "name": "Наследник дома Фиарлан",
+  "en": "House Phiarlan Heir",
+  "source": "Eberron: Forge of the Artificer",
+  "abilities": [
+   "dex",
+   "wis",
+   "cha"
+  ],
+  "feat": {
+   "id": 449,
+   "name": "Метка тени",
+   "html": "<a data-feat=\"449\">Метка тени</a>"
+  },
+  "skills": [
+   "deception",
+   "stealth"
+  ],
+  "tools": {
+   "text": "Набор для грима",
+   "html": "<a href=\"https://next.dnd.su/equipment/14369-disguise-kit\" target=\"_blank\" rel=\"noopener\">Набор для грима</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Набор для грима, Отличная одежда, 10 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/14369-disguise-kit\" target=\"_blank\" rel=\"noopener\">Набор для грима</a>, <a href=\"https://next.dnd.su/equipment/224-fine-clothes\" target=\"_blank\" rel=\"noopener\">Отличная одежда</a>, 10 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/14369-disguise-kit\" data-name=\"Набор для грима [Disguise Kit]\">Набор для грима</a>, <a href=\"/equipment/224-fine-clothes\" data-name=\"Отличная одежда [Fine Clothes]\">Отличная одежда</a>, 10 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Хотя в детстве в доме Фиарлан вы наблюдали богатство, славу и красоту, величайшим сокровищем вы считаете знание (и власть, которую оно даёт). Вы можете искать эту силу как художник или артист, в поисках секретов даже развлекая мир историями, песнями, акробатикой или искусством; или же вы можете укреплять связи с тайным шпионским крылом вашего дома — Змеиным столом.</p>",
+  "other": {}
+ },
+ {
+  "id": 908,
+  "slug": "dead-magic-dweller",
+  "name": "Обитатель зон мёртвой магии",
+  "en": "Dead Magic Dweller",
+  "source": "Forgotten Realms: Heroes of Faerun",
+  "abilities": [
+   "str",
+   "con",
+   "wis"
+  ],
+  "feat": {
+   "id": 312,
+   "name": "Лекарь",
+   "html": "<a data-feat=\"312\">Лекарь</a>"
+  },
+  "skills": [
+   "survival",
+   "medicine"
+  ],
+  "tools": {
+   "text": "Инструменты кожевника",
+   "html": "<a href=\"https://next.dnd.su/equipment/14361-leatherworkers-tools\" target=\"_blank\" rel=\"noopener\">Инструменты кожевника</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Палица, Инструменты кожевника, Спальник, Одеяло, Комплект целителя, Шест, Рационы на 3 дня, Палатка, Огниво, 5 Факелов, Дорожная одежда, Бурдюк и 32 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/8-greatclub\" target=\"_blank\" rel=\"noopener\">Палица</a>, <a href=\"https://next.dnd.su/equipment/14361-leatherworkers-tools\" target=\"_blank\" rel=\"noopener\">Инструменты кожевника</a>, <a href=\"https://next.dnd.su/equipment/210-bedroll\" target=\"_blank\" rel=\"noopener\">Спальник</a>, <a href=\"https://next.dnd.su/equipment/212-blanket\" target=\"_blank\" rel=\"noopener\">Одеяло</a>, <a href=\"https://next.dnd.su/equipment/232-healers-kit\" target=\"_blank\" rel=\"noopener\">Комплект целителя</a>, <a href=\"https://next.dnd.su/equipment/254-pole\" target=\"_blank\" rel=\"noopener\">Шест</a>, <a href=\"https://next.dnd.su/equipment/260-rations\" target=\"_blank\" rel=\"noopener\">Рационы</a> на 3 дня, <a href=\"https://next.dnd.su/equipment/269-tent\" target=\"_blank\" rel=\"noopener\">Палатка</a>, Огниво, 5 <a href=\"https://next.dnd.su/equipment/271-torch\" target=\"_blank\" rel=\"noopener\">Факелов</a>, <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a>, <a href=\"https://next.dnd.su/equipment/273-waterskin\" target=\"_blank\" rel=\"noopener\">Бурдюк</a> и 32 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/8-greatclub\" data-name=\"Палица [Greatclub]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Палица</a>, <a href=\"/equipment/14361-leatherworkers-tools\" data-name=\"Инструменты кожевника [Leatherworker’s Tools]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Инструменты кожевника</a>, <a href=\"/equipment/210-bedroll\" data-name=\"Спальник [Bedroll]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Спальник</a>, <a href=\"/equipment/212-blanket\" data-name=\"Одеяло [Blanket]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Одеяло</a>, <a href=\"/equipment/232-healers-kit\" data-name=\"Комплект целителя [Healer's Kit]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Комплект целителя</a>, <a href=\"/equipment/254-pole\" data-name=\"Шест [Pole]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Шест</a>, <a href=\"/equipment/260-rations\" data-name=\"Рационы [Rations]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Рационы</a> на 3 дня, <a href=\"/equipment/269-tent\" data-name=\"Палатка [Tent]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Палатка</a>, Огниво, 5 <a href=\"/equipment/271-torch\" data-name=\"Факел [Torch]\" data-dis=\"4\" data-acc=\"58\" data-pos=\"0\">Факелов</a>, <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler's Clothes]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Дорожная одежда</a>, <a href=\"/equipment/273-waterskin\" data-name=\"Бурдюк [Waterskin]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Бурдюк</a> и 32 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Зоны мёртвой магии в пустыне Анауроха — настоящий бич для заклинателей и полагающихся на магию монстров, и именно поэтому вы решили жить там. Бежали вы от Красных волшебников или разозлили могущественного джинна в Калимшане — вы решили, что лучше будет поселиться в Анаурохе. Теперь, по прошествию месяцев или даже лет, вы стали сильнее, мудрее, и готовы применить с трудом полученный опыт выживания в пустошах и целительства в пустыне.</p>",
+  "other": {}
+ },
+ {
+  "id": 920,
+  "slug": "purple-dragon-squire",
+  "name": "Оруженосец Пурпурного дракона",
+  "en": "Purple Dragon Squire",
+  "source": "Forgotten Realms: Heroes of Faerun",
+  "abilities": [
+   "str",
+   "wis",
+   "cha"
+  ],
+  "feat": {
+   "id": 389,
+   "name": "Новобранец Пурпурного дракона",
+   "html": "<a data-feat=\"389\">Новобранец Пурпурного дракона</a>"
+  },
+  "skills": [
+   "animalHandling",
+   "insight"
+  ],
+  "tools": {
+   "text": "Инструменты навигатора",
+   "html": "<a href=\"https://next.dnd.su/equipment/14377-navigators-tools\" target=\"_blank\" rel=\"noopener\">Инструменты навигатора</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Копьё, Инструменты навигатора, Отличная одежда и 9 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/5-spear\" target=\"_blank\" rel=\"noopener\">Копьё</a>, <a href=\"https://next.dnd.su/equipment/14377-navigators-tools\" target=\"_blank\" rel=\"noopener\">Инструменты навигатора</a>, <a href=\"https://next.dnd.su/equipment/224-fine-clothes\" target=\"_blank\" rel=\"noopener\">Отличная одежда</a> и 9 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/5-spear\" data-name=\"Копьё [Spear]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Копьё</a>, <a href=\"/equipment/14377-navigators-tools\" data-name=\"Инструменты навигатора [Navigator’s Tools]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Инструменты навигатора</a>, <a href=\"/equipment/224-fine-clothes\" data-name=\"Отличная одежда [Fine Clothes]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Отличная одежда</a> и 9 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Вы поклялись положить жизнь на защиту Кормира и теперь хотите вступить в орден наилучших воинов королевства, в Рыцари Пурпурного дракона. Вы, однако, должны послужить оруженосцем у рыцаря, прежде чем вступить в их ряды официально. Вы нашли сеньора, готового взять вас к себе и обучить путям Рыцарей; сможете ли вы стать достойным идеалов силы, чести и славы ордена, докажете ли, что достойны стать рыцарем сами?</p>",
+  "other": {}
+ },
+ {
+  "id": 899,
+  "slug": "hermit",
+  "name": "Отшельник",
+  "en": "Hermit",
+  "source": "Player's Handbook 2024",
+  "abilities": [
+   "con",
+   "wis",
+   "cha"
+  ],
+  "feat": {
+   "id": 312,
+   "name": "Лекарь",
+   "html": "<a data-feat=\"312\">Лекарь</a>"
+  },
+  "skills": [
+   "medicine",
+   "religion"
+  ],
+  "tools": {
+   "text": "Набор травника",
+   "html": "<a href=\"https://next.dnd.su/equipment/14376-herbalism-kit\" target=\"_blank\" rel=\"noopener\">Набор травника</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Боевой посох, Набор травника, Спальник, Книга (философия), Лампа, Масло (3 фляги), Дорожная одежда, 16 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/1-quarterstaff\" target=\"_blank\" rel=\"noopener\">Боевой посох</a>, <a href=\"https://next.dnd.su/equipment/14376-herbalism-kit\" target=\"_blank\" rel=\"noopener\">Набор травника</a>, <a href=\"https://next.dnd.su/equipment/210-bedroll\" target=\"_blank\" rel=\"noopener\">Спальник</a>, <a href=\"https://next.dnd.su/equipment/214-book\" target=\"_blank\" rel=\"noopener\">Книга</a> (философия), <a href=\"https://next.dnd.su/equipment/240-lamp\" target=\"_blank\" rel=\"noopener\">Лампа</a>, <a href=\"https://next.dnd.su/equipment/249-oil\" target=\"_blank\" rel=\"noopener\">Масло</a> (3 фляги), <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a>, 16 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/1-quarterstaff\" data-name=\"Боевой посох [Quarterstaff]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Боевой посох</a>, <a href=\"/equipment/14376-herbalism-kit\" data-name=\"Набор травника [Herbalism Kit]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Набор травника</a>, <a href=\"/equipment/210-bedroll\" data-name=\"Спальник [Bedroll]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Спальник</a>, <a href=\"/equipment/214-book\" data-name=\"Книга [Book]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Книга</a> (философия), <a href=\"/equipment/240-lamp\" data-name=\"Лампа [Lamp]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Лампа</a>, <a href=\"/equipment/249-oil\" data-name=\"Масло [Oil]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Масло</a> (3 фляги), <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler's Clothes]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Дорожная одежда</a>, 16 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Вы провели свои ранние годы в одиночестве, в хижине или монастыре, далеко за пределами ближайшего поселения. В те дни единственными вашими спутниками были лесные обитатели и те, кто время от времени навещал вас, принося новости о внешнем мире и припасы. В уединении вы провели много часов, размышляя о тайнах сотворения мира.</p>",
+  "other": {}
+ },
+ {
+  "id": 928,
+  "slug": "vampire-survivor",
+  "name": "Переживший атаку вампира",
+  "en": "Vampire Survivor",
+  "source": "Astarion's Book of Hungers",
+  "abilities": [
+   "dex",
+   "con",
+   "wis"
+  ],
+  "feat": {
+   "id": 422,
+   "name": "Охотник на вампиров",
+   "html": "<a data-feat=\"422\">Охотник на вампиров</a>"
+  },
+  "skills": [
+   "insight",
+   "religion"
+  ],
+  "tools": {
+   "text": "Инструменты резчика по дереву",
+   "html": "<a href=\"https://next.dnd.su/equipment/14368-woodcarvers-tools\" target=\"_blank\" rel=\"noopener\">Инструменты резчика по дереву</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Инструменты резчика по дереву, Ломик, Закрытый фонарь, Священный символ (реликварий), Святая вода, Зеркало, 3 фляги Масла, Трутница, Дорожная одежда, Бурдюк, 4 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/14368-woodcarvers-tools\" target=\"_blank\" rel=\"noopener\">Инструменты резчика по дереву</a>, <a href=\"https://next.dnd.su/equipment/228-crowbar\" target=\"_blank\" rel=\"noopener\">Ломик</a>, <a href=\"https://next.dnd.su/equipment/242-hooded-lantern\" target=\"_blank\" rel=\"noopener\">Закрытый фонарь</a>, <a href=\"https://next.dnd.su/equipment/233-holy-symbol\" target=\"_blank\" rel=\"noopener\">Священный символ</a> (<a href=\"https://next.dnd.su/equipment/290-reliquary\" target=\"_blank\" rel=\"noopener\">реликварий</a>), <a href=\"https://next.dnd.su/equipment/234-holy-water\" target=\"_blank\" rel=\"noopener\">Святая вода</a>, <a href=\"https://next.dnd.su/equipment/247-mirror\" target=\"_blank\" rel=\"noopener\">Зеркало</a>, 3 фляги <a href=\"https://next.dnd.su/equipment/249-oil\" target=\"_blank\" rel=\"noopener\">Масла</a>, <a href=\"https://next.dnd.su/equipment/270-tinderbox\" target=\"_blank\" rel=\"noopener\">Трутница</a>, <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a>, <a href=\"https://next.dnd.su/equipment/273-waterskin\" target=\"_blank\" rel=\"noopener\">Бурдюк</a>, 4 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/14368-woodcarvers-tools\" data-name=\"Инструменты резчика по дереву [Woodcarver’s Tools]\">Инструменты резчика по дереву</a>, <a href=\"/equipment/228-crowbar\" data-name=\"Ломик [Crowbar]\">Ломик</a>, <a href=\"/equipment/242-hooded-lantern\" data-name=\"Закрытый фонарь [Hooded Lantern]\">Закрытый фонарь</a>, <a href=\"/equipment/233-holy-symbol\" data-name=\"Священный символ [Holy Symbol]\">Священный символ</a> (<a href=\"/equipment/290-reliquary\" data-name=\"Реликварий [Reliquary]\" data-dis=\"2\" data-acc=\"20\" data-pos=\"0\">реликварий</a>), <a href=\"/equipment/234-holy-water\" data-name=\"Святая вода [Holy Water]\">Святая вода</a>, <a href=\"/equipment/247-mirror\" data-name=\"Зеркало [Mirror]\">Зеркало</a>, 3 фляги <a href=\"/equipment/249-oil\" data-name=\"Масло [Oil]\">Масла</a>, <a href=\"/equipment/270-tinderbox\" data-name=\"Трутница [Tinderbox]\">Трутница</a>, <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler\" s=\"\" clothes]'=\"\">Дорожная одежда</a>, <a href=\"/equipment/273-waterskin\" data-name=\"Бурдюк [Waterskin]\">Бурдюк</a>, 4 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Вы пережили атаку вампира, а может быть, наблюдали за ней. Возможно, вампир целился не в вас, возможно, вы застыли в ужасе от увиденного — так или иначе, с тех пор вы постоянно ожидаете атаки монстра, и горды тем, что готовы ко всему. Никакой вампир больше не застанет вас врасплох. Никогда.</p>",
+  "other": {}
+ },
+ {
+  "id": 917,
+  "slug": "moonwell-pilgrim",
+  "name": "Пилигрим лунного колодца",
+  "en": "Moonwell Pilgrim",
+  "source": "Forgotten Realms: Heroes of Faerun",
+  "abilities": [
+   "con",
+   "wis",
+   "cha"
+  ],
+  "feat": {
+   "id": 314,
+   "name": "Посвящённый в магию (Друид)",
+   "html": "<a data-feat=\"314\">Посвящённый в магию</a> (Друид)"
+  },
+  "skills": [
+   "performance",
+   "nature"
+  ],
+  "tools": {
+   "text": "Инструменты художника",
+   "html": "<a href=\"https://next.dnd.su/equipment/14363-painters-supplies\" target=\"_blank\" rel=\"noopener\">Инструменты художника</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Боевой посох, Инструменты художника, Спальник, Колокольчик, Кошель, Мантия, Леска, Дорожная одежда, Бурдюк и 34 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/1-quarterstaff\" target=\"_blank\" rel=\"noopener\">Боевой посох</a>, <a href=\"https://next.dnd.su/equipment/14363-painters-supplies\" target=\"_blank\" rel=\"noopener\">Инструменты художника</a>, <a href=\"https://next.dnd.su/equipment/210-bedroll\" target=\"_blank\" rel=\"noopener\">Спальник</a>, <a href=\"https://next.dnd.su/equipment/211-bell\" target=\"_blank\" rel=\"noopener\">Колокольчик</a>, <a href=\"https://next.dnd.su/equipment/257-pouch\" target=\"_blank\" rel=\"noopener\">Кошель</a>, <a href=\"https://next.dnd.su/equipment/261-robe\" target=\"_blank\" rel=\"noopener\">Мантия</a>, <a href=\"https://next.dnd.su/equipment/268-string\" target=\"_blank\" rel=\"noopener\">Леска</a>, <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a>, <a href=\"https://next.dnd.su/equipment/273-waterskin\" target=\"_blank\" rel=\"noopener\">Бурдюк</a> и 34 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/1-quarterstaff\" data-name=\"Боевой посох [Quarterstaff]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Боевой посох</a>, <a href=\"/equipment/14363-painters-supplies\" data-name=\"Инструменты художника [Painter's Supplies]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Инструменты художника</a>, <a href=\"/equipment/210-bedroll\" data-name=\"Спальник [Bedroll]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Спальник</a>, <a href=\"/equipment/211-bell\" data-name=\"Колокольчик [Bell]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Колокольчик</a>, <a href=\"/equipment/257-pouch\" data-name=\"Кошель [Pouch]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Кошель</a>, <a href=\"/equipment/261-robe\" data-name=\"Мантия [Robe]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Мантия</a>, <a href=\"/equipment/268-string\" data-name=\"Леска [String]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Леска</a>, <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler's Clothes]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Дорожная одежда</a>, <a href=\"/equipment/273-waterskin\" data-name=\"Бурдюк [Waterskin]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Бурдюк</a> и 34 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Как и многие другие выходцы с островов Муншэй, вы впитали почтение к этой благословенной земле, её богам и к таинственным святилищам, называемым лунными колодцами. Вы взяли на себя обязательство посетить и поговорить с каждым лунным колодцем, известным и неизвестным. В этих идиллических путешествиях вы собрали целый репертуар народных муншэйских песен, нарисовали немало ландшафтов чарующих видов и даже немного научились использовать первобытную магию.</p>",
+  "other": {}
+ },
+ {
+  "id": 904,
+  "slug": "scribe",
+  "name": "Писарь",
+  "en": "Scribe",
+  "source": "Player's Handbook 2024",
+  "abilities": [
+   "dex",
+   "int",
+   "wis"
+  ],
+  "feat": {
+   "id": 317,
+   "name": "Одарённый",
+   "html": "<a data-feat=\"317\">Одарённый</a>"
+  },
+  "skills": [
+   "perception",
+   "investigation"
+  ],
+  "tools": {
+   "text": "Инструменты каллиграфа",
+   "html": "<a href=\"https://next.dnd.su/equipment/14353-calligraphers-supplies\" target=\"_blank\" rel=\"noopener\">Инструменты каллиграфа</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Инструменты каллиграфа, Отличная одежда, Лампа, Масло (3 фляги), Пергамент (12 листов), 23 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/14353-calligraphers-supplies\" target=\"_blank\" rel=\"noopener\">Инструменты каллиграфа</a>, <a href=\"https://next.dnd.su/equipment/224-fine-clothes\" target=\"_blank\" rel=\"noopener\">Отличная одежда</a>, <a href=\"https://next.dnd.su/equipment/240-lamp\" target=\"_blank\" rel=\"noopener\">Лампа</a>, <a href=\"https://next.dnd.su/equipment/249-oil\" target=\"_blank\" rel=\"noopener\">Масло</a> (3 фляги), <a href=\"https://next.dnd.su/equipment/251-parchment\" target=\"_blank\" rel=\"noopener\">Пергамент</a> (12 листов), 23 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/14353-calligraphers-supplies\" data-name=\"Инструменты каллиграфа [Calligrapher’s Supplies]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Инструменты каллиграфа</a>, <a href=\"/equipment/224-fine-clothes\" data-name=\"Отличная одежда [Fine Clothes]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Отличная одежда</a>, <a href=\"/equipment/240-lamp\" data-name=\"Лампа [Lamp]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Лампа</a>, <a href=\"/equipment/249-oil\" data-name=\"Масло [Oil]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Масло</a> (3 фляги), <a href=\"/equipment/251-parchment\" data-name=\"Пергамент [Parchment]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Пергамент</a> (12 листов), 23 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Годы вашего становления прошли в скриптории, в государственном учреждении или в монастыре, посвященном сохранению знаний. Там вы научились писать чётким почерком, создавая тонко написанные тексты. Возможно, вы переписывали правительственные документы или копировали рукописные тома. Возможно, у вас есть некоторые навыки в написании поэзии, повествовании или научных исследованиях. Прежде всего вы уделяете внимание деталям, что помогает вам избегать ошибок в документах, которые вы копируете и создаёте.</p>",
+  "other": {}
+ },
+ {
+  "id": 914,
+  "slug": "ice-fisher",
+  "name": "Подлёдный рыболов",
+  "en": "Ice Fisher",
+  "source": "Forgotten Realms: Heroes of Faerun",
+  "abilities": [
+   "str",
+   "dex",
+   "con"
+  ],
+  "feat": {
+   "id": 310,
+   "name": "Бдительный",
+   "html": "<a data-feat=\"310\">Бдительный</a>"
+  },
+  "skills": [
+   "athletics",
+   "animalHandling"
+  ],
+  "tools": {
+   "text": "Инструменты резчика по дереву",
+   "html": "<a href=\"https://next.dnd.su/equipment/14368-woodcarvers-tools\" target=\"_blank\" rel=\"noopener\">Инструменты резчика по дереву</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Инструменты резчика по дереву, Корзина, Блок и лебёдка, Ведро, Цепь, Охотничий капкан, Сеть, Шест, Рационы на 3 дня, Верёвка, Дорожная одежда и 32 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/14368-woodcarvers-tools\" target=\"_blank\" rel=\"noopener\">Инструменты резчика по дереву</a>, <a href=\"https://next.dnd.su/equipment/209-basket\" target=\"_blank\" rel=\"noopener\">Корзина</a>, <a href=\"https://next.dnd.su/equipment/213-block-and-tackle\" target=\"_blank\" rel=\"noopener\">Блок и лебёдка</a>, <a href=\"https://next.dnd.su/equipment/216-bucket\" target=\"_blank\" rel=\"noopener\">Ведро</a>, <a href=\"https://next.dnd.su/equipment/221-chain\" target=\"_blank\" rel=\"noopener\">Цепь</a>, <a href=\"https://next.dnd.su/equipment/235-hunting-trap\" target=\"_blank\" rel=\"noopener\">Охотничий капкан</a>, <a href=\"https://next.dnd.su/equipment/248-net\" target=\"_blank\" rel=\"noopener\">Сеть</a>, <a href=\"https://next.dnd.su/equipment/254-pole\" target=\"_blank\" rel=\"noopener\">Шест</a>, <a href=\"https://next.dnd.su/equipment/260-rations\" target=\"_blank\" rel=\"noopener\">Рационы</a> на 3 дня, <a href=\"https://next.dnd.su/equipment/262-rope\" target=\"_blank\" rel=\"noopener\">Верёвка</a>, <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a> и 32 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/14368-woodcarvers-tools\" data-name=\"Инструменты резчика по дереву [Woodcarver’s Tools]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Инструменты резчика по дереву</a>, <a href=\"/equipment/209-basket\" data-name=\"Корзина [Basket]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Корзина</a>, <a href=\"/equipment/213-block-and-tackle\" data-name=\"Блок и лебёдка [Block and Tackle]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Блок и лебёдка</a>, <a href=\"/equipment/216-bucket\" data-name=\"Ведро [Bucket]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Ведро</a>, <a href=\"/equipment/221-chain\" data-name=\"Цепь [Chain]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Цепь</a>, <a href=\"/equipment/235-hunting-trap\" data-name=\"Охотничий капкан [Hunting Trap]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Охотничий капкан</a>, <a href=\"/equipment/248-net\" data-name=\"Сеть [Net]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Сеть</a>, <a href=\"/equipment/254-pole\" data-name=\"Шест [Pole]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Шест</a>, <a href=\"/equipment/260-rations\" data-name=\"Рационы [Rations]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Рационы</a> на 3 дня, <a href=\"/equipment/262-rope\" data-name=\"Верёвка [Rope]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Верёвка</a>, <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler's Clothes]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Дорожная одежда</a> и 32 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Вы происходите из гордого рода рыбаков Десяти городов, что в Долине ледяного ветра. Ловля тупоголовой форели — честная работа, хотя и не самая почётная на Севере. Вы можете почувствовать малейшее движение лески, вы вытаскивали громадную рыбу из-подо льда руками, и вы выпотрошили столько форели, что хватило бы на целую деревню на много дней. Эта жизнь подготовила ваши тело и разум к жизни приключений.</p>",
+  "other": {}
+ },
+ {
+  "id": 963,
+  "slug": "ward-of-the-sheltering-hands",
+  "name": "Подопечный Оберегающих дланей",
+  "en": "Ward of the Sheltering Hands",
+  "source": "Arcana Unleashed",
+  "abilities": [
+   "con",
+   "wis",
+   "cha"
+  ],
+  "feat": {
+   "id": 514,
+   "name": "Магический заслон",
+   "html": "<a data-feat=\"514\">Магический заслон</a>"
+  },
+  "skills": [
+   "medicine",
+   "insight"
+  ],
+  "tools": {
+   "text": "Инструменты повара",
+   "html": "<a href=\"https://next.dnd.su/equipment/14358-cooks-utensils\" target=\"_blank\" rel=\"noopener\">Инструменты повара</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Инструменты повара, Одеяло, Комплект целителя, Лампа, 3 фляги Масла, Трутница, Дорожная одежда, Бурдюк, 40 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/14358-cooks-utensils\" target=\"_blank\" rel=\"noopener\">Инструменты повара</a>, <a href=\"https://next.dnd.su/equipment/212-blanket\" target=\"_blank\" rel=\"noopener\">Одеяло</a>, <a href=\"https://next.dnd.su/equipment/232-healers-kit\" target=\"_blank\" rel=\"noopener\">Комплект целителя</a>, <a href=\"https://next.dnd.su/equipment/240-lamp\" target=\"_blank\" rel=\"noopener\">Лампа</a>, 3 фляги <a href=\"https://next.dnd.su/equipment/249-oil\" target=\"_blank\" rel=\"noopener\">Масла</a>, <a href=\"https://next.dnd.su/equipment/270-tinderbox\" target=\"_blank\" rel=\"noopener\">Трутница</a>, <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a>, <a href=\"https://next.dnd.su/equipment/273-waterskin\" target=\"_blank\" rel=\"noopener\">Бурдюк</a>, 40 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/14358-cooks-utensils\" data-name=\"Инструменты повара [Cook’s Utensils]\">Инструменты повара</a>, <a href=\"/equipment/212-blanket\" data-name=\"Одеяло [Blanket]\">Одеяло</a>, <a href=\"/equipment/232-healers-kit\" data-name=\"Комплект целителя [Healer\">Комплект целителя</a>, <a href=\"/equipment/240-lamp\" data-name=\"Лампа [Lamp]\">Лампа</a>, 3 фляги <a href=\"/equipment/249-oil\" data-name=\"Масло [Oil]\">Масла</a>, <a href=\"/equipment/270-tinderbox\" data-name=\"Трутница [Tinderbox]\">Трутница</a>, <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler\">Дорожная одежда</a>, <a href=\"/equipment/273-waterskin\" data-name=\"Бурдюк [Waterskin]\">Бурдюк</a>, 40 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Неудачное стечение обстоятельств привело вас под опеку Оберегающих дланей, помогающей угнетённым благотворительной организации. Длани помогли вам снова встать на ноги и передали толику их защитной магии, надеясь, что однажды и вы поможете несчастному в час нужды.</p>",
+  "other": {}
+ },
+ {
+  "id": 927,
+  "slug": "vampire-devotee",
+  "name": "Посвящённый вампира",
+  "en": "Vampire Devotee",
+  "source": "Astarion's Book of Hungers",
+  "abilities": [
+   "str",
+   "con",
+   "cha"
+  ],
+  "feat": {
+   "id": 423,
+   "name": "Игрушка вампира",
+   "html": "<a data-feat=\"423\">Игрушка вампира</a>"
+  },
+  "skills": [
+   "stealth",
+   "persuasion"
+  ],
+  "tools": {
+   "text": "Инструменты повара",
+   "html": "<a href=\"https://next.dnd.su/equipment/14358-cooks-utensils\" target=\"_blank\" rel=\"noopener\">Инструменты повара</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Инструменты повара, Отличная одежда, 2 Стеклянных бутылки, Комплект целителя, Духи, Лампа, 3 фляги Масла, Бурдюк, 19 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/14358-cooks-utensils\" target=\"_blank\" rel=\"noopener\">Инструменты повара</a>, <a href=\"https://next.dnd.su/equipment/224-fine-clothes\" target=\"_blank\" rel=\"noopener\">Отличная одежда</a>, 2 <a href=\"https://next.dnd.su/equipment/215-glass-bottle\" target=\"_blank\" rel=\"noopener\">Стеклянных бутылки</a>, <a href=\"https://next.dnd.su/equipment/232-healers-kit\" target=\"_blank\" rel=\"noopener\">Комплект целителя</a>, <a href=\"https://next.dnd.su/equipment/252-perfume\" target=\"_blank\" rel=\"noopener\">Духи</a>, <a href=\"https://next.dnd.su/equipment/240-lamp\" target=\"_blank\" rel=\"noopener\">Лампа</a>, 3 фляги <a href=\"https://next.dnd.su/equipment/249-oil\" target=\"_blank\" rel=\"noopener\">Масла</a>, <a href=\"https://next.dnd.su/equipment/273-waterskin\" target=\"_blank\" rel=\"noopener\">Бурдюк</a>, 19 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/14358-cooks-utensils\" data-name=\"Инструменты повара [Cook’s Utensils]\">Инструменты повара</a>, <a href=\"/equipment/224-fine-clothes\" data-name=\"Отличная одежда [Fine Clothes]\">Отличная одежда</a>, 2 <a href=\"/equipment/215-glass-bottle\" data-name=\"Стеклянная бутылка [Glass Bottle]\">Стеклянных бутылки</a>, <a href=\"/equipment/232-healers-kit\" data-name=\"Комплект целителя [Healer\" s=\"\" kit]'=\"\">Комплект целителя</a>, <a href=\"/equipment/252-perfume\" data-name=\"Духи [Perfume]\">Духи</a>, <a href=\"/equipment/240-lamp\" data-name=\"Лампа [Lamp]\">Лампа</a>, 3 фляги <a href=\"/equipment/249-oil\" data-name=\"Масло [Oil]\">Масла</a>, <a href=\"/equipment/273-waterskin\" data-name=\"Бурдюк [Waterskin]\">Бурдюк</a>, 19 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Вы были в услужении у вампира, или у нескольких, обитающих вместе. Вашу кровь пили бессчётное количество раз. Может быть, вы служили добровольно, возможно — в надежде однажды самому стать вампиром; может быть, вас очаровали магией, и теперь ваша память удерживает только несколько смутных воспоминании о времени, проведённом как служка вампира. Так или иначе, теперь ваше пребывание в логове вампира окончено.</p>",
+  "other": {}
+ },
+ {
+  "id": 960,
+  "slug": "horizon-weaver-initiate",
+  "name": "Посвящённый Плетущих горизонты",
+  "en": "Horizon Weaver Initiate",
+  "source": "Arcana Unleashed",
+  "abilities": [
+   "dex",
+   "con",
+   "wis"
+  ],
+  "feat": {
+   "id": 517,
+   "name": "Портальный прыгун",
+   "html": "<a data-feat=\"517\">Портальный прыгун</a>"
+  },
+  "skills": [
+   "acrobatics",
+   "survival"
+  ],
+  "tools": {
+   "text": "Инструменты ткача",
+   "html": "<a href=\"https://next.dnd.su/equipment/14367-weavers-tools\" target=\"_blank\" rel=\"noopener\">Инструменты ткача</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Короткий лук, 20 Стрелы, Инструменты ткача, Карта, Колчан, Верёвка, Дорожная одежда, 18 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/30-shortbow\" target=\"_blank\" rel=\"noopener\">Короткий лук</a>, 20 <a href=\"https://next.dnd.su/equipment/41-arrows\" target=\"_blank\" rel=\"noopener\">Стрелы</a>, <a href=\"https://next.dnd.su/equipment/14367-weavers-tools\" target=\"_blank\" rel=\"noopener\">Инструменты ткача</a>, <a href=\"https://next.dnd.su/equipment/246-map\" target=\"_blank\" rel=\"noopener\">Карта</a>, <a href=\"https://next.dnd.su/equipment/258-quiver\" target=\"_blank\" rel=\"noopener\">Колчан</a>, <a href=\"https://next.dnd.su/equipment/262-rope\" target=\"_blank\" rel=\"noopener\">Верёвка</a>, <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a>, 18 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/30-shortbow\" data-name=\"Короткий лук [Shortbow]\">Короткий лук</a>, 20 <a href=\"/equipment/41-arrows\" data-name=\"Стрелы [Arrows]\">Стрелы</a>, <a href=\"/equipment/14367-weavers-tools\" data-name=\"Инструменты ткача [Weaver’s Tools]\">Инструменты ткача</a>, <a href=\"/equipment/246-map\" data-name=\"Карта [Map]\">Карта</a>, <a href=\"/equipment/258-quiver\" data-name=\"Колчан [Quiver]\">Колчан</a>, <a href=\"/equipment/262-rope\" data-name=\"Верёвка [Rope]\">Верёвка</a>, <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler\">Дорожная одежда</a>, 18 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>В юности вас терзала неутолимая жажда путешествий. Вы покинули дом и отправились в путь, как только появилась такая возможность. В ваших странствиях вы встретились с ищущими приключений призывателями из Плетущих горизонты, и для расширения горизонтов ваших исследований они научили вас части своей магии телепортации.</p>",
+  "other": {}
+ },
+ {
+  "id": 923,
+  "slug": "spellfire-initiate",
+  "name": "Посвящённый чаропламени",
+  "en": "Spellfire Initiate",
+  "source": "Forgotten Realms: Heroes of Faerun",
+  "abilities": [
+   "con",
+   "int",
+   "cha"
+  ],
+  "feat": {
+   "id": 390,
+   "name": "Искра чаропламени",
+   "html": "<a data-feat=\"390\">Искра чаропламени</a>"
+  },
+  "skills": [
+   "perception",
+   "arcana"
+  ],
+  "tools": {
+   "text": "Игровой набор",
+   "html": "<a href=\"https://next.dnd.su/equipment/14371-gaming-set\" target=\"_blank\" rel=\"noopener\">Игровой набор</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Игровой набор (выбранный выше), Магическая фокусировка (Кристалл или Волшебная палочка), 2 Кошеля, Дорожная одежда и 36 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/14371-gaming-set\" target=\"_blank\" rel=\"noopener\">Игровой набор</a> (выбранный выше), Магическая фокусировка (<a href=\"https://next.dnd.su/equipment/280-crystal\" target=\"_blank\" rel=\"noopener\">Кристалл</a> или <a href=\"https://next.dnd.su/equipment/284-wand\" target=\"_blank\" rel=\"noopener\">Волшебная палочка</a>), 2 Кошеля, <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a> и 36 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/14371-gaming-set\" data-name=\"Игровой набор [Gaming Set]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Игровой набор</a> (выбранный выше), Магическая фокусировка (<a href=\"/equipment/280-crystal\" data-name=\"Кристалл [Crystal]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Кристалл</a> или <a href=\"/equipment/284-wand\" data-name=\"Волшебная палочка [Wand]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Волшебная палочка</a>), 2 Кошеля, <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler's Clothes]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Дорожная одежда</a> и 36 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Вы несёте в себе дар чаропламени, редкой формы магии, оперирующей чистой силой Плетения. Работа с чаропламенем тяжело сказывается на здоровье, и вы готовили как разум, так и тело, чтобы эффективно управлять этой священной силой.</p>",
+  "other": {}
+ },
+ {
+  "id": 862,
+  "slug": "acolyte",
+  "name": "Послушник",
+  "en": "Acolyte",
+  "source": "Player's Handbook 2024",
+  "abilities": [
+   "int",
+   "wis",
+   "cha"
+  ],
+  "feat": {
+   "id": 314,
+   "name": "Посвящённый в магию (Жрец)",
+   "html": "<a data-feat=\"314\">Посвящённый в магию</a> (Жрец)"
+  },
+  "skills": [
+   "insight",
+   "religion"
+  ],
+  "tools": {
+   "text": "Инструменты каллиграфа",
+   "html": "<a href=\"https://next.dnd.su/equipment/14353-calligraphers-supplies\" target=\"_blank\" rel=\"noopener\">Инструменты каллиграфа</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Инструменты каллиграфа, Книга (молитвенник), Священный символ, Пергамент (10 листов), Мантия, 8 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) Инструменты каллиграфа, Книга (молитвенник), Священный символ, Пергамент (10 листов), Мантия, 8 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) Инструменты каллиграфа, Книга (молитвенник), Священный символ, Пергамент (10 листов), Мантия, 8 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Вы посвятили себя служению в храме, среди городских улиц или в уединении священной рощи. Там вы совершали обряды в честь бога или пантеона. Вы изучали религию под началом священника. Благодаря его наставлениям и вашей собственной преданности вы научились направлять капельку божественной силы на служение своему месту поклонения и людям, которые там молились.</p>",
+  "other": {}
+ },
+ {
+  "id": 950,
+  "slug": "haunted-one",
+  "name": "Преследуемый",
+  "en": "Haunted One",
+  "source": "Ravenloft: The Horrors Within",
+  "abilities": [
+   "con",
+   "wis",
+   "cha"
+  ],
+  "feat": {
+   "id": 482,
+   "name": "Выживший или Черта Тёмного дара на ваш выбор",
+   "html": "<a data-feat=\"482\">Выживший</a> или <a href=\"https://next.dnd.su/feats/?category=dark_gift\" target=\"_blank\" rel=\"noopener\">Черта Тёмного дара</a> на ваш выбор"
+  },
+  "skills": [
+   "survival",
+   "arcana"
+  ],
+  "tools": {
+   "text": "Игровой набор",
+   "html": "<a href=\"https://next.dnd.su/equipment/14371-gaming-set\" target=\"_blank\" rel=\"noopener\">Игровой набор</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Игровой набор (выбранный выше), Ломик, 1 Святая вода (1 фляга), Зеркало, 2 фляги Масла, Сигнальный свисток, Трутница, Дорожная одежда, 5 Факелов, Бурдюк, 14 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/14371-gaming-set\" target=\"_blank\" rel=\"noopener\">Игровой набор</a> (выбранный выше), <a href=\"https://next.dnd.su/equipment/228-crowbar\" target=\"_blank\" rel=\"noopener\">Ломик</a>, 1 <a href=\"https://next.dnd.su/equipment/234-holy-water\" target=\"_blank\" rel=\"noopener\">Святая вода</a> (1 фляга), <a href=\"https://next.dnd.su/equipment/247-mirror\" target=\"_blank\" rel=\"noopener\">Зеркало</a>, 2 фляги <a href=\"https://next.dnd.su/equipment/249-oil\" target=\"_blank\" rel=\"noopener\">Масла</a>, <a href=\"https://next.dnd.su/equipment/265-signal-whistle\" target=\"_blank\" rel=\"noopener\">Сигнальный свисток</a>, <a href=\"https://next.dnd.su/equipment/270-tinderbox\" target=\"_blank\" rel=\"noopener\">Трутница</a>, <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a>, 5 Факелов, <a href=\"https://next.dnd.su/equipment/273-waterskin\" target=\"_blank\" rel=\"noopener\">Бурдюк</a>, 14 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/14371-gaming-set\" data-name=\"Игровой набор [Gaming Set]\">Игровой набор</a> (выбранный выше), <a href=\"/equipment/228-crowbar\" data-name=\"Ломик [Crowbar]\">Ломик</a>, 1 <a href=\"/equipment/234-holy-water\" data-name=\"Святая вода [Holy Water]\">Святая вода</a> (1 фляга), <a href=\"/equipment/247-mirror\" data-name=\"Зеркало [Mirror]\">Зеркало</a>, 2 фляги <a href=\"/equipment/249-oil\" data-name=\"Масло [Oil]\">Масла</a>, <a href=\"/equipment/265-signal-whistle\" data-name=\"Сигнальный свисток [Signal Whistle]\">Сигнальный свисток</a>, <a href=\"/equipment/270-tinderbox\" data-name=\"Трутница [Tinderbox]\">Трутница</a>, <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler\">Дорожная одежда</a>, 5 Факелов, <a href=\"/equipment/273-waterskin\" data-name=\"Бурдюк [Waterskin]\">Бурдюк</a>, 14 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>События прошлого не дают вам покоя. Будь то один кошмарный случай или череда мучительных мгновений — на вас лежит неподъёмный груз пережитого. Вы пытались похоронить его, пытались бежать, но всё без толку: такое не убить мечом и не развеять магией. И всё же вы держитесь.<br></p>",
+  "other": {}
+ },
+ {
+  "id": 894,
+  "slug": "criminal",
+  "name": "Преступник",
+  "en": "Criminal",
+  "source": "Player's Handbook 2024",
+  "abilities": [
+   "dex",
+   "con",
+   "int"
+  ],
+  "feat": {
+   "id": 310,
+   "name": "Бдительный",
+   "html": "<a data-feat=\"310\">Бдительный</a>"
+  },
+  "skills": [
+   "sleightOfHand",
+   "stealth"
+  ],
+  "tools": {
+   "text": "Воровские инструменты",
+   "html": "<a href=\"https://next.dnd.su/equipment/14379-thieves-tools\" target=\"_blank\" rel=\"noopener\">Воровские инструменты</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) 2 Кинжала, Воровские инструменты, Ломик, 2 Кошеля, Дорожная одежда, 16 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) 2 Кинжала, Воровские инструменты, Ломик, 2 Кошеля, Дорожная одежда, 16 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) 2 Кинжала, Воровские инструменты, Ломик, 2 Кошеля, Дорожная одежда, 16 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Вы зарабатывали на жизнь в тёмных переулках, срезая кошельки и проникая в лавки. Возможно, вы были частью небольшой банды единомышленников-правонарушителей, присматривавшей друг за другом. А может быть, вы были одиноким волком, не желавшим иметь дел с местной гильдией воров и более грозными нарушителями закона.</p>",
+  "other": {}
+ },
+ {
+  "id": 898,
+  "slug": "guide",
+  "name": "Проводник",
+  "en": "Guide",
+  "source": "Player's Handbook 2024",
+  "abilities": [
+   "dex",
+   "con",
+   "wis"
+  ],
+  "feat": {
+   "id": 314,
+   "name": "Посвящённый в магию (Друид)",
+   "html": "<a data-feat=\"314\">Посвящённый в магию</a> (Друид)"
+  },
+  "skills": [
+   "survival",
+   "stealth"
+  ],
+  "tools": {
+   "text": "Инструменты картографа",
+   "html": "<a href=\"https://next.dnd.su/equipment/14355-cartographers-tools\" target=\"_blank\" rel=\"noopener\">Инструменты картографа</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Короткий лук, 20 Стрел, Инструменты картографа, Спальник, Колчан, Палатка, Дорожная одежда, 3 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/30-shortbow\" target=\"_blank\" rel=\"noopener\">Короткий лук</a>, 20 <a href=\"https://next.dnd.su/equipment/41-arrows\" target=\"_blank\" rel=\"noopener\">Стрел</a>, <a href=\"https://next.dnd.su/equipment/14355-cartographers-tools\" target=\"_blank\" rel=\"noopener\">Инструменты картографа</a>, <a href=\"https://next.dnd.su/equipment/210-bedroll\" target=\"_blank\" rel=\"noopener\">Спальник</a>, <a href=\"https://next.dnd.su/equipment/258-quiver\" target=\"_blank\" rel=\"noopener\">Колчан</a>, <a href=\"https://next.dnd.su/equipment/269-tent\" target=\"_blank\" rel=\"noopener\">Палатка</a>, <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a>, 3 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/30-shortbow\" data-name=\"Короткий лук [Shortbow]\">Короткий лук</a>, 20 <a href=\"/equipment/41-arrows\" data-name=\"Стрелы [Arrows]\">Стрел</a>, <a href=\"/equipment/14355-cartographers-tools\" data-name=\"Инструменты картографа [Cartographer’s Tools]\">Инструменты картографа</a>, <a href=\"/equipment/210-bedroll\" data-name=\"Спальник [Bedroll]\">Спальник</a>, <a href=\"/equipment/258-quiver\" data-name=\"Колчан [Quiver]\">Колчан</a>, <a href=\"/equipment/269-tent\" data-name=\"Палатка [Tent]\">Палатка</a>, <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler's Clothes]\">Дорожная одежда</a>, 3 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Вы вошли в возраст под открытым небом, вдали от обжитых земель. Домом вам было то место, где вы решили расстелить свой спальник. В дикой природе есть чудеса — странные чудовища, девственные леса и ручьи, заросшие руины огромных залов, по которым когда-то ходили великаны — и исследуя их, вы научились постоять за себя. Временами вам доводилось быть проводником дружественным жрецам природы, которые обучали вас основам магии дикой природы.</p>",
+  "other": {}
+ },
+ {
+  "id": 918,
+  "slug": "mulhorandi-tomb-raider",
+  "name": "Расхититель гробниц Мулхоранда",
+  "en": "Mulhorandi Tomb Raider",
+  "source": "Forgotten Realms: Heroes of Faerun",
+  "abilities": [
+   "dex",
+   "con",
+   "int"
+  ],
+  "feat": {
+   "id": 313,
+   "name": "Везучий",
+   "html": "<a data-feat=\"313\">Везучий</a>"
+  },
+  "skills": [
+   "investigation",
+   "religion"
+  ],
+  "tools": {
+   "text": "Инструменты каменщика",
+   "html": "<a href=\"https://next.dnd.su/equipment/14362-masons-tools\" target=\"_blank\" rel=\"noopener\">Инструменты каменщика</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Кинжал, Лёгкий молот, Инструменты каменщика, Рюкзак, Спальник, Ломик, Лестница, Шест, 2 Кошеля, Верёвка, Леска, Трутница, 5 Факелов, Дорожная одежда, Бурдюк и 26 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/4-dagger\" target=\"_blank\" rel=\"noopener\">Кинжал</a>, <a href=\"https://next.dnd.su/equipment/6-light-hammer\" target=\"_blank\" rel=\"noopener\">Лёгкий молот</a>, <a href=\"https://next.dnd.su/equipment/14362-masons-tools\" target=\"_blank\" rel=\"noopener\">Инструменты каменщика</a>, <a href=\"https://next.dnd.su/equipment/206-backpack\" target=\"_blank\" rel=\"noopener\">Рюкзак</a>, <a href=\"https://next.dnd.su/equipment/210-bedroll\" target=\"_blank\" rel=\"noopener\">Спальник</a>, <a href=\"https://next.dnd.su/equipment/228-crowbar\" target=\"_blank\" rel=\"noopener\">Ломик</a>, <a href=\"https://next.dnd.su/equipment/239-ladder\" target=\"_blank\" rel=\"noopener\">Лестница</a>, <a href=\"https://next.dnd.su/equipment/254-pole\" target=\"_blank\" rel=\"noopener\">Шест</a>, 2 <a href=\"https://next.dnd.su/equipment/257-pouch\" target=\"_blank\" rel=\"noopener\">Кошеля</a>, <a href=\"https://next.dnd.su/equipment/262-rope\" target=\"_blank\" rel=\"noopener\">Верёвка</a>, <a href=\"https://next.dnd.su/equipment/268-string\" target=\"_blank\" rel=\"noopener\">Леска</a>, <a href=\"https://next.dnd.su/equipment/270-tinderbox\" target=\"_blank\" rel=\"noopener\">Трутница</a>, 5 <a href=\"https://next.dnd.su/equipment/271-torch\" target=\"_blank\" rel=\"noopener\">Факелов</a>, <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a>, <a href=\"https://next.dnd.su/equipment/273-waterskin\" target=\"_blank\" rel=\"noopener\">Бурдюк</a> и 26 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/4-dagger\" data-name=\"Кинжал [Dagger]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Кинжал</a>, <a href=\"/equipment/6-light-hammer\" data-name=\"Лёгкий молот [Light Hammer]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Лёгкий молот</a>, <a href=\"/equipment/14362-masons-tools\" data-name=\"Инструменты каменщика [Mason's Tools]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Инструменты каменщика</a>, <a href=\"/equipment/206-backpack\" data-name=\"Рюкзак [Backpack]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Рюкзак</a>, <a href=\"/equipment/210-bedroll\" data-name=\"Спальник [Bedroll]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Спальник</a>, <a href=\"/equipment/228-crowbar\" data-name=\"Ломик [Crowbar]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Ломик</a>, <a href=\"/equipment/239-ladder\" data-name=\"Лестница [Ladder]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Лестница</a>, <a href=\"/equipment/254-pole\" data-name=\"Шест [Pole]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Шест</a>, 2 <a href=\"/equipment/257-pouch\" data-name=\"Кошель [Pouch]\" data-dis=\"1\" data-acc=\"17\" data-pos=\"0\">Кошеля</a>, <a href=\"/equipment/262-rope\" data-name=\"Верёвка [Rope]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Верёвка</a>, <a href=\"/equipment/268-string\" data-name=\"Леска [String]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Леска</a>, <a href=\"/equipment/270-tinderbox\" data-name=\"Трутница [Tinderbox]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Трутница</a>, 5 <a href=\"/equipment/271-torch\" data-name=\"Факел [Torch]\" data-dis=\"4\" data-acc=\"58\" data-pos=\"0\">Факелов</a>, <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler's Clothes]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Дорожная одежда</a>, <a href=\"/equipment/273-waterskin\" data-name=\"Бурдюк [Waterskin]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Бурдюк</a> и 26 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Вы выросли в землях живых королей-богов, и с детства вы слышали бесчисленное количество рассказов о древних империях и погребённых городах. В этих историях Мулхоранд был землёй, через которую рекой текли иноземные богатства, бесценные сокровища, которые теперь только и ждут кого-нибудь достаточно умелого и храброго, чтобы отыскать их. Вы решили, что именно вы станете тем, кто исследует склепы, гробницы и пирамиды вашей родины — и разыщет реликвии вашего народа.</p>",
+  "other": {}
+ },
+ {
+  "id": 921,
+  "slug": "rashemi-wanderer",
+  "name": "Рашеменский странник",
+  "en": "Rashemi Wanderer",
+  "source": "Forgotten Realms: Heroes of Faerun",
+  "abilities": [
+   "str",
+   "con",
+   "cha"
+  ],
+  "feat": {
+   "id": 319,
+   "name": "Крепкий",
+   "html": "<a data-feat=\"319\">Крепкий</a>"
+  },
+  "skills": [
+   "perception",
+   "intimidation"
+  ],
+  "tools": {
+   "text": "Инструменты картографа",
+   "html": "<a href=\"https://next.dnd.su/equipment/14355-cartographers-tools\" target=\"_blank\" rel=\"noopener\">Инструменты картографа</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Инструменты картографа, Рюкзак, Спальник, Направленный фонарь, 3 фляги Масла, Верёвка, Трутница, Дорожная одежда, Бурдюк и 23 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/14355-cartographers-tools\" target=\"_blank\" rel=\"noopener\">Инструменты картографа</a>, <a href=\"https://next.dnd.su/equipment/206-backpack\" target=\"_blank\" rel=\"noopener\">Рюкзак</a>, <a href=\"https://next.dnd.su/equipment/210-bedroll\" target=\"_blank\" rel=\"noopener\">Спальник</a>, <a href=\"https://next.dnd.su/equipment/241-bullseye-lantern\" target=\"_blank\" rel=\"noopener\">Направленный фонарь</a>, 3 фляги <a href=\"https://next.dnd.su/equipment/249-oil\" target=\"_blank\" rel=\"noopener\">Масла</a>, <a href=\"https://next.dnd.su/equipment/262-rope\" target=\"_blank\" rel=\"noopener\">Верёвка</a>, <a href=\"https://next.dnd.su/equipment/270-tinderbox\" target=\"_blank\" rel=\"noopener\">Трутница</a>, <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a>, <a href=\"https://next.dnd.su/equipment/273-waterskin\" target=\"_blank\" rel=\"noopener\">Бурдюк</a> и 23 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/14355-cartographers-tools\" data-name=\"Инструменты картографа [Cartographer’s Tools]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Инструменты картографа</a>, <a href=\"/equipment/206-backpack\" data-name=\"Рюкзак [Backpack]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Рюкзак</a>, <a href=\"/equipment/210-bedroll\" data-name=\"Спальник [Bedroll]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Спальник</a>, <a href=\"/equipment/241-bullseye-lantern\" data-name=\"Направленный фонарь [Bullseye Lantern]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Направленный фонарь</a>, 3 фляги <a href=\"/equipment/249-oil\" data-name=\"Масло [Oil]\" data-dis=\"1\" data-acc=\"20\" data-pos=\"false\">Масла</a>, <a href=\"/equipment/262-rope\" data-name=\"Верёвка [Rope]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Верёвка</a>, <a href=\"/equipment/270-tinderbox\" data-name=\"Трутница [Tinderbox]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Трутница</a>, <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler's Clothes]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Дорожная одежда</a>, <a href=\"/equipment/273-waterskin\" data-name=\"Бурдюк [Waterskin]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Бурдюк</a> и 23 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Вы провели целые годы, блуждая по высокогорьям Рашемена, продуваемой всеми ветрами пустоши, по которой раскиданы древние обелиски, зачарованные ловить Исчадий, где живут драконы, гноллы и другие смертельно опасные создания. В таких местах сложно найти настоящего друга, и вы научились держать незнакомцев на расстоянии.</p>",
+  "other": {}
+ },
+ {
+  "id": 957,
+  "slug": "covenant-of-the-grave-recruit",
+  "name": "Рекрут Могильного ковенанта",
+  "en": "Covenant of the Grave Recruit",
+  "source": "Arcana Unleashed",
+  "abilities": [
+   "str",
+   "int",
+   "wis"
+  ],
+  "feat": {
+   "id": 515,
+   "name": "Колдовской могильщик",
+   "html": "<a data-feat=\"515\">Колдовской могильщик</a>"
+  },
+  "skills": [
+   "history",
+   "medicine"
+  ],
+  "tools": {
+   "text": "Набор травника",
+   "html": "<a href=\"https://next.dnd.su/equipment/14376-herbalism-kit\" target=\"_blank\" rel=\"noopener\">Набор травника</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Кинжал, Набор травника, Книга (анатомия), Лопата, 16 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/4-dagger\" target=\"_blank\" rel=\"noopener\">Кинжал</a>, <a href=\"https://next.dnd.su/equipment/14376-herbalism-kit\" target=\"_blank\" rel=\"noopener\">Набор травника</a>, <a href=\"https://next.dnd.su/equipment/214-book\" target=\"_blank\" rel=\"noopener\">Книга</a> (анатомия), <a href=\"https://next.dnd.su/equipment/264-shovel\" target=\"_blank\" rel=\"noopener\">Лопата</a>, 16 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/4-dagger\" data-name=\"Кинжал [Dagger]\">Кинжал</a>, <a href=\"/equipment/14376-herbalism-kit\" data-name=\"Набор травника [Herbalism Kit]\">Набор травника</a>, <a href=\"/equipment/214-book\" data-name=\"Книга [Book]\">Книга</a> (анатомия), <a href=\"/equipment/264-shovel\" data-name=\"Лопата [Shovel]\">Лопата</a>, 16 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Смерть всегда восхищала вас. Вы изучали эту неестественную тему вместе с другими членами Могильного ковенанта, анализируя мёртвых с методичностью учёного. В этих исследованиях вы накопили знания о применении медикаментов, о некромантии и истории.</p>",
+  "other": {}
+ },
+ {
+  "id": 892,
+  "slug": "artisan",
+  "name": "Ремесленник",
+  "en": "Artisan",
+  "source": "Player's Handbook 2024",
+  "abilities": [
+   "str",
+   "dex",
+   "int"
+  ],
+  "feat": {
+   "id": 311,
+   "name": "Мастеровой",
+   "html": "<a data-feat=\"311\">Мастеровой</a>"
+  },
+  "skills": [
+   "investigation",
+   "persuasion"
+  ],
+  "tools": {
+   "text": "Выберите один вид Ремесленных инструментов",
+   "html": "Выберите один вид <a href=\"https://next.dnd.su/equipment/?type=13\" target=\"_blank\" rel=\"noopener\">Ремесленных инструментов</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Ремесленные инструменты (выбранные выше), 2 Кошеля, Дорожная одежда, 32 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) Ремесленные инструменты (выбранные выше), 2 <a href=\"https://next.dnd.su/equipment/257-pouch\" target=\"_blank\" rel=\"noopener\">Кошеля</a>, <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a>, 32 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) Ремесленные инструменты (выбранные выше), 2 <a href=\"/equipment/257-pouch\" data-name=\"Кошель [Pouch]\" data-dis=\"1\" data-acc=\"17\" data-pos=\"0\">Кошеля</a>, <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler's Clothes]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Дорожная одежда</a>, 32 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Вы начали мыть полы и прилавки в мастерской ремесленника за несколько медяков в день, как только окрепли настолько, что могли носить ведро. Когда вы подросли и стали подмастерьем, вы научились как самостоятельно работать азы своего ремесла, так и тому, как умилостивить требовательного подчас покупателя. Ваша профессия также наделила вас внимательным к деталям взглядом.</p>",
+  "other": {}
+ },
+ {
+  "id": 915,
+  "slug": "knight-of-the-gauntlet",
+  "name": "Рыцарь Латной перчатки",
+  "en": "Knight of the Gauntlet",
+  "source": "Forgotten Realms: Heroes of Faerun",
+  "abilities": [
+   "str",
+   "int",
+   "wis"
+  ],
+  "feat": {
+   "id": 391,
+   "name": "Новичок Латной перчатки",
+   "html": "<a data-feat=\"391\">Новичок Латной перчатки</a>"
+  },
+  "skills": [
+   "athletics",
+   "medicine"
+  ],
+  "tools": {
+   "text": "Инструменты кузнеца",
+   "html": "<a href=\"https://next.dnd.su/equipment/14365-smiths-tools\" target=\"_blank\" rel=\"noopener\">Инструменты кузнеца</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Копьё, Инструменты кузнеца, Направленный фонарь, Священный символ, Кандалы, 5 фляг Масла, Трутница, Дорожная одежда и 9 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/5-spear\" target=\"_blank\" rel=\"noopener\">Копьё</a>, <a href=\"https://next.dnd.su/equipment/14365-smiths-tools\" target=\"_blank\" rel=\"noopener\">Инструменты кузнеца</a>, <a href=\"https://next.dnd.su/equipment/241-bullseye-lantern\" target=\"_blank\" rel=\"noopener\">Направленный фонарь</a>, <a href=\"https://next.dnd.su/equipment/233-holy-symbol\" target=\"_blank\" rel=\"noopener\">Священный символ</a>, <a href=\"https://next.dnd.su/equipment/245-manacles\" target=\"_blank\" rel=\"noopener\">Кандалы</a>, 5 фляг <a href=\"https://next.dnd.su/equipment/249-oil\" target=\"_blank\" rel=\"noopener\">Масла</a>, <a href=\"https://next.dnd.su/equipment/270-tinderbox\" target=\"_blank\" rel=\"noopener\">Трутница</a>, <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a> и 9 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/5-spear\" data-name=\"Копьё [Spear]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Копьё</a>, <a href=\"/equipment/14365-smiths-tools\" data-name=\"Инструменты кузнеца [Smith's Tools]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Инструменты кузнеца</a>, <a href=\"/equipment/241-bullseye-lantern\" data-name=\"Направленный фонарь [Bullseye Lantern]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Направленный фонарь</a>, <a href=\"/equipment/233-holy-symbol\" data-name=\"Священный символ [Holy Symbol]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Священный символ</a>, <a href=\"/equipment/245-manacles\" data-name=\"Кандалы [Manacles]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Кандалы</a>, 5 фляг <a href=\"/equipment/249-oil\" data-name=\"Масло [Oil]\" data-dis=\"1\" data-acc=\"20\" data-pos=\"false\">Масла</a>, <a href=\"/equipment/270-tinderbox\" data-name=\"Трутница [Tinderbox]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Трутница</a>, <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler's Clothes]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Дорожная одежда</a> и 9 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Не все из тех, кого призывают высшие силы, довольствуются корпением над писаниями в душных апсидах храмов: вы выбрали путь воина света и присоединились к Ордену латной перчатки. Вы разделяете с другими рыцарями Ордена праведное презрение к силам зла, непоколебимое товарищество братьев по оружию и сердечное сочувствие тем, кто прошёл через войну. Держа в руках меч и священный символ, вы поклялись, что не будете знать отдыха, пока свет правосудия не рассеет тени хаоса над землями Фаэруна.</p>",
+  "other": {}
+ },
+ {
+  "id": 951,
+  "slug": "investigator",
+  "name": "Следователь",
+  "en": "Investigator",
+  "source": "Ravenloft: The Horrors Within",
+  "abilities": [
+   "int",
+   "wis",
+   "cha"
+  ],
+  "feat": {
+   "id": 481,
+   "name": "Остроглазый или Черта Тёмного дара на ваш выбор",
+   "html": "<a data-feat=\"481\">Остроглазый</a> или <a href=\"https://next.dnd.su/feats/?category=dark_gift\" target=\"_blank\" rel=\"noopener\">Черта Тёмного дара</a> на ваш выбор"
+  },
+  "skills": [
+   "insight",
+   "investigation"
+  ],
+  "tools": {
+   "text": "Набор для грима",
+   "html": "<a href=\"https://next.dnd.su/equipment/14369-disguise-kit\" target=\"_blank\" rel=\"noopener\">Набор для грима</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Набор для грима, Кандалы, Лопата, Дорожная одежда, 3 Флакона, 16 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/14369-disguise-kit\" target=\"_blank\" rel=\"noopener\">Набор для грима</a>, <a href=\"https://next.dnd.su/equipment/245-manacles\" target=\"_blank\" rel=\"noopener\">Кандалы</a>, <a href=\"https://next.dnd.su/equipment/264-shovel\" target=\"_blank\" rel=\"noopener\">Лопата</a>, <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a>, 3 <a href=\"https://next.dnd.su/equipment/272-vial\" target=\"_blank\" rel=\"noopener\">Флакон</a>а, 16 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/14369-disguise-kit\" data-name=\"Набор для грима [Disguise Kit]\">Набор для грима</a>, <a href=\"/equipment/245-manacles\" data-name=\"Кандалы [Manacles]\">Кандалы</a>, <a href=\"/equipment/264-shovel\" data-name=\"Лопата [Shovel]\">Лопата</a>, <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler\">Дорожная одежда</a>, 3 <a href=\"/equipment/272-vial\" data-name=\"Флакон [Vial]\">Флакон</a>а, 16 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Вы неотступно ищете истину. Возможно, вы стали свидетелем чего-то поразительного или ужасного и теперь жаждете разгадать эту тайну, а может, вами движут стремление к честности и справедливость. Неважно, с чем вы имеете дело — с местечковыми преступлениями или вселенскими заговорами, — вы одержимы желанием пролить свет на что-то тщательно скрываемое другими.<br></p>",
+  "other": {}
+ },
+ {
+  "id": 910,
+  "slug": "emerald-enclave-caretaker",
+  "name": "Смотритель Изумрудного анклава",
+  "en": "Emerald Enclave Caretaker",
+  "source": "Forgotten Realms: Heroes of Faerun",
+  "abilities": [
+   "con",
+   "int",
+   "wis"
+  ],
+  "feat": {
+   "id": 386,
+   "name": "Птенец Изумрудного анклава",
+   "html": "<a data-feat=\"386\">Птенец Изумрудного анклава</a>"
+  },
+  "skills": [
+   "survival",
+   "nature"
+  ],
+  "tools": {
+   "text": "Набор травника",
+   "html": "<a href=\"https://next.dnd.su/equipment/14376-herbalism-kit\" target=\"_blank\" rel=\"noopener\">Набор травника</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Короткий лук, 20 Стрел, Набор травника, Спальник, Одеяло, Кошель, Палатка, Дорожная одежда и 13 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/30-shortbow\" target=\"_blank\" rel=\"noopener\">Короткий лук</a>, 20 <a href=\"https://next.dnd.su/equipment/41-arrows\" target=\"_blank\" rel=\"noopener\">Стрел</a>, <a href=\"https://next.dnd.su/equipment/14376-herbalism-kit\" target=\"_blank\" rel=\"noopener\">Набор травника</a>, <a href=\"https://next.dnd.su/equipment/210-bedroll\" target=\"_blank\" rel=\"noopener\">Спальник</a>, <a href=\"https://next.dnd.su/equipment/212-blanket\" target=\"_blank\" rel=\"noopener\">Одеяло</a>, <a href=\"https://next.dnd.su/equipment/257-pouch\" target=\"_blank\" rel=\"noopener\">Кошель</a>, <a href=\"https://next.dnd.su/equipment/269-tent\" target=\"_blank\" rel=\"noopener\">Палатка</a>, <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a> и 13 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/30-shortbow\" data-name=\"Короткий лук [Shortbow]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Короткий лук</a>, 20 <a href=\"/equipment/41-arrows\" data-name=\"Стрелы [Arrows]\" data-dis=\"2\" data-acc=\"40\" data-pos=\"0\">Стрел</a>, <a href=\"/equipment/14376-herbalism-kit\" data-name=\"Набор травника [Herbalism Kit]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Набор травника</a>, <a href=\"/equipment/210-bedroll\" data-name=\"Спальник [Bedroll]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Спальник</a>, <a href=\"/equipment/212-blanket\" data-name=\"Одеяло [Blanket]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Одеяло</a>, <a href=\"/equipment/257-pouch\" data-name=\"Кошель [Pouch]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Кошель</a>, <a href=\"/equipment/269-tent\" data-name=\"Палатка [Tent]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Палатка</a>, <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler's Clothes]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Дорожная одежда</a> и 13 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Вы — Смотритель в рядах Изумрудного анклава, вы присматриваете за теми, кто присматривает за миром. Вы научились, как жить в природе — сами или с помощью товарищей по Анклаву: как выследить добычу, где собрать травы, даже как предсказать погоду. Эти умения вы используете, чтобы сохранять баланс между природой и цивилизацией, а также избавлять мир от неестественных тварей.</p>",
+  "other": {}
+ },
+ {
+  "id": 905,
+  "slug": "soldier",
+  "name": "Солдат",
+  "en": "Soldier",
+  "source": "Player's Handbook 2024",
+  "abilities": [
+   "str",
+   "dex",
+   "con"
+  ],
+  "feat": {
+   "id": 316,
+   "name": "Неистово атакующий",
+   "html": "<a data-feat=\"316\">Неистово атакующий</a>"
+  },
+  "skills": [
+   "athletics",
+   "intimidation"
+  ],
+  "tools": {
+   "text": "Игровой набор",
+   "html": "<a href=\"https://next.dnd.su/equipment/14371-gaming-set\" target=\"_blank\" rel=\"noopener\">Игровой набор</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Копьё, Короткий лук, 20 Стрел, Игровой набор (выбранный выше), Комплект целителя, Колчан, Дорожная одежда, 14 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/5-spear\" target=\"_blank\" rel=\"noopener\">Копьё</a>, <a href=\"https://next.dnd.su/equipment/30-shortbow\" target=\"_blank\" rel=\"noopener\">Короткий лук</a>, 20 <a href=\"https://next.dnd.su/equipment/41-arrows\" target=\"_blank\" rel=\"noopener\">Стрел</a>, <a href=\"https://next.dnd.su/equipment/14371-gaming-set\" target=\"_blank\" rel=\"noopener\">Игровой набор</a> (выбранный выше), <a href=\"https://next.dnd.su/equipment/232-healers-kit\" target=\"_blank\" rel=\"noopener\">Комплект целителя</a>, <a href=\"https://next.dnd.su/equipment/258-quiver\" target=\"_blank\" rel=\"noopener\">Колчан</a>, <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a>, 14 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/5-spear\" data-name=\"Копьё [Spear]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Копьё</a>, <a href=\"/equipment/30-shortbow\" data-name=\"Короткий лук [Shortbow]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Короткий лук</a>, 20 <a href=\"/equipment/41-arrows\" data-name=\"Стрелы [Arrows]\" data-dis=\"2\" data-acc=\"40\" data-pos=\"0\">Стрел</a>, <a href=\"/equipment/14371-gaming-set\" data-name=\"Игровой набор [Gaming Set]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Игровой набор</a> (выбранный выше), <a href=\"/equipment/232-healers-kit\" data-name=\"Комплект целителя [Healer's Kit]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Комплект целителя</a>, <a href=\"/equipment/258-quiver\" data-name=\"Колчан [Quiver]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Колчан</a>, <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler's Clothes]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Дорожная одежда</a>, 14 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Вы начали готовиться к войне, как только достигли зрелости, и вы почти не помните свою жизнь до того, как взяли в руки оружие. Битва у вас в крови. Иногда вы ловите себя на том, что бездумно выполняете первые изученные вами боевые упражнения. Теперь вы применяете это обучение на поле боя, защищая мир — войной.</p>",
+  "other": {}
+ },
+ {
+  "id": 897,
+  "slug": "guard",
+  "name": "Стражник",
+  "en": "Guard",
+  "source": "Player's Handbook 2024",
+  "abilities": [
+   "str",
+   "int",
+   "wis"
+  ],
+  "feat": {
+   "id": 310,
+   "name": "Бдительный",
+   "html": "<a data-feat=\"310\">Бдительный</a>"
+  },
+  "skills": [
+   "athletics",
+   "perception"
+  ],
+  "tools": {
+   "text": "Игровой набор",
+   "html": "<a href=\"https://next.dnd.su/equipment/14371-gaming-set\" target=\"_blank\" rel=\"noopener\">Игровой набор</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Копьё, Лёгкий арбалет, 20 Болтов, Игровой набор (выбранный выше), Закрытый фонарь, Кандалы, Колчан, Дорожная одежда, 12 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/5-spear\" target=\"_blank\" rel=\"noopener\">Копьё</a>, <a href=\"https://next.dnd.su/equipment/31-light-crossbow\" target=\"_blank\" rel=\"noopener\">Лёгкий арбалет</a>, 20 <a href=\"https://next.dnd.su/equipment/39-crossbow-bolts\" target=\"_blank\" rel=\"noopener\">Болтов</a>, <a href=\"https://next.dnd.su/equipment/14371-gaming-set\" target=\"_blank\" rel=\"noopener\">Игровой набор</a> (выбранный выше), <a href=\"https://next.dnd.su/equipment/242-hooded-lantern\" target=\"_blank\" rel=\"noopener\">Закрытый фонарь</a>, <a href=\"https://next.dnd.su/equipment/245-manacles\" target=\"_blank\" rel=\"noopener\">Кандалы</a>, <a href=\"https://next.dnd.su/equipment/258-quiver\" target=\"_blank\" rel=\"noopener\">Колчан</a>, <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a>, 12 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/5-spear\" data-name=\"Копьё [Spear]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Копьё</a>, <a href=\"/equipment/31-light-crossbow\" data-name=\"Лёгкий арбалет [Light Crossbow]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Лёгкий арбалет</a>, 20 <a href=\"/equipment/39-crossbow-bolts\" data-name=\"Болты [Crossbow Bolts]\" data-dis=\"4\" data-acc=\"67\" data-pos=\"false\">Болтов</a>, <a href=\"/equipment/14371-gaming-set\" data-name=\"Игровой набор [Gaming Set]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Игровой набор</a> (выбранный выше), <a href=\"/equipment/242-hooded-lantern\" data-name=\"Закрытый фонарь [Hooded Lantern]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Закрытый фонарь</a>, <a href=\"/equipment/245-manacles\" data-name=\"Кандалы [Manacles]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Кандалы</a>, <a href=\"/equipment/258-quiver\" data-name=\"Колчан [Quiver]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Колчан</a>, <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler's Clothes]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Дорожная одежда</a>, 12 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Когда вы только вспоминаете бесчисленные часы, проведённые на посту в башне, у вас начинают ныть ноги. Вы были обучены смотреть одним глазом за стены, высматривая мародеров из близлежащего леса, а другим глазом в поселение, следя за щипачами и смутьянами.</p>",
+  "other": {}
+ },
+ {
+  "id": 952,
+  "slug": "mist-wanderer",
+  "name": "Странник Туманов",
+  "en": "Mist Wanderer",
+  "source": "Ravenloft: The Horrors Within",
+  "abilities": [
+   "dex",
+   "con",
+   "wis"
+  ],
+  "feat": {
+   "id": null,
+   "name": "Черта Тёмного дара на ваш выбор (рекомендуется Ходок туманов)",
+   "html": "<a href=\"https://next.dnd.su/feats/?category=dark_gift\" target=\"_blank\" rel=\"noopener\">Черта Тёмного дара</a> на ваш выбор (рекомендуется Ходок туманов)"
+  },
+  "skills": [
+   "survival",
+   "stealth"
+  ],
+  "tools": {
+   "text": "Выберите один тип Ремесленных инструментов",
+   "html": "Выберите один тип <a href=\"https://next.dnd.su/equipment/?type=13\" target=\"_blank\" rel=\"noopener\">Ремесленных инструментов</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Ремесленные инструменты (выбранные выше), Лампа, 5 фляг Масла, Кошель, Верёвка, Трутница, Дорожная одежда, 30 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) Ремесленные инструменты (выбранные выше), <a href=\"https://next.dnd.su/equipment/240-lamp\" target=\"_blank\" rel=\"noopener\">Лампа</a>, 5 фляг <a href=\"https://next.dnd.su/equipment/249-oil\" target=\"_blank\" rel=\"noopener\">Масла</a>, <a href=\"https://next.dnd.su/equipment/257-pouch\" target=\"_blank\" rel=\"noopener\">Кошель</a>, <a href=\"https://next.dnd.su/equipment/262-rope\" target=\"_blank\" rel=\"noopener\">Верёвка</a>, <a href=\"https://next.dnd.su/equipment/270-tinderbox\" target=\"_blank\" rel=\"noopener\">Трутница</a>, <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a>, 30 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) Ремесленные инструменты (выбранные выше), <a href=\"/equipment/240-lamp\" data-name=\"Лампа [Lamp]\">Лампа</a>, 5 фляг <a href=\"/equipment/249-oil\" data-name=\"Масло [Oil]\">Масла</a>, <a href=\"/equipment/257-pouch\" data-name=\"Кошель [Pouch]\">Кошель</a>, <a href=\"/equipment/262-rope\" data-name=\"Верёвка [Rope]\">Верёвка</a>, <a href=\"/equipment/270-tinderbox\" data-name=\"Трутница [Tinderbox]\">Трутница</a>, <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler\">Дорожная одежда</a>, 30 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Когда-то вы знали родной дом. Но однажды поднялись Туманы и утянули вас в Домен Ужаса. С тех пор вы блуждаете между доменами, бросая вызов изменчивым Туманам в поисках пути домой. Пребывание в этих проклятых краях изменило вас, но вы находите утешение в общинах таких же скитальцев среди Туманов.</p>",
+  "other": {}
+ },
+ {
+  "id": 948,
+  "slug": "inquisitive",
+  "name": "Сыскной",
+  "en": "Inquisitive",
+  "source": "Eberron: Forge of the Artificer",
+  "abilities": [
+   "con",
+   "int",
+   "cha"
+  ],
+  "feat": {
+   "id": 310,
+   "name": "Бдительный",
+   "html": "<a data-feat=\"310\">Бдительный</a>"
+  },
+  "skills": [
+   "insight",
+   "investigation"
+  ],
+  "tools": {
+   "text": "Воровские инструменты",
+   "html": "<a href=\"https://next.dnd.su/equipment/14379-thieves-tools\" target=\"_blank\" rel=\"noopener\">Воровские инструменты</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Воровские инструменты, Направленный фонарь, Ломик, 10 фляг Масла, Дорожная одежда, 10 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/14379-thieves-tools\" target=\"_blank\" rel=\"noopener\">Воровские инструменты</a>, <a href=\"https://next.dnd.su/equipment/241-bullseye-lantern\" target=\"_blank\" rel=\"noopener\">Направленный фонарь</a>, <a href=\"https://next.dnd.su/equipment/228-crowbar\" target=\"_blank\" rel=\"noopener\">Ломик</a>, 10 фляг <a href=\"https://next.dnd.su/equipment/249-oil\" target=\"_blank\" rel=\"noopener\">Масла</a>, <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a>, 10 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/14379-thieves-tools\" data-name=\"Воровские инструменты [Thieves’ Tools]\">Воровские инструменты</a>, <a href=\"/equipment/241-bullseye-lantern\" data-name=\"Направленный фонарь [Bullseye Lantern]\">Направленный фонарь</a>, <a href=\"/equipment/228-crowbar\" data-name=\"Ломик [Crowbar]\">Ломик</a>, 10 фляг <a href=\"/equipment/249-oil\" data-name=\"Масло [Oil]\">Масла</a>, <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler\" s=\"\" clothes]'=\"\">Дорожная одежда</a>, 10 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Гонимы безграничным любопытством, вы отточили таланты расследования и дедукции, исследуя тайны, отыскивая пропавших людей, возвращая украденные вещи, проливая свет на коррупцию и заговоры, или раскрывая преступления. Как сыскной, вы могли зарабатывать случайными заказами, служить в сыскном агентстве (возможно, лицензированное домом с драконьей меткой, как Медани или Тарашк), писать для газеты или работать в полиции.</p>",
+  "other": {}
+ },
+ {
+  "id": 900,
+  "slug": "merchant",
+  "name": "Торговец",
+  "en": "Merchant",
+  "source": "Player's Handbook 2024",
+  "abilities": [
+   "con",
+   "int",
+   "cha"
+  ],
+  "feat": {
+   "id": 313,
+   "name": "Везучий",
+   "html": "<a data-feat=\"313\">Везучий</a>"
+  },
+  "skills": [
+   "persuasion",
+   "animalHandling"
+  ],
+  "tools": {
+   "text": "Инструменты навигатора",
+   "html": "<a href=\"https://next.dnd.su/equipment/14377-navigators-tools\" target=\"_blank\" rel=\"noopener\">Инструменты навигатора</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Инструменты навигатора, 2 Кошеля, Дорожная одежда, 22 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) Инструменты навигатора, 2 Кошеля, Дорожная одежда, 22 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) Инструменты навигатора, 2 Кошеля, Дорожная одежда, 22 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Вы были учеником торговца, хозяина каравана или лавочника, и так изучили основы коммерции. Вы много путешествовали, зарабатывая на жизнь перепродажей сырья, необходимого ремесленникам, или готовых работ мастеров. Возможно, вы перевозили товары из одного места в другое (на корабле, фургоне или караванами) или покупали их у странствующих торговцев и продавали в своем собственном магазине.</p>",
+  "other": {}
+ },
+ {
+  "id": 962,
+  "slug": "seer-apprentice",
+  "name": "Ученик Провидцев",
+  "en": "Seer Apprentice",
+  "source": "Arcana Unleashed",
+  "abilities": [
+   "int",
+   "wis",
+   "cha"
+  ],
+  "feat": {
+   "id": 512,
+   "name": "Мистические предвестия",
+   "html": "<a data-feat=\"512\">Мистические предвестия</a>"
+  },
+  "skills": [
+   "history",
+   "insight"
+  ],
+  "tools": {
+   "text": "Инструменты навигатора",
+   "html": "<a href=\"https://next.dnd.su/equipment/14377-navigators-tools\" target=\"_blank\" rel=\"noopener\">Инструменты навигатора</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Инструменты навигатора, 8 Свечей, Чернила, Писчее перо, 9 листов Пергамента, Кошель, Трутница, Дорожная одежда, 11 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/14377-navigators-tools\" target=\"_blank\" rel=\"noopener\">Инструменты навигатора</a>, 8 <a href=\"https://next.dnd.su/equipment/218-candle\" target=\"_blank\" rel=\"noopener\">Свечей</a>, <a href=\"https://next.dnd.su/equipment/236-ink\" target=\"_blank\" rel=\"noopener\">Чернила</a>, <a href=\"https://next.dnd.su/equipment/237-ink-pen\" target=\"_blank\" rel=\"noopener\">Писчее перо</a>, 9 листов <a href=\"https://next.dnd.su/equipment/251-parchment\" target=\"_blank\" rel=\"noopener\">Пергамента</a>, <a href=\"https://next.dnd.su/equipment/257-pouch\" target=\"_blank\" rel=\"noopener\">Кошель</a>, <a href=\"https://next.dnd.su/equipment/270-tinderbox\" target=\"_blank\" rel=\"noopener\">Трутница</a>, <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a>, 11 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/14377-navigators-tools\" data-name=\"Инструменты навигатора [Navigator’s Tools]\">Инструменты навигатора</a>, 8 <a href=\"/equipment/218-candle\" data-name=\"Свеча [Candle]\">Свечей</a>, <a href=\"/equipment/236-ink\" data-name=\"Чернила [Ink]\">Чернила</a>, <a href=\"/equipment/237-ink-pen\" data-name=\"Писчее перо [Ink Pen]\">Писчее перо</a>, 9 листов <a href=\"/equipment/251-parchment\" data-name=\"Пергамент [Parchment]\">Пергамента</a>, <a href=\"/equipment/257-pouch\" data-name=\"Кошель [Pouch]\">Кошель</a>, <a href=\"/equipment/270-tinderbox\" data-name=\"Трутница [Tinderbox]\">Трутница</a>, <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler\">Дорожная одежда</a>, 11 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>В ученичестве у Провидцев небес и морей вы изучили, как трактовать даже мелкие знамения в небесах и глубинах вод. Широкая сеть библиотек Провидцев позволила вам углубить ваши знания, и теперь вы путешествуете по миру, оказывая помощь страждущим советом и делом.</p>",
+  "other": {}
+ },
+ {
+  "id": 896,
+  "slug": "farmer",
+  "name": "Фермер",
+  "en": "Farmer",
+  "source": "Player's Handbook 2024",
+  "abilities": [
+   "str",
+   "con",
+   "wis"
+  ],
+  "feat": {
+   "id": 319,
+   "name": "Крепкий",
+   "html": "<a data-feat=\"319\">Крепкий</a>"
+  },
+  "skills": [
+   "nature",
+   "animalHandling"
+  ],
+  "tools": {
+   "text": "Инструменты плотника",
+   "html": "<a href=\"https://next.dnd.su/equipment/14354-carpenters-tools\" target=\"_blank\" rel=\"noopener\">Инструменты плотника</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Серп, Инструменты плотника, Комплект целителя, Железный горшок, Лопата, Дорожная одежда, 30 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) Серп, Инструменты плотника, Комплект целителя, Железный горшок, Лопата, Дорожная одежда, 30 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) Серп, Инструменты плотника, Комплект целителя, Железный горшок, Лопата, Дорожная одежда, 30 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Вы выросли в близости с землёй. За годы ухода за животными и работы в поле вы выработали терпение и крепкое здоровье. Вы высоко цените щедрость природы — и испытываете разумное уважение к её гневу.</p>",
+  "other": {}
+ },
+ {
+  "id": 919,
+  "slug": "mythalkeeper",
+  "name": "Хранитель мифала",
+  "en": "Mythalkeeper",
+  "source": "Forgotten Realms: Heroes of Faerun",
+  "abilities": [
+   "int",
+   "wis",
+   "cha"
+  ],
+  "feat": {
+   "id": 311,
+   "name": "Мастеровой",
+   "html": "<a data-feat=\"311\">Мастеровой</a>"
+  },
+  "skills": [
+   "history",
+   "arcana"
+  ],
+  "tools": {
+   "text": "Инструменты ювелира",
+   "html": "<a href=\"https://next.dnd.su/equipment/14360-jewelers-tools\" target=\"_blank\" rel=\"noopener\">Инструменты ювелира</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Боевой посох, Инструменты ювелира, Духи, Кошель, Мантия, Лопата, Леска, Бурдюк и 16 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/1-quarterstaff\" target=\"_blank\" rel=\"noopener\">Боевой посох</a>, <a href=\"https://next.dnd.su/equipment/14360-jewelers-tools\" target=\"_blank\" rel=\"noopener\">Инструменты ювелира</a>, <a href=\"https://next.dnd.su/equipment/252-perfume\" target=\"_blank\" rel=\"noopener\">Духи</a>, <a href=\"https://next.dnd.su/equipment/257-pouch\" target=\"_blank\" rel=\"noopener\">Кошель</a>, <a href=\"https://next.dnd.su/equipment/261-robe\" target=\"_blank\" rel=\"noopener\">Мантия</a>, <a href=\"https://next.dnd.su/equipment/264-shovel\" target=\"_blank\" rel=\"noopener\">Лопата</a>, <a href=\"https://next.dnd.su/equipment/268-string\" target=\"_blank\" rel=\"noopener\">Леска</a>, <a href=\"https://next.dnd.su/equipment/273-waterskin\" target=\"_blank\" rel=\"noopener\">Бурдюк</a> и 16 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/1-quarterstaff\" data-name=\"Боевой посох [Quarterstaff]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Боевой посох</a>, <a href=\"/equipment/14360-jewelers-tools\" data-name=\"Инструменты ювелира [Jeweler’s Tools]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Инструменты ювелира</a>, <a href=\"/equipment/252-perfume\" data-name=\"Духи [Perfume]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Духи</a>, <a href=\"/equipment/257-pouch\" data-name=\"Кошель [Pouch]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Кошель</a>, <a href=\"/equipment/261-robe\" data-name=\"Мантия [Robe]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Мантия</a>, <a href=\"/equipment/264-shovel\" data-name=\"Лопата [Shovel]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Лопата</a>, <a href=\"/equipment/268-string\" data-name=\"Леска [String]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Леска</a>, <a href=\"/equipment/273-waterskin\" data-name=\"Бурдюк [Waterskin]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Бурдюк</a> и 16 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Мифалы — источники огромной магической силы, которые могут изменять Плетение или даже саму природу реальности. Большая часть мифалов была создана ещё в античные времена, и с тех пор многие были повреждены или вообще перестали действовать. Вы — хранитель мифала из Долин; вероятнее всего, впервые вы нашли мифал в руинах Миф Драннора. Вы бродите по всему Фаэруну в поисках других заброшенных мест силы, надеясь узнать больше об истории и силах мифалов, а может быть, даже починить сломанный мифал.</p>",
+  "other": {}
+ },
+ {
+  "id": 961,
+  "slug": "phantasmic-circus-trouper",
+  "name": "Член труппы Театра фантазмов",
+  "en": "Phantasmic Circus Trouper",
+  "source": "Arcana Unleashed",
+  "abilities": [
+   "dex",
+   "con",
+   "cha"
+  ],
+  "feat": {
+   "id": 509,
+   "name": "Мистический артист",
+   "html": "<a data-feat=\"509\">Мистический артист</a>"
+  },
+  "skills": [
+   "performance",
+   "deception"
+  ],
+  "tools": {
+   "text": "Набор для грима",
+   "html": "<a href=\"https://next.dnd.su/equipment/14369-disguise-kit\" target=\"_blank\" rel=\"noopener\">Набор для грима</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Набор для грима, Игровой набор (любой), Костюм, Зеркало, Дорожная одежда, 12 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/14369-disguise-kit\" target=\"_blank\" rel=\"noopener\">Набор для грима</a>, <a href=\"https://next.dnd.su/equipment/14371-gaming-set\" target=\"_blank\" rel=\"noopener\">Игровой набор</a> (любой), <a href=\"https://next.dnd.su/equipment/227-costume\" target=\"_blank\" rel=\"noopener\">Костюм</a>, <a href=\"https://next.dnd.su/equipment/247-mirror\" target=\"_blank\" rel=\"noopener\">Зеркало</a>, <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a>, 12 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/14369-disguise-kit\" data-name=\"Набор для грима [Disguise Kit]\">Набор для грима</a>, <a href=\"/equipment/14371-gaming-set\" data-name=\"Игровой набор [Gaming Set]\">Игровой набор</a> (любой), <a href=\"/equipment/227-costume\" data-name=\"Костюм [Costume]\">Костюм</a>, <a href=\"/equipment/247-mirror\" data-name=\"Зеркало [Mirror]\">Зеркало</a>, <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler\">Дорожная одежда</a>, 12 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Будь вы сами артистом или рабочим сцены, вы нашли пристанище в труппе Театра фантазмов. Ваши гастроли по всему миру несли чудеса и магию взбудораженным зрителям; вы отточили ваши таланты к представлению и отвлечению — и даже научились толике магии иллюзий.</p>",
+  "other": {}
+ },
+ {
+  "id": 907,
+  "slug": "chondathan-freebooter",
+  "name": "Чондатский флибустьер",
+  "en": "Chondathan Freebooter",
+  "source": "Forgotten Realms: Heroes of Faerun",
+  "abilities": [
+   "str",
+   "dex",
+   "wis"
+  ],
+  "feat": {
+   "id": 317,
+   "name": "Одарённый",
+   "html": "<a data-feat=\"317\">Одарённый</a>"
+  },
+  "skills": [
+   "athletics",
+   "sleightOfHand"
+  ],
+  "tools": {
+   "text": "Инструменты ткача",
+   "html": "<a href=\"https://next.dnd.su/equipment/14367-weavers-tools\" target=\"_blank\" rel=\"noopener\">Инструменты ткача</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Кинжал, Инструменты ткача, Рюкзак, Металлические шарики, Корзина, Спальник, Ведро, Рационы на 3 дня, Верёвка, Сигнальный свисток, Дорожная одежда и 38 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/4-dagger\" target=\"_blank\" rel=\"noopener\">Кинжал</a>, <a href=\"https://next.dnd.su/equipment/14367-weavers-tools\" target=\"_blank\" rel=\"noopener\">Инструменты ткача</a>, <a href=\"https://next.dnd.su/equipment/206-backpack\" target=\"_blank\" rel=\"noopener\">Рюкзак</a>, <a href=\"https://next.dnd.su/equipment/207-ball-bearings\" target=\"_blank\" rel=\"noopener\">Металлические шарики</a>, <a href=\"https://next.dnd.su/equipment/209-basket\" target=\"_blank\" rel=\"noopener\">Корзина</a>, <a href=\"https://next.dnd.su/equipment/210-bedroll\" target=\"_blank\" rel=\"noopener\">Спальник</a>, <a href=\"https://next.dnd.su/equipment/216-bucket\" target=\"_blank\" rel=\"noopener\">Ведро</a>, <a href=\"https://next.dnd.su/equipment/260-rations\" target=\"_blank\" rel=\"noopener\">Рационы</a> на 3 дня, <a href=\"https://next.dnd.su/equipment/262-rope\" target=\"_blank\" rel=\"noopener\">Верёвка</a>, <a href=\"https://next.dnd.su/equipment/265-signal-whistle\" target=\"_blank\" rel=\"noopener\">Сигнальный свисток</a>, <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a> и 38 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/4-dagger\" data-name=\"Кинжал [Dagger]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Кинжал</a>, <a href=\"/equipment/14367-weavers-tools\" data-name=\"Инструменты ткача [Weaver’s Tools]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Инструменты ткача</a>, <a href=\"/equipment/206-backpack\" data-name=\"Рюкзак [Backpack]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Рюкзак</a>, <a href=\"/equipment/207-ball-bearings\" data-name=\"Металлические шарики [Ball Bearings]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Металлические шарики</a>, <a href=\"/equipment/209-basket\" data-name=\"Корзина [Basket]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Корзина</a>, <a href=\"/equipment/210-bedroll\" data-name=\"Спальник [Bedroll]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Спальник</a>, <a href=\"/equipment/216-bucket\" data-name=\"Ведро [Bucket]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Ведро</a>, <a href=\"/equipment/260-rations\" data-name=\"Рационы [Rations]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Рационы</a> на 3 дня, <a href=\"/equipment/262-rope\" data-name=\"Верёвка [Rope]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Верёвка</a>, <a href=\"/equipment/265-signal-whistle\" data-name=\"Сигнальный свисток [Signal Whistle]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Сигнальный свисток</a>, <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler's Clothes]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Дорожная одежда</a> и 38 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Большая часть молодёжи Чондата не уклоняется от четырёхлетней обязательной службы в армии, но вас авторитарные попытки контролировать вашу жизнь приводят в ярость. Вы оставили страну, сменили имя и нанялись на первое же судно, согласившееся вас взять. С тех пор вы ходили по всему Вилхонскому пределу, и хотя вы не отходили от берега больше чем на пару десятков лиг, вы обросли связями с местными, и ваш опыт обширен.</p>",
+  "other": {}
+ },
+ {
+  "id": 893,
+  "slug": "charlatan",
+  "name": "Шарлатан",
+  "en": "Charlatan",
+  "source": "Player's Handbook 2024",
+  "abilities": [
+   "dex",
+   "con",
+   "cha"
+  ],
+  "feat": {
+   "id": 317,
+   "name": "Одарённый",
+   "html": "<a data-feat=\"317\">Одарённый</a>"
+  },
+  "skills": [
+   "sleightOfHand",
+   "deception"
+  ],
+  "tools": {
+   "text": "Набор для фальсификации",
+   "html": "<a href=\"https://next.dnd.su/equipment/14370-forgery-kit\" target=\"_blank\" rel=\"noopener\">Набор для фальсификации</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Набор для фальсификации, Костюм, Отличная одежда, 15 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/14370-forgery-kit\" target=\"_blank\" rel=\"noopener\">Набор для фальсификации</a>, <a href=\"https://next.dnd.su/equipment/227-costume\" target=\"_blank\" rel=\"noopener\">Костюм</a>, <a href=\"https://next.dnd.su/equipment/224-fine-clothes\" target=\"_blank\" rel=\"noopener\">Отличная одежда</a>, 15 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/14370-forgery-kit\" data-name=\"Набор для фальсификации [Forgery Kit]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Набор для фальсификации</a>, <a href=\"/equipment/227-costume\" data-name=\"Костюм [Costume]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Костюм</a>, <a href=\"/equipment/224-fine-clothes\" data-name=\"Отличная одежда [Fine Clothes]\" data-dis=\"0\" data-acc=\"0\" data-pos=\"0\">Отличная одежда</a>, 15 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Совсем мало времени прошло после того, как вы стали достаточно взрослы, чтобы заказывать эль — а у вас уже появилось любимое место в каждой таверне в окрестностях десяти миль. От трактира вечером к колодцам поутру, вы научились наживаться на несчастных, ищущих утешивших бы их лжи — возможно, фальшивого зелья или поддельных записей о родословной.</p>",
+  "other": {}
+ },
+ {
+  "id": 955,
+  "slug": "bejeweled-conclave-spy",
+  "name": "Шпион Самоцветного конклава",
+  "en": "Bejeweled Conclave Spy",
+  "source": "Arcana Unleashed",
+  "abilities": [
+   "dex",
+   "wis",
+   "cha"
+  ],
+  "feat": {
+   "id": 510,
+   "name": "Колдовское красноречие",
+   "html": "<a data-feat=\"510\">Колдовское красноречие</a>"
+  },
+  "skills": [
+   "perception",
+   "deception"
+  ],
+  "tools": {
+   "text": "Набор для грима",
+   "html": "<a href=\"https://next.dnd.su/equipment/14369-disguise-kit\" target=\"_blank\" rel=\"noopener\">Набор для грима</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Набор для грима, Отличная одежда, Духи, 5 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/14369-disguise-kit\" target=\"_blank\" rel=\"noopener\">Набор для грима</a>, <a href=\"https://next.dnd.su/equipment/224-fine-clothes\" target=\"_blank\" rel=\"noopener\">Отличная одежда</a>, <a href=\"https://next.dnd.su/equipment/252-perfume\" target=\"_blank\" rel=\"noopener\">Духи</a>, 5 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/14369-disguise-kit\" data-name=\"Набор для грима [Disguise Kit]\">Набор для грима</a>, <a href=\"/equipment/224-fine-clothes\" data-name=\"Отличная одежда [Fine Clothes]\">Отличная одежда</a>, <a href=\"/equipment/252-perfume\" data-name=\"Духи [Perfume]\">Духи</a>, 5 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>На публике вы — придворный, посредник или артист, но за этим обаятельным образом скрывается охочий до тайн ум. Вы обучались у очарователей Самоцветного конклава; теперь вы используете ваши обаяние и остроумие (с капелькой магии), чтобы внедряться в организации и вызнавать тайны.</p>",
+  "other": {}
+ },
+ {
+  "id": 956,
+  "slug": "cosmic-dawn-experiment",
+  "name": "Эксперимент Зари мироздания",
+  "en": "Cosmic Dawn Experiment",
+  "source": "Arcana Unleashed",
+  "abilities": [
+   "str",
+   "dex",
+   "con"
+  ],
+  "feat": {
+   "id": 518,
+   "name": "Преобразованная анатомия",
+   "html": "<a data-feat=\"518\">Преобразованная анатомия</a>"
+  },
+  "skills": [
+   "athletics",
+   "survival"
+  ],
+  "tools": {
+   "text": "Ремесленные инструменты",
+   "html": "Ремесленные инструменты"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Ремесленные инструменты (выбранные выше), Рюкзак, Мантия, Дорожная одежда, 30 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) Ремесленные инструменты (выбранные выше), <a href=\"https://next.dnd.su/equipment/206-backpack\" target=\"_blank\" rel=\"noopener\">Рюкзак</a>, <a href=\"https://next.dnd.su/equipment/261-robe\" target=\"_blank\" rel=\"noopener\">Мантия</a>, <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a>, 30 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) Ремесленные инструменты (выбранные выше), <a href=\"/equipment/206-backpack\" data-name=\"Рюкзак [Backpack]\">Рюкзак</a>, <a href=\"/equipment/261-robe\" data-name=\"Мантия [Robe]\">Мантия</a>, <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler\">Дорожная одежда</a>, 30 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Ваше тело было изменено магией преобразования Вестников Зари мироздания. Может быть, вы случайно оказались в области действия одного из экспериментов этой организации, а может быть, вы сами были Вестником и пытались мощью магии улучшить ваше тело. Как бы это ни произошло, теперь вы извлекаете пользу из необычности вашей анатомии.</p>",
+  "other": {}
+ },
+ {
+  "id": 931,
+  "slug": "lorwyn-expert",
+  "name": "Эксперт Лорвина",
+  "en": "Lorwyn Expert",
+  "source": "Lorwyn: First Light",
+  "abilities": [
+   "str",
+   "con",
+   "wis"
+  ],
+  "feat": {
+   "id": 438,
+   "name": "Дитя солнца",
+   "html": "<a data-feat=\"438\">Дитя солнца</a>"
+  },
+  "skills": [
+   "athletics",
+   "nature"
+  ],
+  "tools": {
+   "text": "Инструменты картографа",
+   "html": "<a href=\"https://next.dnd.su/equipment/14355-cartographers-tools\" target=\"_blank\" rel=\"noopener\">Инструменты картографа</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Боевой посох, Инструменты картографа, Рюкзак, Корзина, 4 листа Пергамента, Верёвка, Дорожная одежда, 29 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/1-quarterstaff\" target=\"_blank\" rel=\"noopener\">Боевой посох</a>, <a href=\"https://next.dnd.su/equipment/14355-cartographers-tools\" target=\"_blank\" rel=\"noopener\">Инструменты картографа</a>, <a href=\"https://next.dnd.su/equipment/206-backpack\" target=\"_blank\" rel=\"noopener\">Рюкзак</a>, <a href=\"https://next.dnd.su/equipment/209-basket\" target=\"_blank\" rel=\"noopener\">Корзина</a>, 4 листа <a href=\"https://next.dnd.su/equipment/251-parchment\" target=\"_blank\" rel=\"noopener\">Пергамента</a>, <a href=\"https://next.dnd.su/equipment/262-rope\" target=\"_blank\" rel=\"noopener\">Верёвка</a>, <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a>, 29 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/1-quarterstaff\" data-name=\"Боевой посох [Quarterstaff]\">Боевой посох</a>, <a href=\"/equipment/14355-cartographers-tools\" data-name=\"Инструменты картографа [Cartographer’s Tools]\">Инструменты картографа</a>, <a href=\"/equipment/206-backpack\" data-name=\"Рюкзак [Backpack]\">Рюкзак</a>, <a href=\"/equipment/209-basket\" data-name=\"Корзина [Basket]\">Корзина</a>, 4 листа <a href=\"/equipment/251-parchment\" data-name=\"Пергамент [Parchment]\">Пергамента</a>, <a href=\"/equipment/262-rope\" data-name=\"Верёвка [Rope]\">Верёвка</a>, <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler\" s=\"\" clothes]'=\"\">Дорожная одежда</a>, 29 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Вы родом из Лорвина, земли вечного солнца, или изучали это место с большой страстью. Вы считаете величественное существо Эйрду живым воплощением солнца и любите отправляться в причудливые приключения. Вы дорожите близкими, пусть даже только в душе — ведь вы видели, как некоторые уходили в Шэдоумур и дальше и возвращались лишь бледной тенью самих себя. И всё же вы отважны и всегда жаждете нового опыта.</p>",
+  "other": {}
+ },
+ {
+  "id": 930,
+  "slug": "shadowmoor-expert",
+  "name": "Эксперт Шэдоумура",
+  "en": "Shadowmoor Expert",
+  "source": "Lorwyn: First Light",
+  "abilities": [
+   "dex",
+   "int",
+   "cha"
+  ],
+  "feat": {
+   "id": 437,
+   "name": "Проклинатель Шэдоумура",
+   "html": "<a data-feat=\"437\">Проклинатель Шэдоумура</a>"
+  },
+  "skills": [
+   "acrobatics",
+   "deception"
+  ],
+  "tools": {
+   "text": "Инструменты стеклодува",
+   "html": "<a href=\"https://next.dnd.su/equipment/14359-glassblowers-tools\" target=\"_blank\" rel=\"noopener\">Инструменты стеклодува</a>"
+  },
+  "equipment": {
+   "text": "Выберите А или Б: (А) Кинжал, Инструменты стеклодува, Рюкзак, Охотничий капкан, Лампа, 3 фляги Масла, Дорожная одежда, Бурдюк, 8 ЗМ; или (Б) 50 ЗМ",
+   "html": "Выберите А или Б: (А) <a href=\"https://next.dnd.su/equipment/4-dagger\" target=\"_blank\" rel=\"noopener\">Кинжал</a>, <a href=\"https://next.dnd.su/equipment/14359-glassblowers-tools\" target=\"_blank\" rel=\"noopener\">Инструменты стеклодува</a>, <a href=\"https://next.dnd.su/equipment/206-backpack\" target=\"_blank\" rel=\"noopener\">Рюкзак</a>, <a href=\"https://next.dnd.su/equipment/235-hunting-trap\" target=\"_blank\" rel=\"noopener\">Охотничий капкан</a>, <a href=\"https://next.dnd.su/equipment/240-lamp\" target=\"_blank\" rel=\"noopener\">Лампа</a>, 3 фляги <a href=\"https://next.dnd.su/equipment/249-oil\" target=\"_blank\" rel=\"noopener\">Масла</a>, <a href=\"https://next.dnd.su/equipment/225-travelers-clothes\" target=\"_blank\" rel=\"noopener\">Дорожная одежда</a>, <a href=\"https://next.dnd.su/equipment/273-waterskin\" target=\"_blank\" rel=\"noopener\">Бурдюк</a>, 8 ЗМ; или (Б) 50 ЗМ",
+   "raw": " Выберите А или Б: (А) <a href=\"/equipment/4-dagger\" data-name=\"Кинжал [Dagger]\">Кинжал</a>, <a href=\"/equipment/14359-glassblowers-tools\" data-name=\"Инструменты стеклодува [Glassblower’s Tools]\">Инструменты стеклодува</a>, <a href=\"/equipment/206-backpack\" data-name=\"Рюкзак [Backpack]\">Рюкзак</a>, <a href=\"/equipment/235-hunting-trap\" data-name=\"Охотничий капкан [Hunting Trap]\">Охотничий капкан</a>, <a href=\"/equipment/240-lamp\" data-name=\"Лампа [Lamp]\">Лампа</a>, 3 фляги <a href=\"/equipment/249-oil\" data-name=\"Масло [Oil]\">Масла</a>, <a href=\"/equipment/225-travelers-clothes\" data-name=\"Дорожная одежда [Traveler\" s=\"\" clothes]'=\"\">Дорожная одежда</a>, <a href=\"/equipment/273-waterskin\" data-name=\"Бурдюк [Waterskin]\">Бурдюк</a>, 8 ЗМ; или (Б) 50 ЗМ"
+  },
+  "desc": "<p>Вы родом из Шэдоумура или долгие годы изучали это мрачное, хаотичное место, вечно озарённое бледным лунным светом. Вы можете выживать в беспощадных условиях Шэдоумура благодаря уму и хитрости, а можете держать угрозы на расстоянии силой и отвагой. Где бы вы ни оказались, вы ясно понимаете: дружба — редкий ресурс. Умение знать, кому доверять, а кого держать на расстоянии вытянутой руки, для вас не просто практичность — зачастую это вопрос жизни и смерти.</p>",
+  "other": {}
+ }
+]

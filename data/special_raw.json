@@ -1,0 +1,558 @@
+{
+ "warlock/invocations": [
+  {
+   "name": "Мистическое копьё",
+   "en": "Eldritch Spear",
+   "source": "PH24",
+   "level": 2,
+   "group": "cantrip",
+   "tags": null,
+   "req": "Требования: уровень Колдуна 2 или выше, заговор Колдуна, наносящий урон",
+   "html": "<p>Выберите один известный вам наносящий урон <a href=\"https://next.dnd.su/spells/?level=0&amp;class=20&amp;sortBy=level\" target=\"_blank\" rel=\"noopener\">заговор Колдуна</a>; дистанция этого заговора должна быть не менее 10 футов. Когда вы сотворяете этот заговор, его дистанция увеличивается на число, равное вашему уровню Колдуна, умноженному на 30.</p><p><strong><em>Повторяемость.</em></strong> Вы можете выбирать это воззвание более одного раза. Каждый раз вы должны выбирать новый заговор, удовлетворяющий требованиям.</p>"
+  },
+  {
+   "name": "Мучительный взрыв",
+   "en": "Agonizing Blast",
+   "source": "PH24",
+   "level": 2,
+   "group": "cantrip",
+   "tags": null,
+   "req": "Требования: уровень Колдуна 2 или выше, заговор Колдуна, наносящий урон",
+   "html": "<p>Выберите один известный вам наносящий урон <a href=\"https://next.dnd.su/spells/?level=0&amp;class=20&amp;sortBy=level\" target=\"_blank\" rel=\"noopener\">заговор Колдуна</a>. Вы можете добавлять ваш модификатор Харизмы к броскам урона этого заговора.</p><p><strong><em>Повторяемость.</em></strong> Вы можете выбирать это воззвание более одного раза. Каждый раз вы должны выбирать новый заговор, удовлетворяющий требованиям.</p>"
+  },
+  {
+   "name": "Отталкивающий заряд",
+   "en": "Repelling Blast",
+   "source": "PH24",
+   "level": 2,
+   "group": "cantrip",
+   "tags": null,
+   "req": "Требования: уровень Колдуна 2 или выше, заговор Колдуна, наносящий урон броском атаки",
+   "html": "<p>Выберите один известный вам наносящий урон <a href=\"https://next.dnd.su/spells/?level=0&amp;class=20&amp;sortBy=level\" target=\"_blank\" rel=\"noopener\">заговор Колдуна</a>; этот заговор должен наносить урон броском атаки. Когда вы попадаете этим заговором по существу Большого размера или меньше, вы можете оттолкнуть это существо на расстояние вплоть до 10 футов прямо от вас.</p><p><strong><em>Повторяемость.</em></strong> Вы можете выбирать это воззвание более одного раза. Каждый раз вы должны выбирать новый заговор, удовлетворяющий требованиям.</p>"
+  },
+  {
+   "name": "Доспех теней",
+   "en": "Armor of Shadows",
+   "source": "PH24",
+   "level": 0,
+   "group": "spells",
+   "tags": null,
+   "req": "",
+   "html": "<p>Вы можете сотворять заклинание <a data-spell=\"10563\">Доспех мага</a> на себя без траты ячеек заклинаний.</p>"
+  },
+  {
+   "name": "Потусторонний прыжок",
+   "en": "Otherworldly Leap",
+   "source": "PH24",
+   "level": 2,
+   "group": "spells",
+   "tags": null,
+   "req": "Требования: уровень Колдуна 2 или выше",
+   "html": "<p>Вы можете сотворять заклинание <a data-spell=\"10288\">Прыжок</a> на себя без траты ячеек заклинаний.</p>"
+  },
+  {
+   "name": "Мощь Исчадия",
+   "en": "Fiendish Vigor",
+   "source": "PH24",
+   "level": 2,
+   "group": "spells",
+   "tags": null,
+   "req": "Требования: уровень Колдуна 2 или выше",
+   "html": "<p>Вы можете сотворять заклинание <a data-spell=\"10504\">Псевдожизнь</a> на себя без траты ячеек заклинаний. Когда вы сотворяете это заклинание таким образом, вы не бросаете кости для определения <a href=\"https://next.dnd.su/glossary/temporary-hit-points\" target=\"_blank\" rel=\"noopener\">Временных хитов</a>, а автоматически получаете максимальные значения костей.</p>"
+  },
+  {
+   "name": "Восходящий шаг",
+   "en": "Ascendant Step",
+   "source": "PH24",
+   "level": 5,
+   "group": "spells",
+   "tags": null,
+   "req": "Требования: уровень Колдуна 5 или выше",
+   "html": "<p>Вы можете сотворять заклинание <a data-spell=\"10560\">Левитация</a> на себя без траты ячеек заклинаний.</p>"
+  },
+  {
+   "name": "Маска многих лиц",
+   "en": "Mask of Many Faces",
+   "source": "PH24",
+   "level": 2,
+   "group": "spells",
+   "tags": null,
+   "req": "Требования: уровень Колдуна 2 или выше",
+   "html": "<p>Вы можете сотворять заклинание <a data-spell=\"10480\">Маскировка</a> без траты ячеек заклинаний.</p>"
+  },
+  {
+   "name": "Мастер бесчисленных обликов",
+   "en": "Master of Myriad Forms",
+   "source": "PH24",
+   "level": 5,
+   "group": "spells",
+   "tags": null,
+   "req": "Требования: уровень Колдуна 5 или выше",
+   "html": "<p>Вы можете сотворять заклинание <a data-spell=\"10420\">Смена обличия</a> без траты ячеек заклинаний.</p>"
+  },
+  {
+   "name": "Туманные видения",
+   "en": "Misty Visions",
+   "source": "PH24",
+   "level": 2,
+   "group": "spells",
+   "tags": null,
+   "req": "Требования: уровень Колдуна 2 или выше",
+   "html": "<p>Вы можете сотворять заклинание <a data-spell=\"10642\">Безмолвный образ</a> без траты ячеек заклинаний.</p>"
+  },
+  {
+   "name": "Один среди теней",
+   "en": "One with Shadows",
+   "source": "PH24",
+   "level": 5,
+   "group": "spells",
+   "tags": null,
+   "req": "Требования: уровень Колдуна 5 или выше",
+   "html": "<p>Пока вы находитесь в области <a href=\"https://next.dnd.su/glossary/dim-light\" target=\"_blank\" rel=\"noopener\">Тусклого света</a> или <a href=\"https://next.dnd.su/glossary/darkness\" target=\"_blank\" rel=\"noopener\">Темноты</a>, вы можете сотворять заклинание <a data-spell=\"10555\">Невидимость</a> на себя без траты ячеек заклинаний.</p>"
+  },
+  {
+   "name": "Видения дальних земель",
+   "en": "Visions of Distant Realms",
+   "source": "PH24",
+   "level": 9,
+   "group": "spells",
+   "tags": null,
+   "req": "Требования: уровень Колдуна 9 или выше",
+   "html": "<p>Вы можете сотворять заклинание <a data-spell=\"10427\">Магический глаз</a> без траты ячеек заклинаний.</p>"
+  },
+  {
+   "name": "Могильный шёпот",
+   "en": "Whispers of the Grave",
+   "source": "PH24",
+   "level": 7,
+   "group": "spells",
+   "tags": null,
+   "req": "Требования: уровень Колдуна 7 или выше",
+   "html": "<p>Вы можете сотворять заклинание <a data-spell=\"10649\">Разговор с мёртвыми</a> без траты ячеек заклинаний.</p>"
+  },
+  {
+   "name": "Договор клинка",
+   "en": "Pact of the Blade",
+   "source": "PH24",
+   "level": 0,
+   "group": "pact_blade",
+   "tags": null,
+   "req": "",
+   "html": "<p><a href=\"https://next.dnd.su/glossary/bonus-action\" target=\"_blank\" rel=\"noopener\">Бонусным действием</a> вы можете призвать в вашу руку оружие договора – Простое или Воинское Рукопашное оружие на ваш выбор, с которым вы создаёте связь — или создать связь с магическим оружием, которого вы касаетесь; вы не можете создать связь с магическим оружием, если на него настроено другое существо или если другой Колдун создал с ним такую связь. Пока связь не прервётся, вы обладаете владением этим оружием и можете использовать его как <a href=\"https://next.dnd.su/glossary/spellcasting-focus\" target=\"_blank\" rel=\"noopener\">Заклинательную фокусировку</a>.<br>Когда вы атакуете оружием, с которым создали такую связь, вы можете использовать для бросков атаки и урона ваш модификатор Харизмы вместо Силы или Ловкости; кроме того, наносимый вами этим оружием урон может быть не обычным типом урона оружия, а Некротическим, Психическим или уроном Излучением.<br>Ваша связь с оружием заканчивается, если вы используете вышеописанное <a href=\"https://next.dnd.su/glossary/bonus-action\" target=\"_blank\" rel=\"noopener\">Бонусное действие</a> снова, если оружие находится по меньшей мере 1 минуту дальше, чем в 5 футах от вас, или если вы умираете. Призванное оружие исчезает, когда ваша связь заканчивается.</p>"
+  },
+  {
+   "name": "Жаждущий клинок",
+   "en": "Thirsting Blade",
+   "source": "PH24",
+   "level": 5,
+   "group": "pact_blade",
+   "tags": null,
+   "req": "Требования: уровень Колдуна 5 или выше, воззвание «Договор клинка»",
+   "html": "<p>Вы получаете умение <a>Дополнительная атака</a>, но только для вашего оружия договора. Когда в ваш ход вы используете <a href=\"https://next.dnd.su/glossary/attack\" target=\"_blank\" rel=\"noopener\">действие Атака</a> с оружием договора, вы можете совершить не одну, а две атаки.</p>"
+  },
+  {
+   "name": "Мистическая кара",
+   "en": "Eldritch Smite",
+   "source": "PH24",
+   "level": 5,
+   "group": "pact_blade",
+   "tags": null,
+   "req": "Требования: уровень Колдуна 5 или выше, воззвание «Договор клинка»",
+   "html": "<p>Один раз в ход, когда вы попадаете по существу вашим оружием договора, вы можете потратить одну ячейку Магии договора, чтобы нанести 1к8 дополнительного Силового урона + ещё 1к8 дополнительного Силового урона за каждый уровень ячейки, и вы можете причинить цели состояние <a href=\"https://next.dnd.su/glossary/prone\" target=\"_blank\" rel=\"noopener\">Опрокинутый</a>, если она Огромного размера или меньше.</p>"
+  },
+  {
+   "name": "Пожирающий клинок",
+   "en": "Devouring Blade",
+   "source": "PH24",
+   "level": 12,
+   "group": "pact_blade",
+   "tags": null,
+   "req": "Требования: уровень Колдуна 12 или выше, воззвание «Жаждущий клинок»",
+   "html": "<p>Ваше воззвание «<a>Жаждущий клинок</a>» дарует вам две дополнительные атаки, а не одну.</p>"
+  },
+  {
+   "name": "Пьющий жизни",
+   "en": "Lifedrinker",
+   "source": "PH24",
+   "level": 9,
+   "group": "pact_blade",
+   "tags": null,
+   "req": "Требования: уровень Колдуна 9 или выше, воззвание «Договор клинка»",
+   "html": "<p>Один раз в ход, когда вы попадаете по существу вашим оружием договора, вы можете нанести этому существу 1к6 дополнительного урона Излучением или Некротического или Психического урона (на ваш выбор), и вы можете потратить одну вашу <a href=\"https://next.dnd.su/glossary/hit-point-dice\" target=\"_blank\" rel=\"noopener\">Кость хитов</a>, бросить её и восстановить количество <a href=\"https://next.dnd.su/glossary/hit-points\" target=\"_blank\" rel=\"noopener\">Хитов</a>, равное результату броска + ваш модификатор Телосложения (минимум 1 Хит).</p>"
+  },
+  {
+   "name": "Договор гримуара",
+   "en": "Pact of the Tome",
+   "source": "PH24",
+   "level": 0,
+   "group": "pact_tome",
+   "tags": null,
+   "req": "",
+   "html": "<p>Сплетая вместе нити теней, вы призываете в вашу руку книгу, появляющуюся в конце <a href=\"https://next.dnd.su/glossary/short-rest\" target=\"_blank\" rel=\"noopener\">Короткого</a> или <a href=\"https://next.dnd.su/glossary/long-rest\" target=\"_blank\" rel=\"noopener\">Долгого отдыха</a>. Эта Книга теней (вы определяете её внешний вид) содержит таинственную магию, доступную только вам и дарующую вам описанные ниже преимущества. Книга исчезает, если вы умираете или призываете с помощью этого воззвания другую книгу.<br><b><i>Заговоры и Ритуалы</i></b>. Когда книга появляется, выберите три <a href=\"https://next.dnd.su/spells/?level=0\" target=\"_blank\" rel=\"noopener\">заговора</a>, и выберите два <a href=\"https://next.dnd.su/spells/?level=1&amp;ritual=2&amp;sortBy=level\" target=\"_blank\" rel=\"noopener\">заклинания 1-го уровня, у которых есть метка Ритуал</a>. Эти заклинания могут быть из списка заклинаний любого класса, но вы не можете выбирать уже подготовленные вами заклинания. Пока книга находится у вас, у вас подготовлены эти выбранные заклинания, и они считаются для вас заклинаниями Колдуна.<br><b><i>Заклинательная фокусировка</i></b>. Вы можете использовать эту книгу как <a href=\"https://next.dnd.su/glossary/spellcasting-focus\" target=\"_blank\" rel=\"noopener\">Заклинательную фокусировку</a>.</p>"
+  },
+  {
+   "name": "Дар защитников",
+   "en": "Gift of the Protectors",
+   "source": "PH24",
+   "level": 9,
+   "group": "pact_tome",
+   "tags": null,
+   "req": "Требования: уровень Колдуна 9 или выше, воззвание «Договор гримуара»",
+   "html": "<p>Когда вы призываете вашу Книгу теней, теперь в ней появляется новая страница. С вашего разрешения существо может действием написать своё имя на этой странице; страница может вместить имена в количестве, равном вашему модификатору Харизмы (минимум 1 имя).<br>Когда <a href=\"https://next.dnd.su/glossary/hit-points\" target=\"_blank\" rel=\"noopener\">Хиты</a> существа, чьё имя записано на этой странице, опускаются до 0, но оно не <a href=\"https://next.dnd.su/glossary/death.instant\" target=\"_blank\" rel=\"noopener\">убито мгновенно</a>, магическим образом <a href=\"https://next.dnd.su/glossary/hit-points\" target=\"_blank\" rel=\"noopener\">Хиты</a> существа опускаются не до 0, а только до 1. Как только эта магия сработает, ни одно существо не сможет получить её преимущество, пока вы не завершите <a href=\"https://next.dnd.su/glossary/long-rest\" target=\"_blank\" rel=\"noopener\">Долгий отдых</a>.<br>Действием <a href=\"https://next.dnd.su/glossary/magic\" target=\"_blank\" rel=\"noopener\">Магия</a> вы можете коснуться страницы и стереть с неё любое из написанных имён.</p>"
+  },
+  {
+   "name": "Договор цепи",
+   "en": "Pact of the Chain",
+   "source": "PH24",
+   "level": 0,
+   "group": "pact_chain",
+   "tags": null,
+   "req": "",
+   "html": "<p>Вы узнаёте заклинание <a data-spell=\"10508\">Обретение фамильяра</a>, и вы можете сотворять его одним действием <a href=\"https://next.dnd.su/glossary/magic\" target=\"_blank\" rel=\"noopener\">Магия</a> без траты ячейки заклинаний.<br>Когда вы сотворяете это заклинание, вы можете выбрать как одну из обычных форм фамильяров, так и одну из следующих: <a href=\"https://next.dnd.su/bestiary/21409-imp\" target=\"_blank\" rel=\"noopener\">Бес</a>, <a href=\"https://next.dnd.su/bestiary/21515-quasit\" target=\"_blank\" rel=\"noopener\">Квазит</a>, <a href=\"https://next.dnd.su/bestiary/21509-pseudodragon\" target=\"_blank\" rel=\"noopener\">Псевдодракон</a>, <a href=\"https://next.dnd.su/bestiary/21552-skeleton\" target=\"_blank\" rel=\"noopener\">Скелет</a>, <a href=\"https://next.dnd.su/bestiary/21553-slaad-tadpole\" target=\"_blank\" rel=\"noopener\">Слаад головастик</a>, <a href=\"https://next.dnd.su/bestiary/21565-sprite\" target=\"_blank\" rel=\"noopener\">Спрайт</a>, <a href=\"https://next.dnd.su/bestiary/21561-sphinx-of-wonder\" target=\"_blank\" rel=\"noopener\">Сфинкс любознательности</a> или <a href=\"https://next.dnd.su/bestiary/21607-venomous-snake\" target=\"_blank\" rel=\"noopener\">Ядовитая змея</a>.<br>Кроме того, когда вы совершаете действие <a href=\"https://next.dnd.su/glossary/attack\" target=\"_blank\" rel=\"noopener\">Атака</a>, вы можете пожертвовать одной из ваших атак, чтобы позволить вашему фамильяру <a href=\"https://next.dnd.su/glossary/reaction\" target=\"_blank\" rel=\"noopener\">Реакцией</a> совершить одну из его атак.</p>"
+  },
+  {
+   "name": "Облачение хозяина цепи",
+   "en": "Investment of the Chain Master",
+   "source": "PH24",
+   "level": 5,
+   "group": "pact_chain",
+   "tags": null,
+   "req": "Требования: уровень Колдуна 5 или выше, воззвание «Договор цепи»",
+   "html": "<p>Когда вы сотворяете Обретение фамильяра, вы усиливаете призываемого фамильяра частичкой вашей мистической силы, что даёт ему следующие преимущества:<br><b><i>Воздушный или водный.</i></b> Фамильяр получает либо <a href=\"https://next.dnd.su/glossary/fly-speed\" target=\"_blank\" rel=\"noopener\">Скорость полёта</a> 40 футов, либо <a href=\"https://next.dnd.su/glossary/swim-speed\" target=\"_blank\" rel=\"noopener\">Скорость плавания</a> 40 футов (на ваш выбор).<br><b><i>Быстрая атака.</i></b> <a href=\"https://next.dnd.su/glossary/bonus-action\" target=\"_blank\" rel=\"noopener\">Бонусным действием</a> вы можете приказать фамильяру совершить действие <a href=\"https://next.dnd.su/glossary/attack\" target=\"_blank\" rel=\"noopener\">Атака</a>.<br><i><b>Некротический урон или урон Излучением.</b></i> Когда фамильяр наносит Дробящий, Колющий или Рубящий урон, по вашему выбору тип урона может быть вместо этого Некротическим уроном или уроном Излучением.<br><b><i>Ваша сложность спасброска.</i></b> Если ваш фамильяр заставляет другое существо пройти <a href=\"https://next.dnd.su/glossary/saving-throw\" target=\"_blank\" rel=\"noopener\">спасбросок</a>, при этом используется ваша <a href=\"https://next.dnd.su/mechanics/spellcasting#saves\" target=\"_blank\" rel=\"noopener\">Сл спасброска заклинаний</a>.<br><b><i>Сопротивление</i></b>. Когда фамильяр получает урон, вы можете <a href=\"https://next.dnd.su/glossary/reaction\" target=\"_blank\" rel=\"noopener\">Реакцией</a> даровать <a href=\"https://next.dnd.su/glossary/resistance\" target=\"_blank\" rel=\"noopener\">Сопротивление</a> этому урону.</p>"
+  },
+  {
+   "name": "Взор двух умов",
+   "en": "Gaze of Two Minds",
+   "source": "PH24",
+   "level": 5,
+   "group": "other",
+   "tags": null,
+   "req": "Требования: уровень Колдуна 5 или выше",
+   "html": "<p>Вы можете <a href=\"https://next.dnd.su/glossary/bonus-action\" target=\"_blank\" rel=\"noopener\">Бонусным действием</a> коснуться согласного существа и воспринимать окружение его чувствами до конца вашего следующего хода. Пока это существо находится на том же плане существования, что и вы, вы можете <a href=\"https://next.dnd.su/glossary/bonus-action\" target=\"_blank\" rel=\"noopener\">Бонусным действием</a> поддержать эту связь, продлив её до конца вашего следующего хода. Если вы не поддерживаете её таким образом, связь прерывается.<br>Пока вы воспринимаете чувствами этого другого существа, вы получаете преимущества любых особых чувств этого существа, и, пока вы оба находитесь в пределах 60 футов друг от друга, вы можете сотворять заклинания, как будто вы находитесь в пространстве этого существа (вы по-прежнему можете сотворять заклинания из вашего пространства).</p>"
+  },
+  {
+   "name": "Дар глубин",
+   "en": "Gift of the Depths",
+   "source": "PH24",
+   "level": 5,
+   "group": "other",
+   "tags": null,
+   "req": "Требования: уровень Колдуна 5 или выше",
+   "html": "<p>Вы можете дышать под водой, и вы получаете <a href=\"https://next.dnd.su/glossary/swim-speed\" target=\"_blank\" rel=\"noopener\">Скорость плавания</a>, равную вашей <a href=\"https://next.dnd.su/glossary/speed\" target=\"_blank\" rel=\"noopener\">Скорости</a>.<br>Вы также можете сотворить заклинание <a data-spell=\"10310\">Подводное дыхание</a> один раз без траты ячейки заклинаний, и вы восстанавливаете способность сделать это после завершения <a href=\"https://next.dnd.su/glossary/long-rest\" target=\"_blank\" rel=\"noopener\">Долгого отдыха</a>.</p>"
+  },
+  {
+   "name": "Уроки древних",
+   "en": "Lessons of the First Ones",
+   "source": "PH24",
+   "level": 2,
+   "group": "other",
+   "tags": null,
+   "req": "Требования: уровень Колдуна 2 или выше",
+   "html": "<p>Вы получили знания от древней сущности мультивселенной, что позволяет вам получить одну <a href=\"https://next.dnd.su/feats/?category=origin\" target=\"_blank\" rel=\"noopener\">Черту происхождения</a>.</p><p><strong><em>Повторяемость.</em></strong> Вы можете выбирать это воззвание более одного раза. Каждый раз вы должны выбирать новую <a href=\"https://next.dnd.su/feats/?category=origin\" target=\"_blank\" rel=\"noopener\">Черту происхождения</a>.</p>"
+  },
+  {
+   "name": "Ведьмачий взор",
+   "en": "Witch Sight",
+   "source": "PH24",
+   "level": 15,
+   "group": "other",
+   "tags": null,
+   "req": "Требования: уровень Колдуна 15 или выше",
+   "html": "<p>Вы получаете <a href=\"https://next.dnd.su/glossary/truesight\" target=\"_blank\" rel=\"noopener\">Истинное зрение</a> дальностью 30 футов.</p>"
+  },
+  {
+   "name": "Дьявольское зрение",
+   "en": "Devil’s Sight",
+   "source": "PH24",
+   "level": 2,
+   "group": "other",
+   "tags": null,
+   "req": "Требования: уровень Колдуна 2 или выше",
+   "html": "<p>Вы можете нормально видеть в <a href=\"https://next.dnd.su/glossary/dim-light\" target=\"_blank\" rel=\"noopener\">Тусклом свете</a> и <a href=\"https://next.dnd.su/glossary/darkness\" target=\"_blank\" rel=\"noopener\">Темноте</a> (как магической, так и не магической) в пределах 120 футов от вас.</p>"
+  },
+  {
+   "name": "Мистический разум",
+   "en": "Eldritch Mind",
+   "source": "PH24",
+   "level": 0,
+   "group": "other",
+   "tags": null,
+   "req": "",
+   "html": "<p>Вы совершаете с <a href=\"https://next.dnd.su/glossary/advantage\" target=\"_blank\" rel=\"noopener\">Преимуществом</a> <a href=\"https://next.dnd.su/glossary/saving-throw\" target=\"_blank\" rel=\"noopener\">спасброски</a> Телосложения для поддержания <a href=\"https://next.dnd.su/glossary/concentration\" target=\"_blank\" rel=\"noopener\">Концентрации</a>.</p>"
+  }
+ ],
+ "fighter/maneuvers": [
+  {
+   "name": "Активное уклонение",
+   "en": "Evasive Footwork",
+   "source": "PH24",
+   "level": 0,
+   "group": null,
+   "tags": "bonus,armor",
+   "req": "",
+   "html": "<a href=\"https://next.dnd.su/glossary/bonus-action\" target=\"_blank\" rel=\"noopener\">Бонусным действием</a> вы можете потратить одну <a>Кость превосходства</a> и совершить действие <a href=\"https://next.dnd.su/glossary/disengage\" target=\"_blank\" rel=\"noopener\">Отход</a>. Бросьте эту кость; до начала вашего следующего хода вы получаете бонус к вашему <a href=\"https://next.dnd.su/glossary/armor-class\" target=\"_blank\" rel=\"noopener\">КЗ</a>, равный результату броска."
+  },
+  {
+   "name": "Атака с выпадом",
+   "en": "Lunging Attack",
+   "source": "PH24",
+   "level": 0,
+   "group": null,
+   "tags": "bonus,on_attack,damage",
+   "req": "",
+   "html": "<a href=\"https://next.dnd.su/glossary/bonus-action\" target=\"_blank\" rel=\"noopener\">Бонусным действием</a> вы можете потратить одну <a>Кость превосходства</a> и совершить действие <a href=\"https://next.dnd.su/glossary/dash\" target=\"_blank\" rel=\"noopener\">Рывок</a>. В этот ход вы можете добавить Кость превосходства к <a href=\"https://next.dnd.su/glossary/damage-roll\" target=\"_blank\" rel=\"noopener\">броску урона</a> рукопашной атаки действия <a href=\"https://next.dnd.su/glossary/attack\" target=\"_blank\" rel=\"noopener\">Атака</a>, если непосредственно перед попаданием этой атакой перемещались по прямой линии не менее 5 футов."
+  },
+  {
+   "name": "Атака с манёвром",
+   "en": "Maneuvering Attack",
+   "source": "PH24",
+   "level": 0,
+   "group": null,
+   "tags": "on_attack,on_hit,damage",
+   "req": "",
+   "html": "Когда вы попадаете по существу <a href=\"https://next.dnd.su/glossary/attack-roll\" target=\"_blank\" rel=\"noopener\">броском атаки</a>, можете потратить одну <a>Кость превосходства</a> и провести манёвр, перемещая одного вашего товарища в другое место. Добавьте бросок Кости превосходства к <a href=\"https://next.dnd.su/glossary/damage-roll\" target=\"_blank\" rel=\"noopener\">броску урона</a> атаки и выберите согласное существо, которое может видеть или слышать вас. Это существо может <a href=\"https://next.dnd.su/glossary/reaction\" target=\"_blank\" rel=\"noopener\">Реакцией</a> переместиться на расстояние вплоть до половины своей<a href=\"https://next.dnd.su/glossary/speed\" target=\"_blank\" rel=\"noopener\">Скорости</a>, не вызывая <a href=\"https://next.dnd.su/glossary/opportunity-attacks\" target=\"_blank\" rel=\"noopener\">Провоцированных атак</a> от цели вашей атаки."
+  },
+  {
+   "name": "Атака с угрозой",
+   "en": "Menacing Attack",
+   "source": "PH24",
+   "level": 0,
+   "group": null,
+   "tags": "on_attack,on_hit,damage,save",
+   "req": "",
+   "html": "Когда вы попадаете по существу <a href=\"https://next.dnd.su/glossary/attack-roll\" target=\"_blank\" rel=\"noopener\">броском атаки</a>, можете потратить одну <a>Кость превосходства</a>, чтобы попытаться испугать цель. Добавьте бросок Кости превосходства к <a href=\"https://next.dnd.su/glossary/damage-roll\" target=\"_blank\" rel=\"noopener\">броску урона</a> атаки. Цель должна преуспеть в <a href=\"https://next.dnd.su/glossary/saving-throw\" target=\"_blank\" rel=\"noopener\">спасброске</a> Мудрости, иначе получит состояние <a href=\"https://next.dnd.su/glossary/frightened\" target=\"_blank\" rel=\"noopener\">Испуганный</a> до конца вашего следующего хода."
+  },
+  {
+   "name": "Атака с финтом",
+   "en": "Feinting Attack",
+   "source": "PH24",
+   "level": 0,
+   "group": null,
+   "tags": "bonus,on_attack,damage",
+   "req": "",
+   "html": "<a href=\"https://next.dnd.su/glossary/bonus-action\" target=\"_blank\" rel=\"noopener\">Бонусным действием</a> вы можете потратить одну <a>Кость превосходства</a> на финт; выберите целью одно существо в пределах 5 футов от вас. В этом ходу вы совершаете с <a href=\"https://next.dnd.su/glossary/advantage\" target=\"_blank\" rel=\"noopener\">Преимуществом</a> следующий <a href=\"https://next.dnd.su/glossary/attack-roll\" target=\"_blank\" rel=\"noopener\">бросок атаки</a> по этой цели. Добавьте Кость превосходства к <a href=\"https://next.dnd.su/glossary/damage-roll\" target=\"_blank\" rel=\"noopener\">броску урона</a> этой атаки, если она попадёт."
+  },
+  {
+   "name": "Засада",
+   "en": "Ambush",
+   "source": "PH24",
+   "level": 0,
+   "group": null,
+   "tags": "check",
+   "req": "",
+   "html": "Когда вы совершаете <a href=\"https://next.dnd.su/glossary/ability-check\" target=\"_blank\" rel=\"noopener\">проверку Ловкости</a> (Скрытность) или бросок <a href=\"https://next.dnd.su/glossary/initiative\" target=\"_blank\" rel=\"noopener\">Инициативы</a>, можете потратить <a>Кость превосходства</a> и добавить её к броску. Вы не можете делать это, если у вас есть состояние <a href=\"https://next.dnd.su/glossary/incapacitated\" target=\"_blank\" rel=\"noopener\">Недееспособный</a>."
+  },
+  {
+   "name": "Командирский напор",
+   "en": "Commanding Presence",
+   "source": "PH24",
+   "level": 0,
+   "group": null,
+   "tags": "check",
+   "req": "",
+   "html": "Когда вы совершаете <a href=\"https://next.dnd.su/glossary/ability-check\" target=\"_blank\" rel=\"noopener\">проверку Харизмы</a> (Выступление, Запугивание или Убеждение), вы можете потратить одну <a>Кость превосходства</a> и добавить эту кость к броску."
+  },
+  {
+   "name": "Обезоруживающая атака",
+   "en": "Disarming Attack",
+   "source": "PH24",
+   "level": 0,
+   "group": null,
+   "tags": "on_attack,on_hit,damage,save",
+   "req": "",
+   "html": "Когда вы попадаете по существу <a href=\"https://next.dnd.su/glossary/attack-roll\" target=\"_blank\" rel=\"noopener\">броском атаки</a>, можете потратить одну <a>Кость превосходства</a> и попытаться обезоружить цель. Добавьте бросок Кости превосходства к броску урона атаки. Цель должна преуспеть в <a href=\"https://next.dnd.su/glossary/saving-throw\" target=\"_blank\" rel=\"noopener\">спасброске</a> Силы, иначе уронит один удерживаемый ей объект на ваш выбор; объект падает в пространство цели."
+  },
+  {
+   "name": "Опрокидывающая атака",
+   "en": "Trip Attack",
+   "source": "PH24",
+   "level": 0,
+   "group": null,
+   "tags": "on_attack,on_hit,damage,save",
+   "req": "",
+   "html": "Когда вы попадаете по существу <a href=\"https://next.dnd.su/glossary/attack-roll\" target=\"_blank\" rel=\"noopener\">броском атаки</a> с оружием или <a href=\"https://next.dnd.su/glossary/unarmed-strike\" target=\"_blank\" rel=\"noopener\">Безоружным ударом</a>, можете потратить одну <a>Кость превосходства</a> и добавить её бросок к <a href=\"https://next.dnd.su/glossary/damage-roll\" target=\"_blank\" rel=\"noopener\">броску урона</a> этой атаки; если цель Большого размера или меньше, она должна преуспеть в <a href=\"https://next.dnd.su/glossary/saving-throw\" target=\"_blank\" rel=\"noopener\">спасброске</a> Силы, иначе получит состояние <a href=\"https://next.dnd.su/glossary/prone\" target=\"_blank\" rel=\"noopener\">Опрокинутый</a>."
+  },
+  {
+   "name": "Ответный удар",
+   "en": "Riposte",
+   "source": "PH24",
+   "level": 0,
+   "group": null,
+   "tags": "reaction,damage",
+   "req": "",
+   "html": "Когда существо промахивается по вам <a href=\"https://next.dnd.su/glossary/attack-roll\" target=\"_blank\" rel=\"noopener\">броском рукопашной атаки</a>, вы можете <a href=\"https://next.dnd.su/glossary/reaction\" target=\"_blank\" rel=\"noopener\">Реакцией</a> потратить одну <a>Кость превосходства</a>, чтобы совершить бросок рукопашной атаки по этому существу, с <a href=\"https://next.dnd.su/glossary/weapon-attack\" target=\"_blank\" rel=\"noopener\">оружием</a> или <a href=\"https://next.dnd.su/glossary/unarmed-strike\" target=\"_blank\" rel=\"noopener\">Безоружным ударом</a>. При попадании добавьте Кость превосходства к урону атаки."
+  },
+  {
+   "name": "Отвлекающий удар",
+   "en": "Distracting Strike",
+   "source": "PH24",
+   "level": 0,
+   "group": null,
+   "tags": "on_attack,on_hit,damage",
+   "req": "",
+   "html": "Когда вы попадаете по существу <a href=\"https://next.dnd.su/glossary/attack-roll\" target=\"_blank\" rel=\"noopener\">броском атаки</a>, можете потратить одну <a>Кость превосходства</a>, чтобы отвлечь цель. Добавьте бросок Кости превосходства к <a href=\"https://next.dnd.su/glossary/damage-roll\" target=\"_blank\" rel=\"noopener\">броску урона</a> атаки. Следующий бросок атаки по цели любым существом, кроме вас, будет совершаться с <a href=\"https://next.dnd.su/glossary/advantage\" target=\"_blank\" rel=\"noopener\">Преимуществом</a>, если атака совершается до начала вашего следующего хода."
+  },
+  {
+   "name": "Парирование",
+   "en": "Parry",
+   "source": "PH24",
+   "level": 0,
+   "group": null,
+   "tags": "reaction",
+   "req": "",
+   "html": "Когда другое существо наносит вам урон <a href=\"https://next.dnd.su/glossary/attack-roll\" target=\"_blank\" rel=\"noopener\">броском рукопашной атаки</a>, вы можете <a href=\"https://next.dnd.su/glossary/reaction\" target=\"_blank\" rel=\"noopener\">Реакцией</a> потратить одну <a>Кость превосходства</a> и уменьшить получаемый урон на число, равное броску Кости превосходства + ваш модификатор Силы или Ловкости (на ваш выбор)."
+  },
+  {
+   "name": "Подмена",
+   "en": "Bait and Switch",
+   "source": "PH24",
+   "level": 0,
+   "group": null,
+   "tags": "armor",
+   "req": "",
+   "html": "Когда в ваш ход вы находитесь в пределах 5 футов от другого существа, вы можете потратить одну <a>Кость превосходства</a> и не менее 5 футов перемещения, чтобы поменяться местами с этим существом. Существо должно быть согласно и не может иметь состояние <a href=\"https://next.dnd.su/glossary/incapacitated\" target=\"_blank\" rel=\"noopener\">Недееспособный</a>. Это перемещение не вызывает <a href=\"https://next.dnd.su/glossary/opportunity-attacks\" target=\"_blank\" rel=\"noopener\">Провоцированных атак</a>.<br>Бросьте Кость превосходства; до начала вашего следующего хода вы или существо, с которым вы поменялись (на ваш выбор) получаете бонус к <a href=\"https://next.dnd.su/glossary/armor-class\" target=\"_blank\" rel=\"noopener\">КЗ</a>, равный результату броска.<br>"
+  },
+  {
+   "name": "Провоцирующая атака",
+   "en": "Goading Attack",
+   "source": "PH24",
+   "level": 0,
+   "group": null,
+   "tags": "on_attack,on_hit,damage,save",
+   "req": "",
+   "html": "Когда вы попадаете по существу <a href=\"https://next.dnd.su/glossary/attack-roll\" target=\"_blank\" rel=\"noopener\">броском атаки</a>, можете потратить одну <a>Кость превосходства</a>, чтобы попытаться спровоцировать цель атаковать вас. Добавьте бросок Кости превосходства к броску урона атаки. Цель должна преуспеть в <a href=\"https://next.dnd.su/glossary/saving-throw\" target=\"_blank\" rel=\"noopener\">спасброске</a> Мудрости, иначе до конца вашего следующего хода будет совершать с <a href=\"https://next.dnd.su/glossary/disadvantage\" target=\"_blank\" rel=\"noopener\">Помехой</a> атаки по всем целям, кроме вас."
+  },
+  {
+   "name": "Рассекающая атака",
+   "en": "Sweeping Attack",
+   "source": "PH24",
+   "level": 0,
+   "group": null,
+   "tags": "on_attack,on_hit,damage",
+   "req": "",
+   "html": "Когда вы попадаете по существу <a href=\"https://next.dnd.su/glossary/attack-roll\" target=\"_blank\" rel=\"noopener\">броском рукопашной атаки</a> с <a href=\"https://next.dnd.su/glossary/weapon-attack\" target=\"_blank\" rel=\"noopener\">оружием</a> или <a href=\"https://next.dnd.su/glossary/unarmed-strike\" target=\"_blank\" rel=\"noopener\">Безоружным ударом</a>, можете потратить одну <a>Кость превосходства</a> и попытаться нанести урон другому существу. Выберите другое существо в пределах 5 футов от первоначальной цели и в пределах вашей досягаемости. Если исходный бросок атаки попал бы по второму существу, оно получает урон, равный броску Кости превосходства, того же типа, что урон исходной атаки."
+  },
+  {
+   "name": "Сплочение",
+   "en": "Rally",
+   "source": "PH24",
+   "level": 0,
+   "group": null,
+   "tags": "bonus",
+   "req": "",
+   "html": "<a href=\"https://next.dnd.su/glossary/bonus-action\" target=\"_blank\" rel=\"noopener\">Бонусным действием</a> вы можете потратить одну <a>Кость превосходства</a>, чтобы поддержать решимость товарища. Выберите союзника в пределах 30 футов от вас, который может видеть или слышать вас. Это существо получает <a href=\"https://next.dnd.su/glossary/temporary-hit-points\" target=\"_blank\" rel=\"noopener\">Временные хиты</a> в количестве, равном броску Кости превосходства + половина вашего уровня Воина (округляя вниз)."
+  },
+  {
+   "name": "Тактическая оценка",
+   "en": "Tactical Assessment",
+   "source": "PH24",
+   "level": 0,
+   "group": null,
+   "tags": "check",
+   "req": "",
+   "html": "Когда вы совершаете <a href=\"https://next.dnd.su/glossary/ability-check\" target=\"_blank\" rel=\"noopener\">проверку Интеллекта</a> (<a href=\"https://next.dnd.su/glossary/skill.history\" target=\"_blank\" rel=\"noopener\">История</a> или <a href=\"https://next.dnd.su/glossary/skill.investigation\" target=\"_blank\" rel=\"noopener\">Расследование</a>) или Мудрости (<a href=\"https://next.dnd.su/glossary/skill.insight\" target=\"_blank\" rel=\"noopener\">Проницательность</a>), можете потратить <a>Кость превосходства</a> и добавить её бросок к результату проверки."
+  },
+  {
+   "name": "Толкающая атака",
+   "en": "Pushing Attack",
+   "source": "PH24",
+   "level": 0,
+   "group": null,
+   "tags": "on_attack,on_hit,damage,save",
+   "req": "",
+   "html": "Когда вы попадаете по существу <a href=\"https://next.dnd.su/glossary/attack-roll\" target=\"_blank\" rel=\"noopener\">броском атаки</a> с <a href=\"https://next.dnd.su/glossary/weapon-attack\" target=\"_blank\" rel=\"noopener\">оружием</a> или <a href=\"https://next.dnd.su/glossary/unarmed-strike\" target=\"_blank\" rel=\"noopener\">Безоружным ударом</a>, можете потратить одну <a>Кость превосходства</a> и попытаться отбросить цель назад. Добавьте бросок Кости превосходства к броску урона атаки. Если цель атаки Большого размера или меньше, она должна преуспеть в <a href=\"https://next.dnd.su/glossary/saving-throw\" target=\"_blank\" rel=\"noopener\">спасброске</a> Силы, иначе будет оттолкнута от вас по прямой линии на расстояние до 15 футов."
+  },
+  {
+   "name": "Точная атака",
+   "en": "Precision Attack",
+   "source": "PH24",
+   "level": 0,
+   "group": null,
+   "tags": "on_attack",
+   "req": "",
+   "html": "Когда вы промахиваетесь <a href=\"https://next.dnd.su/glossary/attack-roll\" target=\"_blank\" rel=\"noopener\">броском атаки</a>, можете потратить одну <a>Кость превосходства</a> и добавить бросок этой кости к броску атаки, что может изменить результат на попадание."
+  },
+  {
+   "name": "Удар командующего",
+   "en": "Commander’s Strike",
+   "source": "PH24",
+   "level": 0,
+   "group": null,
+   "tags": "on_attack,damage",
+   "req": "",
+   "html": "Когда в ваш ход вы совершаете действие <a href=\"https://next.dnd.su/glossary/attack\" target=\"_blank\" rel=\"noopener\">Атака</a>, можете отказаться от одной из ваших атак, чтобы дать возможность ударить одному из ваших товарищей. Если вы делаете это, выберите согласное существо, которое может видеть или слышать вас, и потратьте одну <a>Кость превосходства</a>. Это существо может немедленно <a href=\"https://next.dnd.su/glossary/reaction\" target=\"_blank\" rel=\"noopener\">Реакцией</a> совершить одну <a href=\"https://next.dnd.su/glossary/weapon-attack\" target=\"_blank\" rel=\"noopener\">атаку оружием</a> или <a href=\"https://next.dnd.su/glossary/unarmed-strike\" target=\"_blank\" rel=\"noopener\">Безоружный удар</a>, при попадании добавляя к урону вашу Кость превосходства."
+  }
+ ],
+ "sorcerer/metamagic": [
+  {
+   "name": "Аккуратное заклинание",
+   "en": "Careful Spell",
+   "source": "PH24",
+   "req": "Стоимость: 1 Очко чародейства",
+   "html": "<p>Когда вы сотворяете заклинание, требующее от других существ совершить спасбросок, можете защитить некоторых из них от полной силы заклинания. Для этого потратьте 1 Очко чародейства и выберите существ количеством не больше вашего модификатора Харизмы (минимум одно существо). Выбранные существа автоматически преуспевают в спасброске против этого заклинания, и, если обычно при успешном спасброске они получали бы половину урона, то не получают урона вовсе.</p>"
+  },
+  {
+   "name": "Далёкое заклинание",
+   "en": "Distant Spell",
+   "source": "PH24",
+   "req": "Стоимость: 1 Очко чародейства",
+   "html": "<p>Когда вы сотворяете заклинание с дистанцией 5 футов и более, можете потратить 1 Очко чародейства, чтобы удвоить дистанцию; или, когда вы сотворяете заклинание с дистанцией Касание, можете потратить 1 Очко чародейства, чтобы увеличить дистанцию до 30 футов.</p>"
+  },
+  {
+   "name": "Ищущее заклинание",
+   "en": "Seeking Spell",
+   "source": "PH24",
+   "req": "Стоимость: 1 Очко чародейства",
+   "html": "<p>Если вы совершаете бросок атаки заклинанием и промахиваетесь, можете потратить 1 Очко чародейства, чтобы перебросить к20; вы должны использовать новый результат.<br>Вы можете применить Ищущее заклинание, даже если вы уже применили другой вариант Метамагии во время сотворения заклинания.<br></p>"
+  },
+  {
+   "name": "Непреодолимое заклинание",
+   "en": "Heightened Spell",
+   "source": "PH24",
+   "req": "Стоимость: 2 Очка чародейства",
+   "html": "<p>Когда вы сотворяете заклинание, которое заставляет существо совершить спасбросок, можете потратить 2 Очка чародейства, чтобы одна из целей заклинания совершала с <a href=\"https://next.dnd.su/glossary/disadvantage\" target=\"_blank\" rel=\"noopener\">Помехой</a> спасброски от этого заклинания.</p>"
+  },
+  {
+   "name": "Неуловимое заклинание",
+   "en": "Subtle Spell",
+   "source": "PH24",
+   "req": "Стоимость: 1 Очко чародейства",
+   "html": "<p>Когда вы сотворяете заклинание, можете потратить 1 Очко чародейства, чтобы сотворить его без Вербальных, Соматических и Материальных <a href=\"https://next.dnd.su/mechanics/spellcasting#components\" target=\"_blank\" rel=\"noopener\">компонентов</a>, за исключением Материальных компонентов, расходуемых заклинанием или с указанной для заклинания стоимостью.</p>"
+  },
+  {
+   "name": "Преобразованное заклинание",
+   "en": "Transmuted Spell",
+   "source": "PH24",
+   "req": "Стоимость: 1 Очко чародейства",
+   "html": "<p>Когда вы сотворяете заклинание, тип урона которого входит в следующий список, можете потратить 1 Очко чародейства, чтобы изменить тип этого урона на другой из того же списка: Звук, Кислота, Огонь, Холод, Электричество, Яд.</p>"
+  },
+  {
+   "name": "Продлённое заклинание",
+   "en": "Extended Spell",
+   "source": "PH24",
+   "req": "Стоимость: 1 Очко чародейства",
+   "html": "<p>Когда вы сотворяете заклинание с длительностью в 1 минуту или более, можете потратить 1 Очко чародейства, чтобы удвоить его длительность, но удвоенная длительность не может превысить 24 часа.<br>Если заклинание, на которое применён этот вариант, требует <a href=\"https://next.dnd.su/glossary/concentration\" target=\"_blank\" rel=\"noopener\">Концентрации</a>, вы совершаете с <a href=\"https://next.dnd.su/glossary/advantage\" target=\"_blank\" rel=\"noopener\">Преимуществом</a> все спасброски для поддержания этой Концентрации.<br></p>"
+  },
+  {
+   "name": "Удвоенное заклинание",
+   "en": "Twinned Spell",
+   "source": "PH24",
+   "req": "Стоимость: 1 Очко чародейства",
+   "html": "<p>Когда вы сотворяете заклинание, которое при сотворении с ячейкой заклинаний более высокого уровня может нацеливаться на дополнительных существ (как <a data-spell=\"10456\">Очарование личности</a>), вы можете потратить 1 Очко чародейства, чтобы повысить <a href=\"https://next.dnd.su/glossary/higher-level-spells\" target=\"_blank\" rel=\"noopener\">фактический уровень заклинания</a> на 1.</p>"
+  },
+  {
+   "name": "Усиленное заклинание",
+   "en": "Empowered Spell",
+   "source": "PH24",
+   "req": "Стоимость: 1 Очко чародейства",
+   "html": "<p>Когда вы совершаете бросок урона заклинания, можете потратить 1 Очко чародейства, чтобы перебросить кости урона, количеством не больше вашего модификатора Харизмы (минимум одну). Вы должны использовать новые выпавшие значения.<br>Вы можете применить Усиленное заклинание, даже если вы уже применили другой вариант Метамагии во время сотворения заклинания.<br></p>"
+  },
+  {
+   "name": "Ускоренное заклинание",
+   "en": "Quickened Spell",
+   "source": "PH24",
+   "req": "Стоимость: 2 Очка чародейства",
+   "html": "<p>Когда вы сотворяете заклинание со временем сотворения в <a href=\"https://next.dnd.su/glossary/magic\" target=\"_blank\" rel=\"noopener\">действие</a>, вы можете потратить 2 Очка чародейства, чтобы изменить время этого сотворения на <a href=\"https://next.dnd.su/glossary/bonus-action\" target=\"_blank\" rel=\"noopener\">Бонусное действие</a>.<br>Вы не можете применить этот вариант, если в этом ходу уже сотворили заклинание 1-го уровня или выше, и после применения этого варианта вы не сможете сотворить заклинание 1-го уровня или выше в этот ход.<br></p>"
+  }
+ ]
+}
