@@ -52,10 +52,11 @@ function pdfSlices(box) {
   };
   // сначала — не разрывая блоки (если страница заполнена хотя бы на 3/4), иначе — между строками
   const cut = (y, lim) => gapCut(mAll, y + PDF_H * 0.75, lim) ?? gapCut(mLines, y + PDF_H * 0.4, lim) ?? lim;
-  const tops = [...box.querySelectorAll(".page")].map(p => rect(p)[0]);
+  const pg = [...box.querySelectorAll(".page")].map(p => rect(p));
   const end = box.getBoundingClientRect().height; const out = [];
-  (tops.length ? tops : [0]).forEach((t, i, arr) => {
-    let y = i === 0 ? 0 : t; const r1 = i + 1 < arr.length ? arr[i + 1] : end;
+  (pg.length ? pg : [[0, end]]).forEach(([t, bt], i, arr) => {
+    // страница кончается своим нижним краем (а не верхом следующей — иначе в кадр попадает рамка следующего листа)
+    let y = i === 0 ? 0 : t; const r1 = i + 1 < arr.length ? Math.min(Math.floor(bt) - 1, arr[i + 1][0]) : end;
     while (r1 - y > 4) {
       if (r1 - y <= PDF_H) { out.push([y, r1]); break; }
       const c = cut(y, y + PDF_H); out.push([y, c]); y = c;
