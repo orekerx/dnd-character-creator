@@ -35,7 +35,7 @@ function pdfSlices(box) {
   // заголовок не остаётся внизу страницы без текста: держим его вместе с началом блока
   const heads = [...box.querySelectorAll("h2,h3,h4,summary")].map(h => { const r = rect(h); const p = h.closest(".sh-box"); const pt = p ? rect(p)[0] : r[0]; return [r[0] - pt < 40 ? pt : r[0], r[1] + 24]; });
   box.querySelectorAll(".dot,.cbx,svg,img,.lv").forEach(el => lines.push(rect(el)));   // значки тоже не режем
-  const atoms = [...[...box.querySelectorAll(".sh-head,.stat-box,.sh-ab,.sh-spell,.sh-feat,.coins,.sh-tag,tr,li")].map(rect), ...heads]
+  const atoms = [...[...box.querySelectorAll(".sh-head,.stat-box,.sh-ab,.sh-spell,.sh-feat,.coins,.sh-tag,.pc,.pc-h,.pc-m,tr,li")].map(rect), ...heads]
     .filter(([a, b]) => b - a > 0 && b - a < PDF_H * 0.7);
   // объединяем занятые полосы по высоте; резать можно только в просвете, свободном во всех колонках
   const merge = iv => { const m = []; iv.filter(([a, b]) => b > a).sort((p, q) => p[0] - q[0]).forEach(([a, b]) => { const L = m[m.length - 1]; if (L && a < L[1] + 0.5) L[1] = Math.max(L[1], b); else m.push([a, b]); }); return m; };
@@ -68,8 +68,9 @@ async function sheetToPdf(full) {
   const box = document.createElement("div"); box.className = "pdf-mode";
   const sh = src.cloneNode(true);
   sh.querySelectorAll(".no-print").forEach(e => e.remove());
+  if (!full) sh.querySelectorAll(".cards-wrap").forEach(e => e.remove());
   sh.querySelectorAll("details").forEach(d => {
-    if (full) d.open = true; if (d.open) return;
+    if (d.open) return;
     if (!d.classList.contains("sh-feat")) { d.remove(); return; }   // свёрнутые служебные блоки в PDF не нужны
     [...d.children].forEach(ch => { if (ch.tagName !== "SUMMARY") ch.remove(); });
   });

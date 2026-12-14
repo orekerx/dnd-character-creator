@@ -77,10 +77,9 @@ const ACTIONS = {
     finally { UI.pdfBusy = false; if (el) el.disabled = false; }
   },
   print: () => {
-    const full = document.getElementById("printFull") && document.getElementById("printFull").checked;
-    const ds = [...document.querySelectorAll(".sheet details")]; const was = ds.map(d => d.open);
-    if (full) ds.forEach(d => d.open = true);
-    const restore = () => { ds.forEach((d, i) => d.open = was[i]); window.removeEventListener("afterprint", restore); };
+    const cards = !!(document.getElementById("printFull") || {}).checked;
+    document.body.classList.toggle("print-cards", cards);
+    const restore = () => { document.body.classList.remove("print-cards"); window.removeEventListener("afterprint", restore); };
     window.addEventListener("afterprint", restore); window.print();
   },
   export: () => { const blob = new Blob([JSON.stringify(CH, null, 1)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = (CH.name || "персонаж").replace(/[^\wа-яё -]/gi, "") + ".json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); },

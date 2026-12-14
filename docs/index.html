@@ -573,6 +573,32 @@ textarea.inp{min-height:90px;resize:vertical}
 .pdf-mode .shield-box .n{display:block;font-size:.68rem;padding:0 10px;max-height:2.45em;overflow:hidden}
 .pdf-mode summary{list-style:none}
 .pdf-mode details:not(.sh-feat)>summary{display:block}
+/* карточки умений и заклинаний (только в PDF и при печати) */
+.cards-wrap{display:none}
+.pdf-mode .cards-wrap{display:block}
+.pc-title{font-size:1.5rem;font-weight:600;letter-spacing:-.02em;margin:0 0 2px}
+.pc-sub{font-size:.85em;color:var(--pfade);margin-bottom:10px}
+.pc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;grid-auto-flow:row dense;align-items:start}
+.pc{border:1px solid var(--pline);border-radius:var(--r);padding:8px 10px 7px;background:#fff;display:flex;flex-direction:column}
+.pc.wide{grid-column:1/-1}
+.pc-h{display:flex;gap:8px;align-items:baseline;border-bottom:1.5px solid var(--pacc);padding-bottom:4px;margin-bottom:6px}
+.pc-h b{font-size:1.1em;color:var(--pacc);font-weight:600;line-height:1.2}
+.pc-t{margin-left:auto;font-size:.76em;color:var(--pfade);text-align:right;line-height:1.25}
+.pc-m{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;font-size:.86em;margin-bottom:6px;padding-bottom:5px;border-bottom:1px dotted var(--pline);line-height:1.35}
+.pc-m .full{grid-column:1/-1}
+.pc-m i{font-style:normal;color:var(--pfade);text-transform:uppercase;font-size:.78em;letter-spacing:.05em;font-weight:600;margin-right:6px}
+.pc-b{font-size:.92em;line-height:1.4}
+.pc-b p{margin:0 0 4px}
+.pc-b p:last-child{margin-bottom:0}
+.pc-b a{color:inherit;text-decoration:none}
+.pc-b table{font-size:.9em;margin:4px 0}
+.pc-b ul{margin:2px 0 4px;padding-left:16px}
+.pc-f{margin-top:6px;padding-top:4px;font-size:.78em;color:var(--pfade);border-top:1px dotted var(--pline)}
+@media print{
+  body.print-cards .cards-wrap{display:block}
+  .cards-wrap .page{break-before:page}
+  .pc{break-inside:avoid}
+}
 /* лист: что не выбрано */
 .sheet-need{background:var(--sand);border-left:3px solid var(--yellow);border-radius:var(--r);padding:12px 14px;margin-bottom:10px;color:var(--text)}
 .sn-head{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
@@ -2209,7 +2235,7 @@ function viewSheet() {
     <div class="sheet-tools no-print">
       <button class="btn primary" data-act="pdf" title="Скачать лист персонажа файлом PDF (A4)">${icon("download")} Скачать PDF</button>
       <button class="btn" data-act="print">${icon("print")} Печать</button>
-      <label class="print-full" title="Добавить в PDF и при печати полные тексты умений, черт и заклинаний"><input type="checkbox" id="printFull"> с описаниями</label>
+      <label class="print-full" title="Добавить в PDF и при печати карточки: что делает каждое умение, черта и заклинание"><input type="checkbox" id="printFull" checked> карточки умений и заклинаний</label>
       <button class="btn" data-act="export" title="Файл персонажа (.json), чтобы потом открыть его на этом сайте">${icon("save")} Сохранить файл</button>
       <button class="btn" data-act="sharelink">${icon("link")} Ссылка на персонажа</button>
       <button class="btn ghost" data-act="go" data-step="class">${icon("feather")} Редактировать</button>
@@ -2309,7 +2335,50 @@ function sheetHtml(d) {
       <div class="sh-box"><h4>Заметки</h4><div class="sh-note">${esc(D.notes || "")}</div><div style="min-height:80px"></div></div>
     </div></div>
     <div class="foot">Создано в «Свитке героя» · правила D&amp;D 2024 · тексты: next.dnd.su</div></div>`;
-  return `<div class="sheet">${page1}${page2}${page3}</div>`;
+  return `<div class="sheet">${page1}${page2}${page3}${cardsHtml(d)}</div>`;
+}
+// ---------- карточки для PDF и печати: что делает каждое умение, черта и заклинание
+function cardsHtml(d) {
+  const ch = d.ch; const c = d.cls; const all = [];
+  const long = html => stripTags(html || "").length > 1100;
+  const card = o => `<div class="pc ${o.wide ? "wide" : ""}"><div class="pc-h"><b>${esc(o.name)}</b>${o.tag ? `<span class="pc-t">${esc(o.tag)}</span>` : ""}</div>${o.meta || ""}<div class="pc-b rich">${o.html || ""}</div>${o.foot ? `<div class="pc-f">${o.foot}</div>` : ""}</div>`;
+  // умения класса и подкласса
+  d.features.filter(f => stripTags(f.html || "").trim()).forEach(f => all.push(card({ name: f.title, tag: (f.src ? f.src + ", " : "") + f.level + " ур.", html: f.html, wide: long(f.html) })));
+  // особенности вида
+  if (d.sp) parseTraits(speciesTraitsHtml(d.sp, ch.sp.variant)).filter(t => stripTags(t.html || "").trim()).forEach(t => all.push(card({ name: t.name || "Особенность", tag: d.sp.name, html: t.html, wide: long(t.html) })));
+  // черты
+  d.feats.forEach(f => {
+    const fc = fch(ch, f); const chosen = [];
+    if (fc.ab) chosen.push("+1 " + AB[fc.ab].name);
+    (fc.picks || []).forEach(x => chosen.push(SKILLS[x] ? SKILLS[x].name : x));
+    (fc.tools || []).forEach(x => chosen.push(x.replace(/^[^:]+:\s*/, "")));
+    if (fc.skill) chosen.push(SKILLS[fc.skill].name); if (fc.exp) chosen.push("экспертность: " + SKILLS[fc.exp].name);
+    const meta = [f.feat.req ? `<span class="full"><i>Требования</i>${esc(f.feat.req.replace(/^Требования:\s*/, ""))}</span>` : "", chosen.length ? `<span class="full"><i>Выбрано</i>${esc(chosen.join(", "))}</span>` : ""].join("");
+    all.push(card({ name: f.feat.name, tag: [f.feat.catName, f.from].filter((x, i, a) => x && a.indexOf(x) === i).join(" · "), meta: meta ? `<div class="pc-m">${meta}</div>` : "", html: f.feat.html, wide: long(f.feat.html) }));
+  });
+  // воззвания, метамагия, боевые приёмы
+  [...(ch.invocations || []).map(n => ({ n, list: DATA.special["warlock/invocations"], t: "Таинственное воззвание" })),
+   ...(ch.metamagic || []).map(n => ({ n, list: DATA.special["sorcerer/metamagic"], t: "Метамагия" })),
+   ...(ch.maneuvers || []).map(n => ({ n, list: DATA.special["fighter/maneuvers"], t: "Боевой приём" }))].forEach(o => {
+    const it = (o.list || []).find(x => x.name === o.n); if (!it) return;
+    all.push(card({ name: it.name, tag: o.t, meta: it.req ? `<div class="pc-m"><span class="full"><i>Требования</i>${esc(it.req.replace(/^Требования:\s*/, ""))}</span></div>` : "", html: it.html, wide: long(it.html) }));
+  });
+  // свойства оружейного мастерства
+  const byM = {}; (ch.masteries || []).map(id => IDX.eq[id]).filter(e => e && e.mastery).forEach(e => (byM[e.mastery] = byM[e.mastery] || []).push(e.name));
+  Object.keys(byM).forEach(mn => {
+    const src = Object.values(IDX.eq).find(e => e.mastery === mn && /<b>Мастерство:/.test(e.html || "")); const m = src && src.html.match(/<p><b>Мастерство: [^<]*<\/b>\.?\s*([\s\S]*?)<\/p>/);
+    all.push(card({ name: "Мастерство: " + mn, tag: "Свойство оружия", meta: `<div class="pc-m"><span class="full"><i>Оружие</i>${esc(byM[mn].join(", "))}</span></div>`, html: m ? `<p>${m[1]}</p>` : "" }));
+  });
+  // заклинания
+  const sp = d.spellsKnown.slice().sort((a, b) => a.spell.level - b.spell.level || a.spell.name.localeCompare(b.spell.name, "ru")).map(k => {
+    const s = k.spell; const ab = k.ab || (d.cast && d.cast.ab);
+    const nums = ab && d.M[ab] != null ? `${AB[ab].short}: Сл ${8 + d.pb + d.M[ab]}, атака ${fmt(d.pb + d.M[ab])}` : "";
+    const st = s.level === 0 ? "" : k.always ? "всегда подготовлено" : k.book && !k.prepared ? "в книге, не подготовлено" : "подготовлено";
+    const meta = `<div class="pc-m"><span><i>Время</i>${esc(s.castTime || "—")}${s.ritual ? " или ритуал" : ""}</span><span><i>Дистанция</i>${esc(s.range || "—")}</span><span class="full"><i>Компоненты</i>${esc(s.components || "—")}</span><span class="full"><i>Длительность</i>${esc(s.duration || "—")}</span></div>`;
+    return card({ name: s.name, tag: (s.level ? s.level + " ур." : "Заговор") + " · " + s.school, meta, html: s.html, wide: long(s.html), foot: esc([k.src, st, nums].filter(Boolean).join(" · ")) });
+  });
+  const page = (title, sub, items) => items.length ? `<div class="page"><h2 class="pc-title">${title}</h2><div class="pc-sub">${sub}</div><div class="pc-grid">${items.join("")}</div></div>` : "";
+  return `<div class="cards-wrap">${page("Карточки умений", "Что делает каждое умение, особенность и черта. Карточки можно вырезать и держать под рукой.", all)}${page("Карточки заклинаний", "Время накладывания, дистанция, компоненты, длительность и полное описание каждого заклинания.", sp)}</div>`;
 }
 function speciesChoiceLine(ch, d) { const p = []; if (ch.sp.ancestry) p.push("Наследие: " + ch.sp.ancestry); if (ch.sp.spAbility) p.push("Заклинательная хар-ка: " + AB[ch.sp.spAbility].name); Object.keys(ch.sp).filter(k => k.startsWith("skill_") && ch.sp[k]).forEach(k => p.push("Навык: " + SKILLS[ch.sp[k]].name)); return p.length ? `<div class="small muted" style="margin-bottom:4px">${esc(p.join(" · "))}</div>` : ""; }
 function choiceNote(ch) { const p = []; if (ch.sp.ancestry) p.push(ch.sp.ancestry); if (ch.sp.spAbility) p.push("закл. хар-ка: " + AB[ch.sp.spAbility].name); return p.length ? " · " + esc(p.join(", ")) : ""; }
@@ -2383,7 +2452,7 @@ function pdfSlices(box) {
   // заголовок не остаётся внизу страницы без текста: держим его вместе с началом блока
   const heads = [...box.querySelectorAll("h2,h3,h4,summary")].map(h => { const r = rect(h); const p = h.closest(".sh-box"); const pt = p ? rect(p)[0] : r[0]; return [r[0] - pt < 40 ? pt : r[0], r[1] + 24]; });
   box.querySelectorAll(".dot,.cbx,svg,img,.lv").forEach(el => lines.push(rect(el)));   // значки тоже не режем
-  const atoms = [...[...box.querySelectorAll(".sh-head,.stat-box,.sh-ab,.sh-spell,.sh-feat,.coins,.sh-tag,tr,li")].map(rect), ...heads]
+  const atoms = [...[...box.querySelectorAll(".sh-head,.stat-box,.sh-ab,.sh-spell,.sh-feat,.coins,.sh-tag,.pc,.pc-h,.pc-m,tr,li")].map(rect), ...heads]
     .filter(([a, b]) => b - a > 0 && b - a < PDF_H * 0.7);
   // объединяем занятые полосы по высоте; резать можно только в просвете, свободном во всех колонках
   const merge = iv => { const m = []; iv.filter(([a, b]) => b > a).sort((p, q) => p[0] - q[0]).forEach(([a, b]) => { const L = m[m.length - 1]; if (L && a < L[1] + 0.5) L[1] = Math.max(L[1], b); else m.push([a, b]); }); return m; };
@@ -2416,8 +2485,9 @@ async function sheetToPdf(full) {
   const box = document.createElement("div"); box.className = "pdf-mode";
   const sh = src.cloneNode(true);
   sh.querySelectorAll(".no-print").forEach(e => e.remove());
+  if (!full) sh.querySelectorAll(".cards-wrap").forEach(e => e.remove());
   sh.querySelectorAll("details").forEach(d => {
-    if (full) d.open = true; if (d.open) return;
+    if (d.open) return;
     if (!d.classList.contains("sh-feat")) { d.remove(); return; }   // свёрнутые служебные блоки в PDF не нужны
     [...d.children].forEach(ch => { if (ch.tagName !== "SUMMARY") ch.remove(); });
   });
@@ -2756,10 +2826,9 @@ const ACTIONS = {
     finally { UI.pdfBusy = false; if (el) el.disabled = false; }
   },
   print: () => {
-    const full = document.getElementById("printFull") && document.getElementById("printFull").checked;
-    const ds = [...document.querySelectorAll(".sheet details")]; const was = ds.map(d => d.open);
-    if (full) ds.forEach(d => d.open = true);
-    const restore = () => { ds.forEach((d, i) => d.open = was[i]); window.removeEventListener("afterprint", restore); };
+    const cards = !!(document.getElementById("printFull") || {}).checked;
+    document.body.classList.toggle("print-cards", cards);
+    const restore = () => { document.body.classList.remove("print-cards"); window.removeEventListener("afterprint", restore); };
     window.addEventListener("afterprint", restore); window.print();
   },
   export: () => { const blob = new Blob([JSON.stringify(CH, null, 1)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = (CH.name || "персонаж").replace(/[^\wа-яё -]/gi, "") + ".json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); },
