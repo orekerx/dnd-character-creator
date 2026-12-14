@@ -3,6 +3,7 @@ let DATA = null;
 const IDX = { cls: {}, sp: {}, bg: {}, feat: {}, featEn: {}, spell: {}, eq: {}, eqName: {} };
 
 function buildIndexes() {
+  DATA.spells.forEach(s => { ["range", "castTime", "duration", "components"].forEach(k => { if (s[k]) s[k] = s[k].replace(/\?+$/, "").trim(); }); });   // «На себя?» → «На себя» (значок подсказки с dnd.su)
   DATA.classes.forEach(c => { IDX.cls[c.id] = c; c.meta = CLASS_META[c.id] || {}; prepClass(c); });
   DATA.species.forEach(s => { IDX.sp[s.id] = s; prepSpecies(s); });
   DATA.backgrounds.forEach(b => { IDX.bg[b.id] = b; prepBackground(b); });

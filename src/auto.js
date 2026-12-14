@@ -5,7 +5,7 @@ function autoStep(ch, step) {
   if (step === "class" || step === "all") {
     if (!ch.classId) ch.classId = pick(CLASS_ORDER.filter(id => IDX.cls[id] && on(IDX.cls[id].source)));
     const c = IDX.cls[ch.classId];
-    if (c && ch.level >= c.subLevel && !ch.subclassId) { const subs = c.subclasses.filter(s => on(s.source)); const ph = subs.filter(s => s.source === "PH24"); ch.subclassId = pick(ph.length ? ph : subs).id; }
+    if (c && ch.level >= c.subLevel && !ch.subclassId) { const subs = c.subclasses.filter(s => on(s.source)); const ph = subs.filter(s => s.source === "PH24"); const s = pick(ph.length ? ph : subs.length ? subs : c.subclasses); if (s) ch.subclassId = s.id; }
   }
   const c = IDX.cls[ch.classId];
   if (step === "background" || step === "all") {

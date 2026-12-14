@@ -573,31 +573,50 @@ textarea.inp{min-height:90px;resize:vertical}
 .pdf-mode .shield-box .n{display:block;font-size:.68rem;padding:0 10px;max-height:2.45em;overflow:hidden}
 .pdf-mode summary{list-style:none}
 .pdf-mode details:not(.sh-feat)>summary{display:block}
-/* карточки умений и заклинаний (только в PDF и при печати) */
+/* карточки умений и заклинаний (только в PDF и при печати): карты 62×87 мм, 3×3 на листе A4 */
 .cards-wrap{display:none}
 .pdf-mode .cards-wrap{display:block}
-.pc-title{font-size:1.5rem;font-weight:600;letter-spacing:-.02em;margin:0 0 2px}
-.pc-sub{font-size:.85em;color:var(--pfade);margin-bottom:10px}
-.pc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;grid-auto-flow:row dense;align-items:start}
-.pc{border:1px solid var(--pline);border-radius:var(--r);padding:8px 10px 7px;background:#fff;display:flex;flex-direction:column}
-.pc.wide{grid-column:1/-1}
-.pc-h{display:flex;gap:8px;align-items:baseline;border-bottom:1.5px solid var(--pacc);padding-bottom:4px;margin-bottom:6px}
-.pc-h b{font-size:1.1em;color:var(--pacc);font-weight:600;line-height:1.2}
-.pc-t{margin-left:auto;font-size:.76em;color:var(--pfade);text-align:right;line-height:1.25}
-.pc-m{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;font-size:.86em;margin-bottom:6px;padding-bottom:5px;border-bottom:1px dotted var(--pline);line-height:1.35}
-.pc-m .full{grid-column:1/-1}
-.pc-m i{font-style:normal;color:var(--pfade);text-transform:uppercase;font-size:.78em;letter-spacing:.05em;font-weight:600;margin-right:6px}
-.pc-b{font-size:.92em;line-height:1.4}
-.pc-b p{margin:0 0 4px}
-.pc-b p:last-child{margin-bottom:0}
-.pc-b a{color:inherit;text-decoration:none}
-.pc-b table{font-size:.9em;margin:4px 0}
-.pc-b ul{margin:2px 0 4px;padding-left:16px}
-.pc-f{margin-top:6px;padding-top:4px;font-size:.78em;color:var(--pfade);border-top:1px dotted var(--pline)}
+.cards-wrap.laying{display:block!important;position:absolute;left:-12000px;top:0;width:190mm}
+.pc-src{display:none}
+.pc-page{width:190mm;padding:0;margin:0!important;border:0!important}
+.pc-cap{height:6mm;display:flex;align-items:center;justify-content:space-between;font-family:var(--ff-mono);font-size:7px;letter-spacing:.06em;text-transform:uppercase;color:#8a837a}
+.pc-grid{display:grid;grid-template-columns:repeat(3,62mm);grid-auto-rows:87mm;gap:2mm}
+.pcard{--k:#58190e;--kt:#f6eeec;width:62mm;height:87mm;border:.35mm solid var(--k);border-radius:2.2mm;overflow:hidden;display:flex;flex-direction:column;background:#fff;color:#141414;font-family:var(--ff)}
+.pcard.k-class{--k:#45561f;--kt:#eff2e4}
+.pcard.k-species{--k:#6b3a22;--kt:#f5ede6}
+.pcard.k-feat{--k:#7c5a14;--kt:#f7f0dd}
+.pcard.k-option{--k:#2f4b5c;--kt:#e9f0f3}
+.pcard.k-mastery{--k:#44413c;--kt:#efeeec}
+.pcard-h{position:relative;background:var(--k);color:#fff;padding:2.1mm 2.6mm 2mm;flex:none}
+.pcard-type{font-size:6.2px;text-transform:uppercase;letter-spacing:.08em;font-weight:600;opacity:.82;line-height:1.25;padding-right:7mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard-name{font-size:10.6px;font-weight:600;line-height:1.15;margin-top:.6mm;padding-right:7mm;letter-spacing:-.01em}
+.pcard-lv{position:absolute;top:1.8mm;right:2mm;width:5.6mm;height:5.6mm;border-radius:50%;border:.3mm solid rgba(255,255,255,.75);display:grid;place-items:center;font-size:8.5px;font-weight:600;font-family:var(--ff-mono)}
+.pcard-st{display:grid;grid-template-columns:1fr 1fr;background:var(--kt);flex:none;border-bottom:.25mm solid var(--k)}
+.pcard-st>div{padding:1mm 2.6mm 1.1mm;min-width:0}
+.pcard-st>div:nth-child(odd):not(.full){border-right:.2mm solid rgba(0,0,0,.12)}
+.pcard-st>div:nth-child(n+3){border-top:.2mm solid rgba(0,0,0,.12)}
+.pcard-st>div.full{grid-column:1/-1}
+.pcard-st>div.full+div.full{border-top:.2mm solid rgba(0,0,0,.12)}
+.pcard-st i{display:block;font-style:normal;font-size:5.4px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--k);line-height:1.3}
+.pcard-st b{display:block;font-size:7.4px;font-weight:600;line-height:1.25}
+.pcard-b{flex:1;min-height:0;overflow:hidden;padding:1.8mm 2.6mm 1.2mm;font-size:8.2px;line-height:1.32}
+.pcard-b p{margin:0 0 1.3mm}
+.pcard-b a{color:inherit!important;text-decoration:none!important;border:0!important}
+.pcard-b b,.pcard-b strong{font-weight:600}
+.pcard-b ul,.pcard-b ol{margin:0 0 1.3mm;padding-left:3.5mm}
+.pcard-b table{width:100%;border-collapse:collapse;font-size:7.2px;margin:0 0 1.3mm}
+.pcard-b td,.pcard-b th{border:.2mm solid #ddd5ca;padding:.4mm .8mm;text-align:left;vertical-align:top;background:none!important}
+.pcard-b h1,.pcard-b h2,.pcard-b h3,.pcard-b h4,.pcard-b h5,.pcard-b h6{font-size:8.4px;line-height:1.25;font-weight:700;margin:0 0 .8mm;padding:0;border:0;color:var(--k);text-transform:none;letter-spacing:0}
+.pcard-mat{font-style:italic;color:#5b554d}
+.pcard-f{flex:none;height:4.6mm;display:flex;align-items:center;justify-content:space-between;gap:2mm;padding:0 2.6mm;background:var(--kt);border-top:.25mm solid var(--k);font-size:6px;color:var(--k);font-weight:600;letter-spacing:.02em}
+.pcard-f span:first-child{line-height:1.12;max-height:2.24em;overflow:hidden}
+.pcard-f .pcard-n{flex:none;white-space:nowrap}
+.pcard-b>:last-child{margin-bottom:0}
+.pcard-n{font-family:var(--ff-mono);flex:none}
 @media print{
   body.print-cards .cards-wrap{display:block}
-  .cards-wrap .page{break-before:page}
-  .pc{break-inside:avoid}
+  .pc-page{break-before:page;break-inside:avoid}
+  .pcard,.pcard-h,.pcard-st,.pcard-f,.pcard-lv{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 /* лист: что не выбрано */
 .sheet-need{background:var(--sand);border-left:3px solid var(--yellow);border-radius:var(--r);padding:12px 14px;margin-bottom:10px;color:var(--text)}
@@ -856,6 +875,7 @@ let DATA = null;
 const IDX = { cls: {}, sp: {}, bg: {}, feat: {}, featEn: {}, spell: {}, eq: {}, eqName: {} };
 
 function buildIndexes() {
+  DATA.spells.forEach(s => { ["range", "castTime", "duration", "components"].forEach(k => { if (s[k]) s[k] = s[k].replace(/\?+$/, "").trim(); }); });   // «На себя?» → «На себя» (значок подсказки с dnd.su)
   DATA.classes.forEach(c => { IDX.cls[c.id] = c; c.meta = CLASS_META[c.id] || {}; prepClass(c); });
   DATA.species.forEach(s => { IDX.sp[s.id] = s; prepSpecies(s); });
   DATA.backgrounds.forEach(b => { IDX.bg[b.id] = b; prepBackground(b); });
@@ -2337,48 +2357,49 @@ function sheetHtml(d) {
     <div class="foot">Создано в «Свитке героя» · правила D&amp;D 2024 · тексты: next.dnd.su</div></div>`;
   return `<div class="sheet">${page1}${page2}${page3}${cardsHtml(d)}</div>`;
 }
-// ---------- карточки для PDF и печати: что делает каждое умение, черта и заклинание
+// ---------- карточки для PDF и печати: одинаковые карты 62×87 мм, по 9 на лист A4
+// cardsHtml даёт «исходники» карт (.pc-src); раскладку по картам и листам делает layoutCards (src/pdf.js),
+// длинный текст переносится на следующую карту с пометкой «2/3».
 function cardsHtml(d) {
-  const ch = d.ch; const c = d.cls; const all = [];
-  const long = html => stripTags(html || "").length > 1100;
-  const card = o => `<div class="pc ${o.wide ? "wide" : ""}"><div class="pc-h"><b>${esc(o.name)}</b>${o.tag ? `<span class="pc-t">${esc(o.tag)}</span>` : ""}</div>${o.meta || ""}<div class="pc-b rich">${o.html || ""}</div>${o.foot ? `<div class="pc-f">${o.foot}</div>` : ""}</div>`;
-  // умения класса и подкласса
-  d.features.filter(f => stripTags(f.html || "").trim()).forEach(f => all.push(card({ name: f.title, tag: (f.src ? f.src + ", " : "") + f.level + " ур.", html: f.html, wide: long(f.html) })));
-  // особенности вида
-  if (d.sp) parseTraits(speciesTraitsHtml(d.sp, ch.sp.variant)).filter(t => stripTags(t.html || "").trim()).forEach(t => all.push(card({ name: t.name || "Особенность", tag: d.sp.name, html: t.html, wide: long(t.html) })));
-  // черты
+  const ch = d.ch; const ab = [], sp = [];
+  const who = esc((ch.name || "Персонаж") + ", " + ch.level + " ур.");
+  const card = o => `<div class="pc-src" data-k="${o.k}"><div class="pcard-h"><div class="pcard-type">${esc(o.type)}</div><div class="pcard-name">${esc(o.name)}</div>${o.lv != null ? `<div class="pcard-lv">${o.lv}</div>` : ""}</div>${o.st ? `<div class="pcard-st">${o.st}</div>` : ""}<div class="pcard-b rich">${o.html || ""}</div><div class="pcard-f"><span>${o.foot || who}</span><span class="pcard-n"></span></div></div>`;
+  const cell = (label, val, full) => `<div class="${full ? "full" : ""}"><i>${label}</i><b>${esc(val)}</b></div>`;
+  const has = h => stripTags(h || "").trim();
+  d.features.filter(f => has(f.html)).forEach(f => ab.push(card({ k: "class", type: "Умение · " + (f.src || "класс"), name: f.title, lv: f.level, html: f.html })));
+  if (d.sp) parseTraits(speciesTraitsHtml(d.sp, ch.sp.variant)).filter(t => has(t.html)).forEach(t => ab.push(card({ k: "species", type: "Особенность вида · " + d.sp.name, name: t.name || "Особенность", html: t.html })));
   d.feats.forEach(f => {
     const fc = fch(ch, f); const chosen = [];
     if (fc.ab) chosen.push("+1 " + AB[fc.ab].name);
     (fc.picks || []).forEach(x => chosen.push(SKILLS[x] ? SKILLS[x].name : x));
     (fc.tools || []).forEach(x => chosen.push(x.replace(/^[^:]+:\s*/, "")));
     if (fc.skill) chosen.push(SKILLS[fc.skill].name); if (fc.exp) chosen.push("экспертность: " + SKILLS[fc.exp].name);
-    const meta = [f.feat.req ? `<span class="full"><i>Требования</i>${esc(f.feat.req.replace(/^Требования:\s*/, ""))}</span>` : "", chosen.length ? `<span class="full"><i>Выбрано</i>${esc(chosen.join(", "))}</span>` : ""].join("");
-    all.push(card({ name: f.feat.name, tag: [f.feat.catName, f.from].filter((x, i, a) => x && a.indexOf(x) === i).join(" · "), meta: meta ? `<div class="pc-m">${meta}</div>` : "", html: f.feat.html, wide: long(f.feat.html) }));
+    const cat = f.feat.catName || ""; const from = f.from && f.from !== cat ? f.from : "";
+    const st = (from ? cell("Получено", from, 1) : "") + (f.feat.req ? cell("Требования", f.feat.req.replace(/^Требования:\s*/, ""), 1) : "") + (chosen.length ? cell("Выбрано", chosen.join(", "), 1) : "");
+    ab.push(card({ k: "feat", type: /черт/i.test(cat) ? cat : "Черта" + (cat ? " · " + cat : ""), name: f.feat.name, st, html: f.feat.html }));
   });
-  // воззвания, метамагия, боевые приёмы
   [...(ch.invocations || []).map(n => ({ n, list: DATA.special["warlock/invocations"], t: "Таинственное воззвание" })),
    ...(ch.metamagic || []).map(n => ({ n, list: DATA.special["sorcerer/metamagic"], t: "Метамагия" })),
    ...(ch.maneuvers || []).map(n => ({ n, list: DATA.special["fighter/maneuvers"], t: "Боевой приём" }))].forEach(o => {
     const it = (o.list || []).find(x => x.name === o.n); if (!it) return;
-    all.push(card({ name: it.name, tag: o.t, meta: it.req ? `<div class="pc-m"><span class="full"><i>Требования</i>${esc(it.req.replace(/^Требования:\s*/, ""))}</span></div>` : "", html: it.html, wide: long(it.html) }));
+    ab.push(card({ k: "option", type: o.t, name: it.name, st: it.req ? cell("Требования", it.req.replace(/^Требования:\s*/, ""), 1) : "", html: it.html }));
   });
-  // свойства оружейного мастерства
   const byM = {}; (ch.masteries || []).map(id => IDX.eq[id]).filter(e => e && e.mastery).forEach(e => (byM[e.mastery] = byM[e.mastery] || []).push(e.name));
   Object.keys(byM).forEach(mn => {
-    const src = Object.values(IDX.eq).find(e => e.mastery === mn && /<b>Мастерство:/.test(e.html || "")); const m = src && src.html.match(/<p><b>Мастерство: [^<]*<\/b>\.?\s*([\s\S]*?)<\/p>/);
-    all.push(card({ name: "Мастерство: " + mn, tag: "Свойство оружия", meta: `<div class="pc-m"><span class="full"><i>Оружие</i>${esc(byM[mn].join(", "))}</span></div>`, html: m ? `<p>${m[1]}</p>` : "" }));
+    const re = /<p><b>Мастерство:?<\/b>:?\s*[^.<]*\.\s*([\s\S]*?)<\/p>|<p><b>Мастерство: [^<]*<\/b>\.?\s*([\s\S]*?)<\/p>/; const src = Object.values(IDX.eq).find(e => e.mastery === mn && re.test(e.html || "")); const mm = src && src.html.match(re); const m = mm && [0, mm[1] || mm[2]];
+    ab.push(card({ k: "mastery", type: "Оружейное мастерство", name: mn, st: cell("Оружие", byM[mn].join(", "), 1), html: m ? `<p>${m[1]}</p>` : "" }));
   });
-  // заклинания
-  const sp = d.spellsKnown.slice().sort((a, b) => a.spell.level - b.spell.level || a.spell.name.localeCompare(b.spell.name, "ru")).map(k => {
-    const s = k.spell; const ab = k.ab || (d.cast && d.cast.ab);
-    const nums = ab && d.M[ab] != null ? `${AB[ab].short}: Сл ${8 + d.pb + d.M[ab]}, атака ${fmt(d.pb + d.M[ab])}` : "";
-    const st = s.level === 0 ? "" : k.always ? "всегда подготовлено" : k.book && !k.prepared ? "в книге, не подготовлено" : "подготовлено";
-    const meta = `<div class="pc-m"><span><i>Время</i>${esc(s.castTime || "—")}${s.ritual ? " или ритуал" : ""}</span><span><i>Дистанция</i>${esc(s.range || "—")}</span><span class="full"><i>Компоненты</i>${esc(s.components || "—")}</span><span class="full"><i>Длительность</i>${esc(s.duration || "—")}</span></div>`;
-    return card({ name: s.name, tag: (s.level ? s.level + " ур." : "Заговор") + " · " + s.school, meta, html: s.html, wide: long(s.html), foot: esc([k.src, st, nums].filter(Boolean).join(" · ")) });
+  d.spellsKnown.slice().sort((a, b) => a.spell.level - b.spell.level || a.spell.name.localeCompare(b.spell.name, "ru")).forEach(k => {
+    const s = k.spell; const a = k.ab || (d.cast && d.cast.ab);
+    const mat = (s.components || "").match(/^(.*?)\s*\((.+)\)\s*$/);
+    const st = cell("Время", (s.castTime || "—") + (s.ritual ? " или ритуал" : "")) + cell("Дистанция", s.range || "—") + cell("Компоненты", mat ? mat[1] : (s.components || "—")) + cell("Длительность", s.duration || "—");
+    const prep = s.level === 0 ? "" : k.always ? "всегда подготовлено" : k.book && !k.prepared ? "в книге" : "подготовлено";
+    const nums = a && d.M[a] != null ? `${AB[a].short} · Сл ${8 + d.pb + d.M[a]} · атака ${fmt(d.pb + d.M[a])}` : "";
+    sp.push(card({ k: "spell", type: (s.level ? s.level + " уровень" : "Заговор") + " · " + s.school + (s.conc ? " · К" : "") + (s.ritual ? " · Р" : ""), name: s.name, lv: s.level || "0", st,
+      html: (mat ? `<p class="pcard-mat">М: ${esc(mat[2])}</p>` : "") + s.html, foot: esc([k.src, prep, nums].filter(Boolean).join(" · ")) }));
   });
-  const page = (title, sub, items) => items.length ? `<div class="page"><h2 class="pc-title">${title}</h2><div class="pc-sub">${sub}</div><div class="pc-grid">${items.join("")}</div></div>` : "";
-  return `<div class="cards-wrap">${page("Карточки умений", "Что делает каждое умение, особенность и черта. Карточки можно вырезать и держать под рукой.", all)}${page("Карточки заклинаний", "Время накладывания, дистанция, компоненты, длительность и полное описание каждого заклинания.", sp)}</div>`;
+  const sec = (id, title, items) => items.length ? `<div class="pc-sec" data-cap="${esc(title)} · ${who}">${items.join("")}</div>` : "";
+  return `<div class="cards-wrap">${sec("ab", "Карточки умений", ab)}${sec("sp", "Карточки заклинаний", sp)}</div>`;
 }
 function speciesChoiceLine(ch, d) { const p = []; if (ch.sp.ancestry) p.push("Наследие: " + ch.sp.ancestry); if (ch.sp.spAbility) p.push("Заклинательная хар-ка: " + AB[ch.sp.spAbility].name); Object.keys(ch.sp).filter(k => k.startsWith("skill_") && ch.sp[k]).forEach(k => p.push("Навык: " + SKILLS[ch.sp[k]].name)); return p.length ? `<div class="small muted" style="margin-bottom:4px">${esc(p.join(" · "))}</div>` : ""; }
 function choiceNote(ch) { const p = []; if (ch.sp.ancestry) p.push(ch.sp.ancestry); if (ch.sp.spAbility) p.push("закл. хар-ка: " + AB[ch.sp.spAbility].name); return p.length ? " · " + esc(p.join(", ")) : ""; }
@@ -2498,6 +2519,7 @@ async function sheetToPdf(full) {
     busy("Готовлю PDF…");
     const h2c = await loadH2C();
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    await prepareCards(box);
     const slices = pdfSlices(box); const pages = [];
     for (let i = 0; i < slices.length; i++) {
       busy(`Готовлю PDF: страница ${i + 1} из ${slices.length}…`);
@@ -2543,6 +2565,90 @@ function saveBlob(blob, name) {
   a.href = url; a.download = name; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
+// ---------- раскладка карточек: одинаковые карты, длинный текст переносится на следующую
+// Работает на видимом блоке шириной 190 мм (в PDF — скрытая копия листа, при печати — временно показанный блок).
+function layoutCards(wrap) {
+  if (!wrap || wrap.dataset.laid) return;
+  wrap.querySelectorAll(".pc-sec").forEach(sec => {
+    const cap = sec.dataset.cap || ""; let grid = null, count = 0, pageNo = 0;
+    const newPage = () => {
+      const pg = document.createElement("div"); pg.className = "page pc-page";
+      pg.innerHTML = `<div class="pc-cap"><span>${esc(cap)}</span><span>${++pageNo}</span></div><div class="pc-grid"></div>`;
+      wrap.insertBefore(pg, sec); grid = pg.lastChild; count = 0;
+    };
+    [...sec.querySelectorAll(".pc-src")].forEach(src => {
+      const queue = normBlocks(src.querySelector(".pcard-b")); const cards = [];
+      do {
+        if (!grid || count === 9) newPage();
+        const c = document.createElement("div"); c.className = "pcard k-" + src.dataset.k;
+        const h = src.querySelector(".pcard-h").cloneNode(true);
+        if (cards.length) { h.querySelector(".pcard-type").textContent += " · продолжение"; }
+        c.appendChild(h);
+        const st = src.querySelector(".pcard-st"); if (st && !cards.length) c.appendChild(st.cloneNode(true));
+        const body = document.createElement("div"); body.className = "pcard-b rich"; c.appendChild(body);
+        c.appendChild(src.querySelector(".pcard-f").cloneNode(true));
+        grid.appendChild(c); count++; cards.push(c);
+        const ty = h.querySelector(".pcard-type");
+        if (cards.length > 1 && ty.scrollWidth > ty.clientWidth + 1) ty.textContent = ty.textContent.split(" · ")[0] + " · продолжение";
+        fillCard(body, queue);
+      } while (queue.length);
+      if (cards.length > 1) cards.forEach((c, i) => { c.querySelector(".pcard-n").textContent = (i + 1) + "/" + cards.length; });
+    });
+    sec.remove();
+  });
+  wrap.dataset.laid = "1";
+}
+// текст карточки → список блоков (строчный текст вне абзацев собирается в <p>)
+function normBlocks(b) {
+  const out = []; let p = null;
+  [...b.childNodes].forEach(n => {
+    const inline = n.nodeType === 3 || (n.nodeType === 1 && /^(A|B|I|EM|STRONG|SPAN|SMALL|BR|SUP|SUB|U)$/.test(n.tagName));
+    if (inline) { if (n.nodeType === 3 && !n.nodeValue.trim() && !p) return; if (!p) { p = document.createElement("p"); out.push(p); } p.appendChild(n); }
+    else if (n.nodeType === 1) { p = null; out.push(n); }
+  });
+  return out;
+}
+// кладём блоки в тело карты, пока помещаются; не поместившийся блок режем по словам
+function fillCard(body, queue) {
+  const limit = () => { const r = body.getBoundingClientRect(); return r.bottom - parseFloat(getComputedStyle(body).paddingBottom) + 0.5; };
+  const fits = el => el.getBoundingClientRect().bottom <= limit();
+  let placed = 0;
+  while (queue.length) {
+    const n = queue[0]; body.appendChild(n);
+    if (fits(n)) { queue.shift(); placed++; continue; }
+    const rest = splitBlock(n, limit() - 1);
+    if (rest === null) {                     // ни слова не влезло
+      if (placed) { body.removeChild(n); }   // начнём с новой карты
+      else { queue.shift(); }                // на пустой карте всё равно оставляем (обрежется)
+      return;
+    }
+    if (rest === "ALL") { queue.shift(); placed++; continue; }
+    queue[0] = rest; return;
+  }
+}
+// режет блок по границе слов: в n остаётся то, что выше limit; возвращает остаток (или null, если не влезло ничего)
+function splitBlock(n, limit) {
+  const pts = []; const tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT);
+  for (let t = tw.nextNode(); t; t = tw.nextNode()) { const re = /\S+/g; let m; while ((m = re.exec(t.nodeValue))) pts.push([t, m.index + m[0].length]); }
+  if (!pts.length) return null;
+  const r = document.createRange();
+  const ok = i => { r.setStart(n, 0); r.setEnd(pts[i][0], pts[i][1]); const rs = r.getClientRects(); return rs.length && rs[rs.length - 1].bottom <= limit; };
+  let lo = -1, hi = pts.length - 1;
+  while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (ok(mid)) lo = mid; else hi = mid - 1; }
+  if (lo < 0) return null;
+  if (lo === pts.length - 1) return "ALL";   // весь текст влез, вылезает только отступ — оставляем как есть
+  const r2 = document.createRange(); r2.setStart(pts[lo][0], pts[lo][1]); r2.setEnd(n, n.childNodes.length);
+  const rest = n.cloneNode(false); rest.appendChild(r2.extractContents());
+  const tw2 = document.createTreeWalker(rest, NodeFilter.SHOW_TEXT); const f = tw2.nextNode(); if (f) f.nodeValue = f.nodeValue.replace(/^\s+/, "");
+  if (rest.tagName === "OL") rest.setAttribute("start", String((n.querySelectorAll(":scope>li").length) + (+n.getAttribute("start") || 1) - 1));
+  return rest;
+}
+async function prepareCards(root) {
+  const w = root.querySelector(".cards-wrap"); if (!w || w.dataset.laid) return;
+  if (document.fonts && document.fonts.ready) await document.fonts.ready;
+  const live = !w.closest(".pdf-mode"); if (live) w.classList.add("laying");
+  try { layoutCards(w); } finally { if (live) w.classList.remove("laying"); }
+}
 
 // ---- auto.js
 // ===== Auto-fill & random character =====
@@ -2552,7 +2658,7 @@ function autoStep(ch, step) {
   if (step === "class" || step === "all") {
     if (!ch.classId) ch.classId = pick(CLASS_ORDER.filter(id => IDX.cls[id] && on(IDX.cls[id].source)));
     const c = IDX.cls[ch.classId];
-    if (c && ch.level >= c.subLevel && !ch.subclassId) { const subs = c.subclasses.filter(s => on(s.source)); const ph = subs.filter(s => s.source === "PH24"); ch.subclassId = pick(ph.length ? ph : subs).id; }
+    if (c && ch.level >= c.subLevel && !ch.subclassId) { const subs = c.subclasses.filter(s => on(s.source)); const ph = subs.filter(s => s.source === "PH24"); const s = pick(ph.length ? ph : subs.length ? subs : c.subclasses); if (s) ch.subclassId = s.id; }
   }
   const c = IDX.cls[ch.classId];
   if (step === "background" || step === "all") {
@@ -2825,8 +2931,9 @@ const ACTIONS = {
     catch (e) { console.error(e); busy(null); toast("Не получилось сделать PDF. Попробуйте кнопку «Печать»."); }
     finally { UI.pdfBusy = false; if (el) el.disabled = false; }
   },
-  print: () => {
+  print: async () => {
     const cards = !!(document.getElementById("printFull") || {}).checked;
+    if (cards) await prepareCards(document);
     document.body.classList.toggle("print-cards", cards);
     const restore = () => { document.body.classList.remove("print-cards"); window.removeEventListener("afterprint", restore); };
     window.addEventListener("afterprint", restore); window.print();

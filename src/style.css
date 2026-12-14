@@ -562,31 +562,50 @@ textarea.inp{min-height:90px;resize:vertical}
 .pdf-mode .shield-box .n{display:block;font-size:.68rem;padding:0 10px;max-height:2.45em;overflow:hidden}
 .pdf-mode summary{list-style:none}
 .pdf-mode details:not(.sh-feat)>summary{display:block}
-/* карточки умений и заклинаний (только в PDF и при печати) */
+/* карточки умений и заклинаний (только в PDF и при печати): карты 62×87 мм, 3×3 на листе A4 */
 .cards-wrap{display:none}
 .pdf-mode .cards-wrap{display:block}
-.pc-title{font-size:1.5rem;font-weight:600;letter-spacing:-.02em;margin:0 0 2px}
-.pc-sub{font-size:.85em;color:var(--pfade);margin-bottom:10px}
-.pc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;grid-auto-flow:row dense;align-items:start}
-.pc{border:1px solid var(--pline);border-radius:var(--r);padding:8px 10px 7px;background:#fff;display:flex;flex-direction:column}
-.pc.wide{grid-column:1/-1}
-.pc-h{display:flex;gap:8px;align-items:baseline;border-bottom:1.5px solid var(--pacc);padding-bottom:4px;margin-bottom:6px}
-.pc-h b{font-size:1.1em;color:var(--pacc);font-weight:600;line-height:1.2}
-.pc-t{margin-left:auto;font-size:.76em;color:var(--pfade);text-align:right;line-height:1.25}
-.pc-m{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;font-size:.86em;margin-bottom:6px;padding-bottom:5px;border-bottom:1px dotted var(--pline);line-height:1.35}
-.pc-m .full{grid-column:1/-1}
-.pc-m i{font-style:normal;color:var(--pfade);text-transform:uppercase;font-size:.78em;letter-spacing:.05em;font-weight:600;margin-right:6px}
-.pc-b{font-size:.92em;line-height:1.4}
-.pc-b p{margin:0 0 4px}
-.pc-b p:last-child{margin-bottom:0}
-.pc-b a{color:inherit;text-decoration:none}
-.pc-b table{font-size:.9em;margin:4px 0}
-.pc-b ul{margin:2px 0 4px;padding-left:16px}
-.pc-f{margin-top:6px;padding-top:4px;font-size:.78em;color:var(--pfade);border-top:1px dotted var(--pline)}
+.cards-wrap.laying{display:block!important;position:absolute;left:-12000px;top:0;width:190mm}
+.pc-src{display:none}
+.pc-page{width:190mm;padding:0;margin:0!important;border:0!important}
+.pc-cap{height:6mm;display:flex;align-items:center;justify-content:space-between;font-family:var(--ff-mono);font-size:7px;letter-spacing:.06em;text-transform:uppercase;color:#8a837a}
+.pc-grid{display:grid;grid-template-columns:repeat(3,62mm);grid-auto-rows:87mm;gap:2mm}
+.pcard{--k:#58190e;--kt:#f6eeec;width:62mm;height:87mm;border:.35mm solid var(--k);border-radius:2.2mm;overflow:hidden;display:flex;flex-direction:column;background:#fff;color:#141414;font-family:var(--ff)}
+.pcard.k-class{--k:#45561f;--kt:#eff2e4}
+.pcard.k-species{--k:#6b3a22;--kt:#f5ede6}
+.pcard.k-feat{--k:#7c5a14;--kt:#f7f0dd}
+.pcard.k-option{--k:#2f4b5c;--kt:#e9f0f3}
+.pcard.k-mastery{--k:#44413c;--kt:#efeeec}
+.pcard-h{position:relative;background:var(--k);color:#fff;padding:2.1mm 2.6mm 2mm;flex:none}
+.pcard-type{font-size:6.2px;text-transform:uppercase;letter-spacing:.08em;font-weight:600;opacity:.82;line-height:1.25;padding-right:7mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard-name{font-size:10.6px;font-weight:600;line-height:1.15;margin-top:.6mm;padding-right:7mm;letter-spacing:-.01em}
+.pcard-lv{position:absolute;top:1.8mm;right:2mm;width:5.6mm;height:5.6mm;border-radius:50%;border:.3mm solid rgba(255,255,255,.75);display:grid;place-items:center;font-size:8.5px;font-weight:600;font-family:var(--ff-mono)}
+.pcard-st{display:grid;grid-template-columns:1fr 1fr;background:var(--kt);flex:none;border-bottom:.25mm solid var(--k)}
+.pcard-st>div{padding:1mm 2.6mm 1.1mm;min-width:0}
+.pcard-st>div:nth-child(odd):not(.full){border-right:.2mm solid rgba(0,0,0,.12)}
+.pcard-st>div:nth-child(n+3){border-top:.2mm solid rgba(0,0,0,.12)}
+.pcard-st>div.full{grid-column:1/-1}
+.pcard-st>div.full+div.full{border-top:.2mm solid rgba(0,0,0,.12)}
+.pcard-st i{display:block;font-style:normal;font-size:5.4px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--k);line-height:1.3}
+.pcard-st b{display:block;font-size:7.4px;font-weight:600;line-height:1.25}
+.pcard-b{flex:1;min-height:0;overflow:hidden;padding:1.8mm 2.6mm 1.2mm;font-size:8.2px;line-height:1.32}
+.pcard-b p{margin:0 0 1.3mm}
+.pcard-b a{color:inherit!important;text-decoration:none!important;border:0!important}
+.pcard-b b,.pcard-b strong{font-weight:600}
+.pcard-b ul,.pcard-b ol{margin:0 0 1.3mm;padding-left:3.5mm}
+.pcard-b table{width:100%;border-collapse:collapse;font-size:7.2px;margin:0 0 1.3mm}
+.pcard-b td,.pcard-b th{border:.2mm solid #ddd5ca;padding:.4mm .8mm;text-align:left;vertical-align:top;background:none!important}
+.pcard-b h1,.pcard-b h2,.pcard-b h3,.pcard-b h4,.pcard-b h5,.pcard-b h6{font-size:8.4px;line-height:1.25;font-weight:700;margin:0 0 .8mm;padding:0;border:0;color:var(--k);text-transform:none;letter-spacing:0}
+.pcard-mat{font-style:italic;color:#5b554d}
+.pcard-f{flex:none;height:4.6mm;display:flex;align-items:center;justify-content:space-between;gap:2mm;padding:0 2.6mm;background:var(--kt);border-top:.25mm solid var(--k);font-size:6px;color:var(--k);font-weight:600;letter-spacing:.02em}
+.pcard-f span:first-child{line-height:1.12;max-height:2.24em;overflow:hidden}
+.pcard-f .pcard-n{flex:none;white-space:nowrap}
+.pcard-b>:last-child{margin-bottom:0}
+.pcard-n{font-family:var(--ff-mono);flex:none}
 @media print{
   body.print-cards .cards-wrap{display:block}
-  .cards-wrap .page{break-before:page}
-  .pc{break-inside:avoid}
+  .pc-page{break-before:page;break-inside:avoid}
+  .pcard,.pcard-h,.pcard-st,.pcard-f,.pcard-lv{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 /* лист: что не выбрано */
 .sheet-need{background:var(--sand);border-left:3px solid var(--yellow);border-radius:var(--r);padding:12px 14px;margin-bottom:10px;color:var(--text)}

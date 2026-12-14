@@ -107,48 +107,49 @@ function sheetHtml(d) {
     <div class="foot">Создано в «Свитке героя» · правила D&amp;D 2024 · тексты: next.dnd.su</div></div>`;
   return `<div class="sheet">${page1}${page2}${page3}${cardsHtml(d)}</div>`;
 }
-// ---------- карточки для PDF и печати: что делает каждое умение, черта и заклинание
+// ---------- карточки для PDF и печати: одинаковые карты 62×87 мм, по 9 на лист A4
+// cardsHtml даёт «исходники» карт (.pc-src); раскладку по картам и листам делает layoutCards (src/pdf.js),
+// длинный текст переносится на следующую карту с пометкой «2/3».
 function cardsHtml(d) {
-  const ch = d.ch; const c = d.cls; const all = [];
-  const long = html => stripTags(html || "").length > 1100;
-  const card = o => `<div class="pc ${o.wide ? "wide" : ""}"><div class="pc-h"><b>${esc(o.name)}</b>${o.tag ? `<span class="pc-t">${esc(o.tag)}</span>` : ""}</div>${o.meta || ""}<div class="pc-b rich">${o.html || ""}</div>${o.foot ? `<div class="pc-f">${o.foot}</div>` : ""}</div>`;
-  // умения класса и подкласса
-  d.features.filter(f => stripTags(f.html || "").trim()).forEach(f => all.push(card({ name: f.title, tag: (f.src ? f.src + ", " : "") + f.level + " ур.", html: f.html, wide: long(f.html) })));
-  // особенности вида
-  if (d.sp) parseTraits(speciesTraitsHtml(d.sp, ch.sp.variant)).filter(t => stripTags(t.html || "").trim()).forEach(t => all.push(card({ name: t.name || "Особенность", tag: d.sp.name, html: t.html, wide: long(t.html) })));
-  // черты
+  const ch = d.ch; const ab = [], sp = [];
+  const who = esc((ch.name || "Персонаж") + ", " + ch.level + " ур.");
+  const card = o => `<div class="pc-src" data-k="${o.k}"><div class="pcard-h"><div class="pcard-type">${esc(o.type)}</div><div class="pcard-name">${esc(o.name)}</div>${o.lv != null ? `<div class="pcard-lv">${o.lv}</div>` : ""}</div>${o.st ? `<div class="pcard-st">${o.st}</div>` : ""}<div class="pcard-b rich">${o.html || ""}</div><div class="pcard-f"><span>${o.foot || who}</span><span class="pcard-n"></span></div></div>`;
+  const cell = (label, val, full) => `<div class="${full ? "full" : ""}"><i>${label}</i><b>${esc(val)}</b></div>`;
+  const has = h => stripTags(h || "").trim();
+  d.features.filter(f => has(f.html)).forEach(f => ab.push(card({ k: "class", type: "Умение · " + (f.src || "класс"), name: f.title, lv: f.level, html: f.html })));
+  if (d.sp) parseTraits(speciesTraitsHtml(d.sp, ch.sp.variant)).filter(t => has(t.html)).forEach(t => ab.push(card({ k: "species", type: "Особенность вида · " + d.sp.name, name: t.name || "Особенность", html: t.html })));
   d.feats.forEach(f => {
     const fc = fch(ch, f); const chosen = [];
     if (fc.ab) chosen.push("+1 " + AB[fc.ab].name);
     (fc.picks || []).forEach(x => chosen.push(SKILLS[x] ? SKILLS[x].name : x));
     (fc.tools || []).forEach(x => chosen.push(x.replace(/^[^:]+:\s*/, "")));
     if (fc.skill) chosen.push(SKILLS[fc.skill].name); if (fc.exp) chosen.push("экспертность: " + SKILLS[fc.exp].name);
-    const meta = [f.feat.req ? `<span class="full"><i>Требования</i>${esc(f.feat.req.replace(/^Требования:\s*/, ""))}</span>` : "", chosen.length ? `<span class="full"><i>Выбрано</i>${esc(chosen.join(", "))}</span>` : ""].join("");
-    all.push(card({ name: f.feat.name, tag: [f.feat.catName, f.from].filter((x, i, a) => x && a.indexOf(x) === i).join(" · "), meta: meta ? `<div class="pc-m">${meta}</div>` : "", html: f.feat.html, wide: long(f.feat.html) }));
+    const cat = f.feat.catName || ""; const from = f.from && f.from !== cat ? f.from : "";
+    const st = (from ? cell("Получено", from, 1) : "") + (f.feat.req ? cell("Требования", f.feat.req.replace(/^Требования:\s*/, ""), 1) : "") + (chosen.length ? cell("Выбрано", chosen.join(", "), 1) : "");
+    ab.push(card({ k: "feat", type: /черт/i.test(cat) ? cat : "Черта" + (cat ? " · " + cat : ""), name: f.feat.name, st, html: f.feat.html }));
   });
-  // воззвания, метамагия, боевые приёмы
   [...(ch.invocations || []).map(n => ({ n, list: DATA.special["warlock/invocations"], t: "Таинственное воззвание" })),
    ...(ch.metamagic || []).map(n => ({ n, list: DATA.special["sorcerer/metamagic"], t: "Метамагия" })),
    ...(ch.maneuvers || []).map(n => ({ n, list: DATA.special["fighter/maneuvers"], t: "Боевой приём" }))].forEach(o => {
     const it = (o.list || []).find(x => x.name === o.n); if (!it) return;
-    all.push(card({ name: it.name, tag: o.t, meta: it.req ? `<div class="pc-m"><span class="full"><i>Требования</i>${esc(it.req.replace(/^Требования:\s*/, ""))}</span></div>` : "", html: it.html, wide: long(it.html) }));
+    ab.push(card({ k: "option", type: o.t, name: it.name, st: it.req ? cell("Требования", it.req.replace(/^Требования:\s*/, ""), 1) : "", html: it.html }));
   });
-  // свойства оружейного мастерства
   const byM = {}; (ch.masteries || []).map(id => IDX.eq[id]).filter(e => e && e.mastery).forEach(e => (byM[e.mastery] = byM[e.mastery] || []).push(e.name));
   Object.keys(byM).forEach(mn => {
-    const src = Object.values(IDX.eq).find(e => e.mastery === mn && /<b>Мастерство:/.test(e.html || "")); const m = src && src.html.match(/<p><b>Мастерство: [^<]*<\/b>\.?\s*([\s\S]*?)<\/p>/);
-    all.push(card({ name: "Мастерство: " + mn, tag: "Свойство оружия", meta: `<div class="pc-m"><span class="full"><i>Оружие</i>${esc(byM[mn].join(", "))}</span></div>`, html: m ? `<p>${m[1]}</p>` : "" }));
+    const re = /<p><b>Мастерство:?<\/b>:?\s*[^.<]*\.\s*([\s\S]*?)<\/p>|<p><b>Мастерство: [^<]*<\/b>\.?\s*([\s\S]*?)<\/p>/; const src = Object.values(IDX.eq).find(e => e.mastery === mn && re.test(e.html || "")); const mm = src && src.html.match(re); const m = mm && [0, mm[1] || mm[2]];
+    ab.push(card({ k: "mastery", type: "Оружейное мастерство", name: mn, st: cell("Оружие", byM[mn].join(", "), 1), html: m ? `<p>${m[1]}</p>` : "" }));
   });
-  // заклинания
-  const sp = d.spellsKnown.slice().sort((a, b) => a.spell.level - b.spell.level || a.spell.name.localeCompare(b.spell.name, "ru")).map(k => {
-    const s = k.spell; const ab = k.ab || (d.cast && d.cast.ab);
-    const nums = ab && d.M[ab] != null ? `${AB[ab].short}: Сл ${8 + d.pb + d.M[ab]}, атака ${fmt(d.pb + d.M[ab])}` : "";
-    const st = s.level === 0 ? "" : k.always ? "всегда подготовлено" : k.book && !k.prepared ? "в книге, не подготовлено" : "подготовлено";
-    const meta = `<div class="pc-m"><span><i>Время</i>${esc(s.castTime || "—")}${s.ritual ? " или ритуал" : ""}</span><span><i>Дистанция</i>${esc(s.range || "—")}</span><span class="full"><i>Компоненты</i>${esc(s.components || "—")}</span><span class="full"><i>Длительность</i>${esc(s.duration || "—")}</span></div>`;
-    return card({ name: s.name, tag: (s.level ? s.level + " ур." : "Заговор") + " · " + s.school, meta, html: s.html, wide: long(s.html), foot: esc([k.src, st, nums].filter(Boolean).join(" · ")) });
+  d.spellsKnown.slice().sort((a, b) => a.spell.level - b.spell.level || a.spell.name.localeCompare(b.spell.name, "ru")).forEach(k => {
+    const s = k.spell; const a = k.ab || (d.cast && d.cast.ab);
+    const mat = (s.components || "").match(/^(.*?)\s*\((.+)\)\s*$/);
+    const st = cell("Время", (s.castTime || "—") + (s.ritual ? " или ритуал" : "")) + cell("Дистанция", s.range || "—") + cell("Компоненты", mat ? mat[1] : (s.components || "—")) + cell("Длительность", s.duration || "—");
+    const prep = s.level === 0 ? "" : k.always ? "всегда подготовлено" : k.book && !k.prepared ? "в книге" : "подготовлено";
+    const nums = a && d.M[a] != null ? `${AB[a].short} · Сл ${8 + d.pb + d.M[a]} · атака ${fmt(d.pb + d.M[a])}` : "";
+    sp.push(card({ k: "spell", type: (s.level ? s.level + " уровень" : "Заговор") + " · " + s.school + (s.conc ? " · К" : "") + (s.ritual ? " · Р" : ""), name: s.name, lv: s.level || "0", st,
+      html: (mat ? `<p class="pcard-mat">М: ${esc(mat[2])}</p>` : "") + s.html, foot: esc([k.src, prep, nums].filter(Boolean).join(" · ")) }));
   });
-  const page = (title, sub, items) => items.length ? `<div class="page"><h2 class="pc-title">${title}</h2><div class="pc-sub">${sub}</div><div class="pc-grid">${items.join("")}</div></div>` : "";
-  return `<div class="cards-wrap">${page("Карточки умений", "Что делает каждое умение, особенность и черта. Карточки можно вырезать и держать под рукой.", all)}${page("Карточки заклинаний", "Время накладывания, дистанция, компоненты, длительность и полное описание каждого заклинания.", sp)}</div>`;
+  const sec = (id, title, items) => items.length ? `<div class="pc-sec" data-cap="${esc(title)} · ${who}">${items.join("")}</div>` : "";
+  return `<div class="cards-wrap">${sec("ab", "Карточки умений", ab)}${sec("sp", "Карточки заклинаний", sp)}</div>`;
 }
 function speciesChoiceLine(ch, d) { const p = []; if (ch.sp.ancestry) p.push("Наследие: " + ch.sp.ancestry); if (ch.sp.spAbility) p.push("Заклинательная хар-ка: " + AB[ch.sp.spAbility].name); Object.keys(ch.sp).filter(k => k.startsWith("skill_") && ch.sp[k]).forEach(k => p.push("Навык: " + SKILLS[ch.sp[k]].name)); return p.length ? `<div class="small muted" style="margin-bottom:4px">${esc(p.join(" · "))}</div>` : ""; }
 function choiceNote(ch) { const p = []; if (ch.sp.ancestry) p.push(ch.sp.ancestry); if (ch.sp.spAbility) p.push("закл. хар-ка: " + AB[ch.sp.spAbility].name); return p.length ? " · " + esc(p.join(", ")) : ""; }

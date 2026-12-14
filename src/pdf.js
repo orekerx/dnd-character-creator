@@ -81,6 +81,7 @@ async function sheetToPdf(full) {
     busy("Готовлю PDF…");
     const h2c = await loadH2C();
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    await prepareCards(box);
     const slices = pdfSlices(box); const pages = [];
     for (let i = 0; i < slices.length; i++) {
       busy(`Готовлю PDF: страница ${i + 1} из ${slices.length}…`);
@@ -125,4 +126,88 @@ function saveBlob(blob, name) {
   const url = URL.createObjectURL(blob); const a = document.createElement("a");
   a.href = url; a.download = name; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+// ---------- раскладка карточек: одинаковые карты, длинный текст переносится на следующую
+// Работает на видимом блоке шириной 190 мм (в PDF — скрытая копия листа, при печати — временно показанный блок).
+function layoutCards(wrap) {
+  if (!wrap || wrap.dataset.laid) return;
+  wrap.querySelectorAll(".pc-sec").forEach(sec => {
+    const cap = sec.dataset.cap || ""; let grid = null, count = 0, pageNo = 0;
+    const newPage = () => {
+      const pg = document.createElement("div"); pg.className = "page pc-page";
+      pg.innerHTML = `<div class="pc-cap"><span>${esc(cap)}</span><span>${++pageNo}</span></div><div class="pc-grid"></div>`;
+      wrap.insertBefore(pg, sec); grid = pg.lastChild; count = 0;
+    };
+    [...sec.querySelectorAll(".pc-src")].forEach(src => {
+      const queue = normBlocks(src.querySelector(".pcard-b")); const cards = [];
+      do {
+        if (!grid || count === 9) newPage();
+        const c = document.createElement("div"); c.className = "pcard k-" + src.dataset.k;
+        const h = src.querySelector(".pcard-h").cloneNode(true);
+        if (cards.length) { h.querySelector(".pcard-type").textContent += " · продолжение"; }
+        c.appendChild(h);
+        const st = src.querySelector(".pcard-st"); if (st && !cards.length) c.appendChild(st.cloneNode(true));
+        const body = document.createElement("div"); body.className = "pcard-b rich"; c.appendChild(body);
+        c.appendChild(src.querySelector(".pcard-f").cloneNode(true));
+        grid.appendChild(c); count++; cards.push(c);
+        const ty = h.querySelector(".pcard-type");
+        if (cards.length > 1 && ty.scrollWidth > ty.clientWidth + 1) ty.textContent = ty.textContent.split(" · ")[0] + " · продолжение";
+        fillCard(body, queue);
+      } while (queue.length);
+      if (cards.length > 1) cards.forEach((c, i) => { c.querySelector(".pcard-n").textContent = (i + 1) + "/" + cards.length; });
+    });
+    sec.remove();
+  });
+  wrap.dataset.laid = "1";
+}
+// текст карточки → список блоков (строчный текст вне абзацев собирается в <p>)
+function normBlocks(b) {
+  const out = []; let p = null;
+  [...b.childNodes].forEach(n => {
+    const inline = n.nodeType === 3 || (n.nodeType === 1 && /^(A|B|I|EM|STRONG|SPAN|SMALL|BR|SUP|SUB|U)$/.test(n.tagName));
+    if (inline) { if (n.nodeType === 3 && !n.nodeValue.trim() && !p) return; if (!p) { p = document.createElement("p"); out.push(p); } p.appendChild(n); }
+    else if (n.nodeType === 1) { p = null; out.push(n); }
+  });
+  return out;
+}
+// кладём блоки в тело карты, пока помещаются; не поместившийся блок режем по словам
+function fillCard(body, queue) {
+  const limit = () => { const r = body.getBoundingClientRect(); return r.bottom - parseFloat(getComputedStyle(body).paddingBottom) + 0.5; };
+  const fits = el => el.getBoundingClientRect().bottom <= limit();
+  let placed = 0;
+  while (queue.length) {
+    const n = queue[0]; body.appendChild(n);
+    if (fits(n)) { queue.shift(); placed++; continue; }
+    const rest = splitBlock(n, limit() - 1);
+    if (rest === null) {                     // ни слова не влезло
+      if (placed) { body.removeChild(n); }   // начнём с новой карты
+      else { queue.shift(); }                // на пустой карте всё равно оставляем (обрежется)
+      return;
+    }
+    if (rest === "ALL") { queue.shift(); placed++; continue; }
+    queue[0] = rest; return;
+  }
+}
+// режет блок по границе слов: в n остаётся то, что выше limit; возвращает остаток (или null, если не влезло ничего)
+function splitBlock(n, limit) {
+  const pts = []; const tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT);
+  for (let t = tw.nextNode(); t; t = tw.nextNode()) { const re = /\S+/g; let m; while ((m = re.exec(t.nodeValue))) pts.push([t, m.index + m[0].length]); }
+  if (!pts.length) return null;
+  const r = document.createRange();
+  const ok = i => { r.setStart(n, 0); r.setEnd(pts[i][0], pts[i][1]); const rs = r.getClientRects(); return rs.length && rs[rs.length - 1].bottom <= limit; };
+  let lo = -1, hi = pts.length - 1;
+  while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (ok(mid)) lo = mid; else hi = mid - 1; }
+  if (lo < 0) return null;
+  if (lo === pts.length - 1) return "ALL";   // весь текст влез, вылезает только отступ — оставляем как есть
+  const r2 = document.createRange(); r2.setStart(pts[lo][0], pts[lo][1]); r2.setEnd(n, n.childNodes.length);
+  const rest = n.cloneNode(false); rest.appendChild(r2.extractContents());
+  const tw2 = document.createTreeWalker(rest, NodeFilter.SHOW_TEXT); const f = tw2.nextNode(); if (f) f.nodeValue = f.nodeValue.replace(/^\s+/, "");
+  if (rest.tagName === "OL") rest.setAttribute("start", String((n.querySelectorAll(":scope>li").length) + (+n.getAttribute("start") || 1) - 1));
+  return rest;
+}
+async function prepareCards(root) {
+  const w = root.querySelector(".cards-wrap"); if (!w || w.dataset.laid) return;
+  if (document.fonts && document.fonts.ready) await document.fonts.ready;
+  const live = !w.closest(".pdf-mode"); if (live) w.classList.add("laying");
+  try { layoutCards(w); } finally { if (live) w.classList.remove("laying"); }
 }

@@ -76,8 +76,9 @@ const ACTIONS = {
     catch (e) { console.error(e); busy(null); toast("Не получилось сделать PDF. Попробуйте кнопку «Печать»."); }
     finally { UI.pdfBusy = false; if (el) el.disabled = false; }
   },
-  print: () => {
+  print: async () => {
     const cards = !!(document.getElementById("printFull") || {}).checked;
+    if (cards) await prepareCards(document);
     document.body.classList.toggle("print-cards", cards);
     const restore = () => { document.body.classList.remove("print-cards"); window.removeEventListener("afterprint", restore); };
     window.addEventListener("afterprint", restore); window.print();
