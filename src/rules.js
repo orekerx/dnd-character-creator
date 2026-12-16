@@ -64,10 +64,34 @@ function subChoiceSpecs(ch) {
     const s = { ...r.choice };
     if (s.type === "skill") s.options = s.from === "any" ? SKILL_IDS : s.from === "class" ? (c.skills.from === "any" ? SKILL_IDS : c.skills.from) : s.from;
     if (s.type === "tool") s.options = toolOptions(s.from);
+    if (s.type === "spell") { s.options = spellChoiceOptions(ch, s.spellFilter); s.order = 7.5; s.optName = v => (IDX.spell[v] || {}).name || String(v); s.optSub = v => { const sp = IDX.spell[v]; return sp ? sp.level + "-й ур." : ""; }; }
+    if (s.type === "feat") {
+      // черты, которые уже есть из других источников, допустимы только если черта повторяемая
+      const own = new Set(charFeats(ch).filter(f => !(f.key === s.key || (s.key === "lessons" && /^lessons/.test(f.key)))).map(f => f.feat.id));
+      s.options = DATA.feats.filter(f => f.cat === s.featCat && f.id !== ch.style && srcList(ch).includes(f.source) && (f.repeatable || !own.has(f.id))).map(f => f.id);
+      s.optName = v => (IDX.feat[v] || {}).name || String(v);
+    }
+    if (typeof s.n === "function") s.n = s.n(ch);
+    if (s.type === "skill") s.optName = v => (SKILLS[v] || {}).name || v;
+    if (s.type === "tool") s.optName = v => v;
     return s;
   });
 }
 function subChoiceLabel(key) { for (const rs of Object.values(SUB_RULES)) for (const r of rs) if (r.choice && r.choice.key === key) return r.choice.label; return "Выбор подкласса"; }
+// ---------- таинственные воззвания: требования (уровень, другое воззвание, заговор с уроном) и повторяемость
+function invocationByName(name) { return (DATA.special["warlock/invocations"] || []).find(i => i.name === name) || null; }
+const INV_REPEATABLE = ["Agonizing Blast", "Eldritch Spear", "Repelling Blast", "Lessons of the First Ones"]; // «Повторяемость» в тексте воззвания
+function invocationReq(i) { const r = i.req || ""; return { level: i.level || 0, inv: (r.match(/воззвание «([^»]+)»/) || [])[1] || null, cantrip: /заговор Колдуна, наносящий урон/.test(r), attack: /броском атаки/.test(r) }; }
+function warlockDmgCantrips(ch, attackOnly) { return (ch.cantrips || []).filter(id => { const s = IDX.spell[id]; return s && s.level === 0 && s.classes.includes("warlock") && (attackOnly ? s.attack : (s.attack || s.save)) && /\d+к\d+/.test(stripTags(s.html || "")); }); }
+function invocationOk(ch, name, list) {
+  const i = invocationByName(name); if (!i || !srcList(ch).includes(i.source)) return false; const q = invocationReq(i);
+  if (ch.level < q.level) return false;
+  if (q.inv && !(list || ch.invocations || []).includes(q.inv)) return false;
+  if (q.cantrip && !warlockDmgCantrips(ch, q.attack).length) return false;
+  return true;
+}
+// сколько раз можно взять воззвание: повторяемые с заговором — по числу подходящих заговоров, «Уроки древних» — без ограничения
+function invocationCap(ch, name) { const i = invocationByName(name); if (!i || !INV_REPEATABLE.includes(i.en)) return 1; const q = invocationReq(i); return q.cantrip ? Math.max(1, warlockDmgCantrips(ch, q.attack).length) : 99; }
 function subOpt(ch) { return ch.subOpt || (ch.subOpt = {}); }
 
 // группы заклинаний подкласса (у Круга земли — 4 таблицы по типам местности)
@@ -104,6 +128,7 @@ function alwaysSpellIds(ch) {
     if (sub) { subAlwaysRows(ch, sub).forEach(r => { if (L >= r.level) r.ids.forEach(id => out.add(id)); }); featureAlwaysSpells(sub.features, L).forEach(r => out.add(r.id)); }
   }
   const sp = IDX.sp[ch.speciesId]; if (sp) speciesSpells(sp, ch.sp.variant).forEach(r => { if (L >= r.level) out.add(r.id); });
+  choiceAlwaysSpells(ch).forEach(r => out.add(r.id));
   return out;
 }
 // ---------- уровень, с которого действует особенность вида («Начиная с 5-го уровня персонажа…»)
@@ -135,7 +160,7 @@ function choiceLimits(ch) {
   if (m.mastery) { const okW = masteryWeapons(ch).map(e => e.id); add({ path: "masteries", max: mc, step: "features", key: "masteries", label: "Оружейное мастерство", ok: id => okW.includes(+id) }); }
   if (m.tools && m.tools.choose) { const opts = toolOptions(m.tools.choose.from); add({ path: "classTools", max: m.tools.choose.n, step: "features", key: "classTools", label: "Инструменты класса", ok: t => opts.includes(t) }); }
   add({ path: "langExtra", max: langSlots(ch), step: "features", key: "langExtra", label: "Дополнительные языки класса", ok: l => !!l && !ch.languages.includes(l) && l !== "Общий" });
-  { const n = m.invocations ? tableNum(c, L, m.invocations.col) : 0; const okI = (DATA.special["warlock/invocations"] || []).filter(i => (i.level || 0) <= L).map(i => i.name); add({ path: "invocations", max: n, step: "features", key: "invocations", label: "Таинственные воззвания", ok: v => okI.includes(v) }); }
+  { const n = m.invocations ? tableNum(c, L, m.invocations.col) : 0; add({ path: "invocations", max: n, order: 6.5, step: "features", key: "invocations", label: "Таинственные воззвания", ok: (v, list) => invocationOk(ch, v, list), exists: v => !!invocationByName(v), dupCap: v => invocationCap(ch, v), selfDep: true }); }
   { let n = 0; if (m.metamagic) for (const l in m.metamagic) if (L >= +l) n += m.metamagic[l]; const okM = (DATA.special["sorcerer/metamagic"] || []).map(i => i.name); add({ path: "metamagic", max: n, step: "features", key: "metamagic", label: "Метамагия", ok: v => okM.includes(v) }); }
   { const bm = ch.subclassId === "battlemaster" && c.id === "fighter" && L >= 3; const n = bm ? 3 + (L >= 7 ? 2 : 0) + (L >= 10 ? 2 : 0) + (L >= 15 ? 2 : 0) : 0; const okM = (DATA.special["fighter/maneuvers"] || []).map(i => i.name); add({ path: "maneuvers", max: n, step: "features", key: "maneuvers", label: "Боевые приёмы", ok: v => okM.includes(v) }); }
   const alt = m.style && m.style.alt;
@@ -154,7 +179,7 @@ function choiceLimits(ch) {
   const specs = subChoiceSpecs(ch); const known = new Set(specs.map(s => s.key));
   specs.forEach(s => {
     if (s.type === "single") return; // одиночный — проверяется в validate
-    add({ path: "subOpt." + s.key, max: s.n, step: "features", key: "sub:" + s.key, label: s.label, ok: v => s.options.includes(v) });
+    add({ path: "subOpt." + s.key, max: s.n, step: "features", key: "sub:" + s.key, label: s.label, order: s.order, ok: v => s.options.some(o => String(o) === String(v)), exists: s.type === "spell" ? (v => !!IDX.spell[v]) : s.type === "feat" ? (v => !!IDX.feat[v]) : s.type === "skill" ? (v => !!SKILLS[v]) : undefined });
   });
   Object.keys(ch.subOpt || {}).forEach(k => { if (!known.has(k) && Array.isArray(ch.subOpt[k])) add({ path: "subOpt." + k, max: 0, step: "features", key: "sub:" + k, label: subChoiceLabel(k), ok: () => false }); });
   return out;
@@ -188,22 +213,40 @@ function normalize(ch, opts = {}) {
   const same = (a, b) => String(a) === String(b);
   const done = new Set(); let limits = choiceLimits(ch);
   for (;;) {
-    const lim = limits.filter(l => !done.has(l.path)).sort((a, b) => normOrder(a.path) - normOrder(b.path))[0];
+    const lim = limits.filter(l => !done.has(l.path)).sort((a, b) => (a.order ?? normOrder(a.path)) - (b.order ?? normOrder(b.path)))[0];
     if (!lim) break; done.add(lim.path);
     const exists = lim.exists || (() => true);
     const cap = lim.hardMax ?? lim.max;
     const cur = (getPath(ch, lim.path) || []).slice(); const keep = [], stashed = [], dropped = [];
     for (const v of cur) {
-      if (keep.some(x => same(x, v)) || stashed.some(x => same(x, v))) { dropped.push(v); continue; } // дубль
+      const copies = keep.filter(x => same(x, v)).length + stashed.filter(x => same(x, v)).length;
+      if (copies >= (lim.dupCap ? lim.dupCap(v) : 1)) { dropped.push(v); continue; } // дубль (сверх допустимого числа повторов)
       if (lim.discard || !exists(v)) { dropped.push(v); continue; }
-      if (!lim.ok(v) || keep.length >= cap) stashed.push(v); else keep.push(v);
+      if (!lim.ok(v, cur) || keep.length >= cap) stashed.push(v); else keep.push(v);
     }
+    // требования внутри одного списка (воззвание требует другое воззвание): проверяем по тому, что реально остаётся
+    if (lim.selfDep) for (let moved = true; moved;) { moved = false; for (let i = keep.length - 1; i >= 0; i--) if (!lim.ok(keep[i], keep)) { stashed.push(keep.splice(i, 1)[0]); moved = true; } }
     const restored = [];
-    if (opts.restore && st[lim.path] && !lim.discard && keep.length < lim.max) {
-      for (const v of st[lim.path]) { if (keep.length >= lim.max) break; if (exists(v) && lim.ok(v) && !keep.some(x => same(x, v))) { keep.push(v); restored.push(v); } }
+    const oldSt = st[lim.path] || [];
+    if (opts.restore && !lim.discard && keep.length < lim.max && (oldSt.length || (lim.selfDep && stashed.length))) {
+      // кандидаты: отложенное раньше (+ при зависимостях внутри списка — только что снятое, чтобы место не пустовало);
+      // несколько проходов: отложенное, зависящее от другого отложенного, возвращается после него
+      const pool = [...oldSt.map(v => ({ v, fresh: false })), ...(lim.selfDep ? stashed.map(v => ({ v, fresh: true })) : [])];
+      for (let added = true; added && keep.length < lim.max;) {
+        added = false;
+        for (const p of pool) {
+          if (p.used || keep.length >= lim.max) continue; const v = p.v;
+          if (exists(v) && lim.ok(v, keep) && keep.filter(x => same(x, v)).length < (lim.dupCap ? lim.dupCap(v) : 1)) {
+            keep.push(v); p.used = true; added = true;
+            if (p.fresh) stashed.splice(stashed.findIndex(x => same(x, v)), 1); else restored.push(v);
+          }
+        }
+      }
     }
     const old = st[lim.path] || [];
-    const nextStash = [...stashed, ...old.filter(v => exists(v) && !restored.some(x => same(x, v)) && !keep.some(x => same(x, v)) && !stashed.some(x => same(x, v)))];
+    // отложенное, которое не вернули и не держим сейчас (с учётом повторяемых вариантов — по количеству копий)
+    const left = oldSt.slice(); restored.forEach(v => { const i = left.findIndex(x => same(x, v)); if (i >= 0) left.splice(i, 1); });
+    const nextStash = [...stashed, ...left.filter(v => exists(v) && (lim.dupCap ? true : !keep.some(x => same(x, v)) && !stashed.some(x => same(x, v))))];
     const stashChanged = nextStash.length !== old.length || nextStash.some((v, i) => !same(v, old[i]));
     if (lim.discard) delete st[lim.path]; else if (nextStash.length) st[lim.path] = nextStash; else delete st[lim.path];
     if (stashed.length || dropped.length || restored.length) {
@@ -235,7 +278,8 @@ function changeItemName(path, v) {
   if (/spells|cantrips|prepared|altCantrips/.test(path)) return (IDX.spell[v] || {}).name || v;
   if (path === "masteries") return (IDX.eq[v] || {}).name || v;
   if (path === "style") return (IDX.feat[v] || {}).name || v;
-  if (/expertise|classSkills|subOpt\.(glamourSkill|loreSkills|studentSkill)/.test(path)) return (SKILLS[v] || {}).name || v;
+  if (/expertise|classSkills/.test(path)) return (SKILLS[v] || {}).name || v;
+  if (/^subOpt\./.test(path)) { if (SKILLS[v]) return SKILLS[v].name; if (/spellMastery|signature/.test(path)) return (IDX.spell[v] || {}).name || v; if (/style2|lessons/.test(path)) return (IDX.feat[v] || {}).name || v; }
   return String(v).replace(/^(Музыкальный инструмент|Игровой набор): /, "");
 }
 
@@ -280,7 +324,8 @@ function validate(ch) {
   // языки и списки с лимитами
   choiceLimits(ch).forEach(lim => {
     if (!lim.max && !(getPath(ch, lim.path) || []).length) return;
-    const arr = getPath(ch, lim.path) || []; const bad = arr.filter(v => !lim.ok(v)); const dup = arr.length - new Set(arr.map(String)).size;
+    const arr = getPath(ch, lim.path) || []; const bad = arr.filter(v => !lim.ok(v));
+    const dup = arr.filter((v, i) => arr.slice(0, i).filter(x => String(x) === String(v)).length >= (lim.dupCap ? lim.dupCap(v) : 1)).length;
     const max = lim.hardMax ?? lim.max;
     if (bad.length) push("error", { kind: "invalid", step: lim.step, key: lim.key, title: lim.label + ": недоступный выбор", reason: "Сейчас это выбрать нельзя (уровень, класс, книги или условия)", cur: bad.map(v => changeItemName(lim.path, v)).join(", "), allowed: lim.max ? "до " + lim.max : "ничего", fix: "trim", n: arr.length, max: lim.max });
     else if (arr.length > max) push("error", { kind: "excess", step: lim.step, key: lim.key, title: lim.label + ": выбрано больше, чем можно", reason: "Лимит на " + L + "-м уровне — " + max, cur: arr.length, allowed: max, fix: "trim", n: arr.length, max });
@@ -296,6 +341,7 @@ function validate(ch) {
       if (!ch.style) missing("features", "style", "Боевой стиль");
       else if (ch.style !== (m.style.alt || {}).id && !(IDX.feat[ch.style] && IDX.feat[ch.style].cat === "fighting")) push("error", { kind: "bad", step: "features", key: "style", title: "Боевой стиль", reason: "Это не черта боевого стиля", cur: (IDX.feat[ch.style] || {}).name || ch.style });
     }
+    { const sm = ((ch.subOpt || {}).spellMastery || []).map(id => (IDX.spell[id] || {}).level).sort().join(","); if (ch.classId === "wizard" && L >= 18 && ((ch.subOpt || {}).spellMastery || []).length === 2 && sm !== "1,2") push("error", { kind: "bad", step: "features", key: "sub:spellMastery", title: "Мастерство заклинателя", reason: "Нужно одно заклинание 1-го уровня и одно 2-го уровня", cur: sm, allowed: "1,2", fix: "trim" }); }
     subChoiceSpecs(ch).filter(s => s.type === "single").forEach(s => { const v = subOpt(ch)[s.key]; if (v == null || !s.options.some(o => o.id === String(v))) missing("features", "sub:" + s.key, s.label); });
     // повышения характеристик и черты
     [...c.asiLevels, c.epicLevel].filter(l => l <= L).forEach(l => {

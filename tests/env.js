@@ -2,7 +2,7 @@
 // с минимальными заглушками браузера и данными из data/app_data.json.
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const ROOT = path.join(__dirname, "..");
-const FILES = ["meta", "engine", "rules", "ui", "ui2", "sheet", "pdf", "auto"];
+const FILES = ["meta", "engine", "rules", "species_rules", "abilities", "ui", "ui2", "sheet", "pdf", "auto"];
 let DATA_JSON = null;
 function makeEnv() {
   const store = {};

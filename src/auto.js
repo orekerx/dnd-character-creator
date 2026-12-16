@@ -121,6 +121,11 @@ function autoFeatures(ch, onlyMastery = false) {
     subChoiceSpecs(ch).forEach(spec => {
       const so = subOpt(ch);
       if (spec.type === "single") { if (so[spec.key] == null) so[spec.key] = pick(spec.options).id; return; }
+      if (spec.key === "spellMastery") { // одно заклинание 1-го и одно 2-го уровня
+        const cur = (so.spellMastery || []).filter(id => spec.options.includes(id)); const lv = id => (IDX.spell[id] || {}).level;
+        [1, 2].forEach(l => { if (!cur.some(id => lv(id) === l)) { const o = spec.options.filter(id => lv(id) === l); if (o.length) cur.push(pick(o)); } });
+        so.spellMastery = cur.slice(0, 2); return;
+      }
       const pr = skillProfs({ ...ch, subOpt: { ...so, [spec.key]: [] } }).prof;
       const opts = spec.type === "skill" ? spec.options.filter(k => !pr[k]) : spec.options;
       so[spec.key] = fillMulti(so[spec.key], spec.n, opts.length >= spec.n ? opts : spec.options, spec.type === "skill" ? (SKILL_PREF[c.id] || []).concat(["persuasion", "perception", "insight"]) : []);
@@ -173,6 +178,12 @@ function autoSpells(ch) {
       const byHigh = list.slice().sort((a, b) => b.level - a.level).map(s => s.id);
       const n = ci.spellbook ? ci.bookSize : ci.prepared;
       const cur = (ch.spells || []).filter(id => list.some(s => s.id === id));
+      // книга волшебника должна позволять сделать обязательные выборы 18 и 20 ур. (Мастерство заклинателя, Фирменные заклинания)
+      if (ci.spellbook && ch.classId === "wizard") {
+        const isAct = s => /^Действие( или Ритуал)?$/i.test(s.castTime || ""); const cnt = f => cur.filter(id => { const s = IDX.spell[id]; return s && f(s); }).length;
+        if (ch.level >= 18) [1, 2].forEach(l => { if (!cnt(s => s.level === l && isAct(s))) { const o = list.filter(s => s.level === l && isAct(s) && !cur.includes(s.id)); if (o.length) cur.push(pick(o).id); } });
+        if (ch.level >= 20) while (cnt(s => s.level === 3) < 2) { const o = list.filter(s => s.level === 3 && !cur.includes(s.id)); if (!o.length) break; cur.push(pick(o).id); }
+      }
       const out = fillMulti(cur, Math.min(n, recIds.length + cur.length), list.map(s => s.id), recIds);
       const rest = shuffle(byHigh.slice(0, Math.max(12, Math.ceil(byHigh.length / 2)))).filter(id => !out.includes(id));
       while (out.length < n && rest.length) out.push(rest.shift());
