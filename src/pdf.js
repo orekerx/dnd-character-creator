@@ -4,6 +4,7 @@
 // и собирается в PDF прямо в браузере — без сторонних сервисов.
 const PDF_W = 720;                                // 190 мм в CSS-пикселях
 const PDF_H = Math.floor(PDF_W * 277 / 190);      // высота страницы A4 без полей (277 мм)
+const PDF_BODY = PDF_H - 18;                       // внизу каждой страницы — строка с номером страницы
 let H2C_LOAD = null;
 function loadH2C() {
   if (window.html2canvas) return Promise.resolve(window.html2canvas);
@@ -36,7 +37,7 @@ function pdfSlices(box) {
   const heads = [...box.querySelectorAll("h2,h3,h4,summary")].map(h => { const r = rect(h); const p = h.closest(".sh-box"); const pt = p ? rect(p)[0] : r[0]; return [r[0] - pt < 40 ? pt : r[0], r[1] + 24]; });
   box.querySelectorAll(".dot,.cbx,svg,img,.lv").forEach(el => lines.push(rect(el)));   // значки тоже не режем
   const atoms = [...[...box.querySelectorAll(".sh-head,.stat-box,.sh-ab,.sh-spell,.sh-feat,.coins,.sh-tag,.pc,.pc-h,.pc-m,tr,li")].map(rect), ...heads]
-    .filter(([a, b]) => b - a > 0 && b - a < PDF_H * 0.7);
+    .filter(([a, b]) => b - a > 0 && b - a < PDF_BODY * 0.7);
   // объединяем занятые полосы по высоте; резать можно только в просвете, свободном во всех колонках
   const merge = iv => { const m = []; iv.filter(([a, b]) => b > a).sort((p, q) => p[0] - q[0]).forEach(([a, b]) => { const L = m[m.length - 1]; if (L && a < L[1] + 0.5) L[1] = Math.max(L[1], b); else m.push([a, b]); }); return m; };
   const mAll = merge([...lines, ...atoms]), mLines = merge(lines);
@@ -51,51 +52,63 @@ function pdfSlices(box) {
     return best;
   };
   // сначала — не разрывая блоки (если страница заполнена хотя бы на 3/4), иначе — между строками
-  const cut = (y, lim) => gapCut(mAll, y + PDF_H * 0.75, lim) ?? gapCut(mLines, y + PDF_H * 0.4, lim) ?? lim;
+  const cut = (y, lim) => gapCut(mAll, y + PDF_BODY * 0.75, lim) ?? gapCut(mLines, y + PDF_BODY * 0.4, lim) ?? lim;
   const pg = [...box.querySelectorAll(".page")].map(p => rect(p));
   const end = box.getBoundingClientRect().height; const out = [];
   (pg.length ? pg : [[0, end]]).forEach(([t, bt], i, arr) => {
     // страница кончается своим нижним краем (а не верхом следующей — иначе в кадр попадает рамка следующего листа)
     let y = i === 0 ? 0 : t; const r1 = i + 1 < arr.length ? Math.min(Math.floor(bt) - 1, arr[i + 1][0]) : end;
     while (r1 - y > 4) {
-      if (r1 - y <= PDF_H) { out.push([y, r1]); break; }
-      const c = cut(y, y + PDF_H); out.push([y, c]); y = c;
+      if (r1 - y <= PDF_BODY) { out.push([y, r1]); break; }
+      const c = cut(y, y + PDF_BODY); out.push([y, c]); y = c;
     }
   });
   return out;
 }
-async function sheetToPdf(full) {
+// mode — один из EXPORT_MODES; draft — пометить страницы как черновик (в персонаже есть ошибки)
+async function sheetToPdf(mode = exportMode(), draft = false) {
   const src = document.querySelector(".sheet"); if (!src) throw new Error("Лист не найден");
-  const box = document.createElement("div"); box.className = "pdf-mode";
+  const box = document.createElement("div"); box.className = "pdf-mode" + (mode.eco ? " eco" : "");
   const sh = src.cloneNode(true);
   sh.querySelectorAll(".no-print").forEach(e => e.remove());
-  if (!full) sh.querySelectorAll(".cards-wrap").forEach(e => e.remove());
+  sh.querySelectorAll(".page[data-part]").forEach(p => { if (!mode.parts.includes(p.dataset.part)) p.remove(); });
+  if (!mode.parts.includes("cards")) sh.querySelectorAll(".cards-wrap").forEach(e => e.remove());
+  // основной лист — ровно одна страница A4: ресурсы и владения переезжают на страницу способностей
+  const featPg = sh.querySelector('.page[data-part="features"]');
+  if (featPg) { const t = featPg.querySelector(".pg-t"); const wrap = document.createElement("div"); wrap.className = "sh-2 moved"; sh.querySelectorAll('.page[data-part="main"] .sh-res, .page[data-part="main"] .sh-prof').forEach(b => wrap.appendChild(b)); if (wrap.children.length) t.after(wrap); }
   sh.querySelectorAll("details").forEach(d => {
     if (d.open) return;
     if (!d.classList.contains("sh-feat")) { d.remove(); return; }   // свёрнутые служебные блоки в PDF не нужны
     [...d.children].forEach(ch => { if (ch.tagName !== "SUMMARY") ch.remove(); });
   });
-  // щит КД: clip-path картинкой не рисуется — подкладываем фигуру щита
-  sh.querySelectorAll(".shield-box").forEach(b => b.insertAdjacentHTML("afterbegin", '<svg class="shield-bg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="50,0 100,12 100,60 50,100 0,60 0,12" fill="#58190e"/></svg>'));
+  // щит КЗ: clip-path картинкой не рисуется — подкладываем фигуру щита
+  sh.querySelectorAll(".shield-box").forEach(b => b.insertAdjacentHTML("afterbegin", `<svg class="shield-bg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="50,1 99,12 99,60 50,99 1,60 1,12" fill="${mode.eco ? "#fff" : "#58190e"}" stroke="#000" stroke-width="${mode.eco ? 1.5 : 0}" vector-effect="non-scaling-stroke"/></svg>`));
   box.appendChild(sh); document.body.appendChild(box);
   try {
     busy("Готовлю PDF…");
     const h2c = await loadH2C();
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
     await prepareCards(box);
-    const slices = pdfSlices(box); const pages = [];
-    for (let i = 0; i < slices.length; i++) {
-      busy(`Готовлю PDF: страница ${i + 1} из ${slices.length}…`);
+    const slices = pdfSlices(box); const pages = []; const total = slices.length;
+    if (!total) throw new Error("Пустой лист");
+    for (let i = 0; i < total; i++) {
+      busy(`Готовлю PDF: страница ${i + 1} из ${total}…`);
       const [y0, y1] = slices[i];
       const cv = await h2c(box, { x: 0, y: y0, width: PDF_W, height: Math.ceil(y1 - y0), scale: 2, backgroundColor: "#ffffff", logging: false,
         ignoreElements: el => el.id === "app" || el.id === "busy" || (el.classList && el.classList.contains("toast")) });
-      const blob = await new Promise((res, rej) => cv.toBlob(b => b ? res(b) : rej(new Error("Не удалось сохранить страницу")), "image/jpeg", 0.88));
-      pages.push({ jpeg: new Uint8Array(await blob.arrayBuffer()), w: cv.width, h: cv.height });
+      // страница A4 целиком: содержимое сверху, внизу — номер страницы (и пометка черновика)
+      const pg = document.createElement("canvas"); pg.width = cv.width; pg.height = PDF_H * 2;
+      const g = pg.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, pg.width, pg.height); g.drawImage(cv, 0, 0);
+      if (mode.eco) { const im = g.getImageData(0, 0, pg.width, pg.height); const p = im.data; for (let j = 0; j < p.length; j += 4) { const y = 0.299 * p[j] + 0.587 * p[j + 1] + 0.114 * p[j + 2]; p[j] = p[j + 1] = p[j + 2] = y; } g.putImageData(im, 0, 0); }
+      g.font = "20px Geist, Arial, sans-serif"; g.fillStyle = "#6b6b6b"; g.textBaseline = "bottom";
+      const label = (CH.name || "Персонаж") + " · стр. " + (i + 1) + " из " + total; g.textAlign = "right"; g.fillText(label, pg.width - 4, pg.height - 4);
+      if (draft) { g.textAlign = "left"; g.fillStyle = "#b3261e"; g.font = "bold 20px Geist, Arial, sans-serif"; g.fillText("ЧЕРНОВИК — в персонаже есть ошибки", 4, pg.height - 4); }
+      const blob = await new Promise((res, rej) => pg.toBlob(b => b ? res(b) : rej(new Error("Не удалось сохранить страницу")), "image/jpeg", 0.88));
+      pages.push({ jpeg: new Uint8Array(await blob.arrayBuffer()), w: pg.width, h: pg.height });
     }
-    return pdfFromJpegs(pages, CH.name || "Персонаж");
+    return pdfFromJpegs(pages, (CH.name || "Персонаж") + (draft ? " (черновик)" : ""));
   } finally { box.remove(); }
 }
-// минимальный PDF: по одной JPEG-картинке на страницу A4 (поля 10 мм)
 function pdfFromJpegs(pages, title) {
   const enc = new TextEncoder(); const parts = []; let len = 0; const off = [];
   const put = d => { const b = typeof d === "string" ? enc.encode(d) : d; parts.push(b); len += b.length; };
@@ -119,9 +132,9 @@ function pdfFromJpegs(pages, title) {
   put(`trailer\n<< /Size ${size} /Root 1 0 R /Info 3 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
   return new Blob(parts, { type: "application/pdf" });
 }
-function pdfName() {
+function pdfName(draft) {
   const c = IDX.cls[CH.classId];
-  return [CH.name || "Персонаж", c ? c.name + " " + CH.level + " ур" : ""].filter(Boolean).join(" — ").replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim() + ".pdf";
+  return [CH.name || "Персонаж", c ? c.name + " " + CH.level + " ур" : ""].filter(Boolean).join(" — ").replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim() + (draft ? " (черновик)" : "") + ".pdf";
 }
 function saveBlob(blob, name) {
   const url = URL.createObjectURL(blob); const a = document.createElement("a");

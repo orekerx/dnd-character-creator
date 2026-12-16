@@ -19,11 +19,19 @@ const ACTIONS = {
   go: el => go(el.dataset.step),
   need: el => openNeed(el.dataset.step, el.dataset.k),
   new: () => { CH = newChar(); CH.level = SETTINGS.level || 1; CH.sources = SETTINGS.sources.slice(); save(); go("class"); },
-  random: () => { CH = randomCharacter(); save(); go("sheet"); toast("Случайный герой готов! Его можно отредактировать."); },
-  open: el => { const c = allChars()[el.dataset.id]; if (c) { CH = migrate(c); go("class"); } },
-  opensheet: el => { const c = allChars()[el.dataset.id]; if (c) { CH = migrate(c); go("sheet"); } },
-  del: el => { const all = allChars(); const c = all[el.dataset.id]; if (!c) return; if (!confirm(`Удалить персонажа «${c.name || "без имени"}»?`)) return; delete all[el.dataset.id]; localStorage.setItem("dndgen.chars", JSON.stringify(all)); if (CH && CH.id === el.dataset.id) CH = null; render(); },
-  dup: () => { const c = JSON.parse(JSON.stringify(CH)); c.id = uid(); c.name = (c.name || "Герой") + " (копия)"; c.updated = Date.now(); CH = c; save(); toast("Создана копия персонажа"); render(); },
+  random: el => { if (UI.busyRandom) return; UI.busyRandom = true; try { CH = randomCharacter(null, { mode: (el && el.dataset.mode) || AUTO.mode }); UNDO.length = 0; save(); go("sheet"); toast("Герой готов! Его можно отредактировать."); } finally { UI.busyRandom = false; } },
+  open: el => { const c = allChars()[el.dataset.id]; if (c) { try { CH = migrate(c); UNDO.length = 0; go("class"); } catch (e) { toast("Этот персонаж повреждён и не открывается"); } } },
+  opensheet: el => { const c = allChars()[el.dataset.id]; if (c) { try { CH = migrate(c); UNDO.length = 0; go("sheet"); } catch (e) { toast("Этот персонаж повреждён и не открывается"); } } },
+  del: el => { const id = el.dataset.id; const c = allChars()[id]; if (!c) return;
+    popConfirm(el, { text: "Точно удалить «" + (c.name || "без имени") + "»?", yes: "Да, этот персонаж мне не нужен", no: "Нет", onYes: () => {
+      const all = allChars(); delete all[id]; try { lsSet("dndgen.chars", JSON.stringify(all)); } catch (e) { } if (CH && CH.id === id) CH = null; render(); toast("Персонаж удалён"); } }); },
+  popYes: () => { const f = UI.popYes; closePop(); if (f) f(); },
+  popNo: () => closePop(),
+  confirmYes: () => { const f = UI.pendingYes; UI.pendingYes = null; closeModal(); if (f) f(); },
+  undo: () => undo(),
+  fixall: () => { update(ch => autoFix(ch)); toast(todos(CH).length ? "Исправлено что можно — остальное отмечено в списке" : "Ошибки исправлены"); },
+  automode: el => { AUTO.mode = el.dataset.v; SETTINGS.autoMode = AUTO.mode; saveSettings(); render(); },
+  dup: () => { save(true); const c = JSON.parse(JSON.stringify(CH)); c.id = uid(); c.name = (c.name || "Герой") + " (копия)"; c.created = c.updated = Date.now(); CH = c; UNDO.length = 0; save(true); toast("Создана копия персонажа — вы редактируете копию"); render(); },
   sources: () => sourcesModal(),
   srcToggle: el => {
     const k = el.dataset.v; const list = CH ? (CH.sources = CH.sources || SETTINGS.sources.slice()) : SETTINGS.sources;
@@ -32,8 +40,13 @@ const ACTIONS = {
     saveSettings(); if (CH) save(); sourcesModal(); render();
   },
   needSrc: el => { toast("Этот класс из книги «" + (DATA.sources[el.dataset.src] || el.dataset.src) + "». Включите её в разделе «Книги»."); sourcesModal(); },
-  setClass: el => update(ch => { if (ch.classId !== el.dataset.id) { ch.classId = el.dataset.id; ch.subclassId = null; ch.classSkills = []; ch.expertise = {}; ch.masteries = []; ch.style = null; ch.order = null; ch.invocations = []; ch.metamagic = []; ch.maneuvers = []; ch.classTools = []; ch.cantrips = []; ch.spells = []; ch.prepared = []; ch.altCantrips = []; ch.equipClass = null; ch.asi = {}; ch.langExtra = []; if (ch.abilityMethod === "standard" && Object.values(ch.base).every(v => v == null)) { } } }),
-  setSub: el => update(ch => { ch.subclassId = ch.subclassId === el.dataset.id ? null : el.dataset.id; if (ch.subclassId !== "battlemaster") ch.maneuvers = []; if (!THIRD_CASTERS[ch.subclassId] && !IDX.cls[ch.classId].meta.cast) { ch.cantrips = []; ch.spells = []; } }),
+  setClass: el => { const id = el.dataset.id; if (CH.classId === id) return;
+    const doIt = () => { let back = false; update(ch => { back = switchClass(ch, id); }); if (back) toast("Возвращены прежние выборы для класса «" + IDX.cls[id].name + "»"); };
+    const n = CH.classId ? classChangeSummary(CH) : 0;
+    if (!n) return doIt();
+    askConfirm({ title: "Сменить класс на «" + IDX.cls[id].name + "»?", html: `<p>Выборы класса «${esc(IDX.cls[CH.classId].name)}» (${n}: подкласс, навыки, заклинания, черты и т. п.) уберутся из листа. Они <b>сохранятся</b> и вернутся, если снова выбрать этот класс. Отменить смену можно кнопкой «Отменить».</p>`, yes: "Сменить класс", onYes: doIt });
+  },
+  setSub: el => update(ch => { ch.subclassId = ch.subclassId === el.dataset.id ? null : el.dataset.id; }),
   toggleAllFeat: () => { UI.showAllFeatures = !UI.showAllFeatures; render(); },
   setBg: el => update(ch => { const id = +el.dataset.id; if (ch.bgId !== id) { ch.bgId = id; ch.bgFeat = null; ch.bgPlus2 = null; ch.bgPlus1 = null; ch.bgTool = null; ch.equipBg = null; ch.featCh.bg = {}; } }),
   setSpecies: el => update(ch => { if (ch.speciesId !== el.dataset.id) { ch.speciesId = el.dataset.id; const keepFeat = null; ch.sp = {}; ch.featCh.versatile = {}; const s = IDX.sp[ch.speciesId]; if (s.sizes.length === 1) ch.sp.size = s.sizes[0]; } }),
@@ -62,7 +75,7 @@ const ACTIONS = {
   feat: el => featModal(+el.dataset.id),
   closeModal: () => closeModal(),
   auto: el => { update(ch => { autoStep(ch, el.dataset.step); if (el.dataset.step === "features") autoStep(ch, "spells"); }); toast("Готово! Проверьте и измените, если хотите."); },
-  autoall: () => { update(ch => { autoStep(ch, "all"); autoStep(ch, "all"); }); toast("Всё недостающее заполнено автоматически"); },
+  autoall: () => { let r; update(ch => { r = completeCharacter(ch); }); toast(r.ok ? "Всё недостающее заполнено автоматически" : "Заполнено что можно — проверьте отмеченные пункты"); },
   side: () => { UI.sideOpen = !UI.sideOpen; const s = $(".side"); if (s) s.classList.toggle("open", UI.sideOpen); },
   rname: el => update(ch => { ch.name = randomName(ch, el.dataset.g); if (!ch.details.gender) ch.details.gender = el.dataset.g === "f" ? "женский" : "мужской"; }),
   addTrait: el => update(ch => { const p = ch.details.personality || ""; ch.details.personality = p ? (p.replace(/[.\s]+$/, "") + ", " + el.dataset.v.toLowerCase() + ".") : el.dataset.v + "."; }),
@@ -70,19 +83,21 @@ const ACTIONS = {
   shopToggle: (el, e) => { e.preventDefault(); UI.shopOpen = !UI.shopOpen; render(); },
   buy: el => update(ch => { const e = IDX.eq[el.dataset.id]; if (!e) return; (ch.extraItems = ch.extraItems || []).push({ uid: uid(), id: e.id, name: e.name, qty: 1, paid: costGp(e.cost) }); toast("Куплено: " + e.name); }),
   unbuy: el => update(ch => { const i = +el.dataset.i; if (i >= 0) ch.extraItems.splice(i, 1); }),
-  pdf: async el => {
-    if (UI.pdfBusy) return; UI.pdfBusy = true; if (el) el.disabled = true;
-    try { const full = !!(document.getElementById("printFull") || {}).checked; const blob = await sheetToPdf(full); saveBlob(blob, pdfName()); busy(null); toast("PDF готов: " + pdfName()); }
-    catch (e) { console.error(e); busy(null); toast("Не получилось сделать PDF. Попробуйте кнопку «Печать»."); }
-    finally { UI.pdfBusy = false; if (el) el.disabled = false; }
-  },
-  print: async () => {
-    const cards = !!(document.getElementById("printFull") || {}).checked;
-    if (cards) await prepareCards(document);
-    document.body.classList.toggle("print-cards", cards);
-    const restore = () => { document.body.classList.remove("print-cards"); window.removeEventListener("afterprint", restore); };
+  // экспорт: при ошибках — явное предупреждение и пометка «черновик»
+  pdf: el => withDraftCheck("PDF", async draft => {
+    if (UI.pdfBusy) return; UI.pdfBusy = true; const btn = document.querySelector('[data-act="pdf"]'); if (btn) btn.disabled = true;
+    try { const blob = await sheetToPdf(exportMode(), draft); saveBlob(blob, pdfName(draft)); busy(null); toast("PDF готов: " + pdfName(draft)); }
+    catch (e) { console.error(e); busy(null); toast("Не получилось сделать PDF (" + (e && e.message || "ошибка") + "). Попробуйте ещё раз или кнопку «Печать»."); }
+    finally { UI.pdfBusy = false; const b2 = document.querySelector('[data-act="pdf"]'); if (b2) b2.disabled = false; }
+  }),
+  print: () => withDraftCheck("печать", async draft => {
+    const mode = exportMode(); const parts = ["main", "features", "spells", "gear", "guide", "cards"];
+    if (mode.parts.includes("cards")) await prepareCards(document);
+    const cls = ["printing", ...mode.parts.map(p => "pp-" + p), ...(mode.eco ? ["print-eco"] : []), ...(draft ? ["print-draft"] : [])];
+    document.body.classList.add(...cls); if (mode.parts.includes("cards")) document.body.classList.add("print-cards");
+    const restore = () => { document.body.classList.remove(...cls, "print-cards"); window.removeEventListener("afterprint", restore); };
     window.addEventListener("afterprint", restore); window.print();
-  },
+  }),
   export: () => { const blob = new Blob([JSON.stringify(CH, null, 1)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = (CH.name || "персонаж").replace(/[^\wа-яё -]/gi, "") + ".json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); },
   sharelink: async () => {
     const c = JSON.parse(JSON.stringify(CH)); c.details.portrait = ""; const code = await packChar(c);
@@ -90,7 +105,26 @@ const ACTIONS = {
     try { await navigator.clipboard.writeText(url); toast("Ссылка скопирована в буфер обмена"); } catch (e) { prompt("Скопируйте ссылку:", url); }
   },
 };
-function migrate(c) { const n = newChar(); const out = Object.assign(n, c); out.details = Object.assign(newChar().details, c.details || {}); out.sp = c.sp || {}; out.featCh = c.featCh || {}; out.asi = c.asi || {}; out.expertise = c.expertise || {}; if (!out.sources) out.sources = SETTINGS.sources.slice(); return out; }
+function migrate(c) { return migrateChar(c); }
+function withDraftCheck(what, run) {
+  const errs = todos(CH);
+  if (!errs.length) return run(false);
+  askConfirm({ title: "В персонаже есть ошибки (" + errs.length + ")", yes: "Всё равно — как черновик", no: "Сначала исправлю",
+    html: `<p>Лист может быть неверным: ${errs.slice(0, 5).map(t => esc(t.text)).join("; ")}${errs.length > 5 ? "…" : ""}.</p><p>Можно сделать ${esc(what)} как <b>черновик</b> — на страницах будет пометка «ЧЕРНОВИК».</p>`,
+    onYes: () => run(true) });
+}
+// смена уровня: показываем, что уберётся, и откладываем это до возвращения уровня
+function changeLevel(v) {
+  if (!CH || v === CH.level) return;
+  const { after, changes } = previewChange(CH, t => { t.level = v; });
+  const rem = changes.filter(x => x.removed.length); const res = changes.filter(x => x.restored.length);
+  const apply = () => { pushUndo(JSON.stringify(CH)); CH = after; CH.updated = Date.now(); save(); render(); if (res.length) toast("Возвращены отложенные выборы: " + res.map(x => x.label).join(", ")); };
+  if (!rem.length) return apply();
+  askConfirm({ title: "Понизить уровень до " + v + "?", yes: "Понизить уровень", no: "Оставить " + CH.level + "-й",
+    html: `<p>На ${v}-м уровне эти выборы недоступны. Они уберутся из листа, но <b>сохранятся</b> и вернутся, когда уровень снова повысится:</p><ul class="chg-list">${rem.map(x => `<li><b>${esc(x.label)}:</b> ${x.removed.map(r => esc(changeItemName(x.path, r))).join(", ")}</li>`).join("")}</ul>`,
+    onYes: apply });
+  render(); // вернуть селектор уровня к текущему значению до подтверждения
+}
 
 document.addEventListener("click", e => {
   const a = e.target.closest("a[data-spell]"); if (a) { e.preventDefault(); spellModal(+a.dataset.spell); return; }
@@ -99,10 +133,17 @@ document.addEventListener("click", e => {
   if (el.tagName === "INPUT") return;
   const fn = ACTIONS[el.dataset.act]; if (fn) { if (el.tagName === "A") e.preventDefault(); fn(el, e); }
 });
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { closeModal(); closePop(); }
+  if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z" && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || "")) && CH) { e.preventDefault(); undo(); }
+  // кнопки-«карточки» (div с data-act) нажимаются с клавиатуры
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("[data-act][tabindex]:not(button):not(input)")) { e.preventDefault(); e.target.click(); }
+});
+document.addEventListener("click", e => { const p = document.getElementById("popc"); if (p && !p.contains(e.target) && !e.target.closest('[data-act="del"]')) closePop(); }, true);
 document.addEventListener("change", e => {
   const el = e.target;
-  if (el.dataset.act === "import" && el.files[0]) { const r = new FileReader(); r.onload = () => { try { const c = JSON.parse(r.result); if (!c || !c.v) throw 0; c.id = c.id || uid(); CH = migrate(c); save(); go("sheet"); toast("Персонаж загружен"); } catch (err) { toast("Не удалось прочитать файл"); } }; r.readAsText(el.files[0]); return; }
+  if (el.dataset.act === "import" && el.files[0]) { const r = new FileReader(); r.onload = () => { try { if (r.result.length > 5e6) throw new Error("Файл слишком большой"); const c = JSON.parse(r.result); if (!c || typeof c !== "object" || !c.v) throw new Error("Это не файл персонажа"); if (allChars()[c.id]) c.id = uid(); CH = migrate(c); UNDO.length = 0; save(true); go("sheet"); const e = todos(CH).length; toast(e ? "Персонаж загружен — есть что исправить: " + e : "Персонаж загружен"); } catch (err) { toast("Не удалось прочитать файл: " + (err && err.message ? err.message : "повреждён")); }
+      el.value = ""; }; r.readAsText(el.files[0]); return; }
   if (el.dataset.act === "portrait" && el.files[0]) { resizeImage(el.files[0], 320).then(url => update(ch => { ch.details.portrait = url; })); return; }
   const b = el.dataset.bind; if (!b || el.dataset.live) return;
   applyBind(b, el.value, true);
@@ -126,8 +167,10 @@ function applyBind(b, val, rerender) {
   if (b === "level") v = +val;
   else if (b.startsWith("base.")) v = val === "" ? null : +val;
   else if (b === "sp.originFeat" || b === "bgFeat") v = val ? +val : null;
-  if (b === "level") { CH.level = v; }
-  else setPath(CH, b, v);
+  if (b === "level") { changeLevel(v); return; }
+  const before = JSON.stringify(CH);
+  setPath(CH, b, v);
+  if (rerender) { normalize(CH); if (JSON.stringify(CH) !== before) pushUndo(before); }
   CH.updated = Date.now(); save();
   if (rerender) render();
 }
@@ -140,14 +183,14 @@ async function gunzipB64(b64) { b64 = b64.replace(/-/g, "+").replace(/_/g, "/");
 async function packChar(c) { return gzipB64(JSON.stringify(c)); }
 
 async function init() {
-  loadSettings();
+  loadSettings(); if (SETTINGS.autoMode) AUTO.mode = SETTINGS.autoMode;
   const raw = document.getElementById("data").textContent.trim();
   try { DATA = JSON.parse(await gunzipB64(raw)); }
   catch (e) { $("#app").innerHTML = `<div style="padding:40px;text-align:center">Ваш браузер не поддерживает распаковку данных. Откройте страницу в свежей версии Chrome, Edge, Firefox или Safari.</div>`; return; }
-  buildIndexes();
+  buildIndexes(); backupBeforeMigration();
   const hash = location.hash.match(/#c=([\w-]+)/);
   if (hash) { try { const c = JSON.parse(await gunzipB64(hash[1])); c.id = uid(); CH = migrate(c); save(); STEP = "sheet"; history.replaceState(null, "", location.pathname + location.search); } catch (e) { toast("Не удалось открыть ссылку"); } }
-  if (!CH) { const cur = localStorage.getItem("dndgen.current"); const all = allChars(); if (cur && all[cur]) CH = migrate(all[cur]); }
+  if (!CH) { const cur = lsGet("dndgen.current"); const all = allChars(); if (cur && all[cur]) { try { CH = migrate(all[cur]); } catch (e) { CH = null; } } }
   render();
 }
 init();

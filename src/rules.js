@@ -1,0 +1,414 @@
+// ===== Единые правила: механики подклассов, лимиты выборов, нормализация и валидация =====
+// Всё, что считает «сколько можно выбрать», «что сейчас доступно» и «готов ли персонаж», живёт здесь —
+// этим пользуются шаги конструктора, лист, PDF, автозаполнение, импорт и тесты.
+
+// ---------- воспроизводимый генератор случайных чисел (seed для тестов)
+let RNG_STATE = null;
+function setSeed(seed) { RNG_STATE = seed == null ? null : (seed >>> 0) || 1; }
+function rnd() {
+  if (RNG_STATE == null) return Math.random();
+  let t = (RNG_STATE += 0x6D2B79F5); t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); // mulberry32
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+
+// ---------- механики подклассов, которые влияют на числа и выборы (D&D 2024, тексты next.dnd.su)
+// lv — уровень класса, с которого действует; всё сверено с текстом умения в данных сайта.
+const SUB_RULES = {
+  "fey-wanderer": [
+    { lv: 3, checkBonus: { ab: "cha", from: "wis", min: 1 }, name: "Потустороннее очарование" },
+    { lv: 3, choice: { key: "glamourSkill", type: "skill", n: 1, from: ["deception", "performance", "persuasion"], label: "Потустороннее очарование: навык" } },
+  ],
+  "gloom-stalker": [
+    { lv: 3, init: "wis", name: "Угроза из засады" },
+    { lv: 3, darkvision: 60, name: "Теневой взор" },
+    { lv: 7, saveProf: "wis", name: "Железный разум" },
+  ],
+  "lore": [{ lv: 3, choice: { key: "loreSkills", type: "skill", n: 3, from: "any", label: "Дополнительные навыки (Коллегия знаний)" } }],
+  "battlemaster": [
+    { lv: 3, choice: { key: "studentSkill", type: "skill", n: 1, from: "class", label: "Изучающий войну: навык" } },
+    { lv: 3, choice: { key: "studentTool", type: "tool", n: 1, from: "artisan", label: "Изучающий войну: ремесленные инструменты" } },
+  ],
+  "warrior-of-mercy": [{ lv: 3, skills: ["insight", "medicine"], tools: ["Набор травника"], name: "Орудия милосердия" }],
+  "valor": [{ lv: 3, armor: ["medium", "shield"], weapons: ["martial"], name: "Боевая подготовка" }],
+  "champion": [{ lv: 3, situational: "Преимущество на броски Инициативы и проверки Силы (Атлетика) — «Выдающийся атлет»" }],
+  "assassin": [{ lv: 3, situational: "Преимущество на броски Инициативы — «Ликвидация»" }],
+  "oath-of-glory": [{ lv: 7, speed: 10, name: "Аура рвения" }],
+  "armorer": [{ lv: 3, speed: 5, name: "Модель доспеха" }],
+  "aberrant-sorcery": [{ lv: 6, resist: ["Психический"], name: "Психическая защита" }],
+  "celestial-patron": [{ lv: 6, resist: ["Излучение"], name: "Сияющая душа" }],
+  "greate-old-one-patron": [{ lv: 10, resist: ["Психический"], name: "Ментальный щит" }],
+  "land": [
+    { lv: 3, choice: { key: "land", type: "single", label: "Тип местности (Круг земли)", options: [
+      { id: "0", name: "Засушливая", hint: "сопротивление Огню с 10 ур." }, { id: "1", name: "Полярная", hint: "сопротивление Холоду с 10 ур." },
+      { id: "2", name: "Умеренная", hint: "сопротивление Электричеству с 10 ур." }, { id: "3", name: "Тропическая", hint: "сопротивление Яду с 10 ур." }] } },
+    { lv: 10, condImm: ["Отравленный"], resistBy: { key: "land", map: { 0: "Огонь", 1: "Холод", 2: "Электричество", 3: "Яд" } }, name: "Покровительство природы" },
+  ],
+  "bladesinger": [{ lv: 3, situational: "Во время Песни клинка: +ИНТ (мин. +1) к КЗ и +10 футов к Скорости" }],
+  "draconic-sorcery": [{ lv: 3, name: "Драконья стойкость" }], // хиты и КЗ считаются в derive
+};
+// умения базовых классов, влияющие на числа (помимо уже учтённых в derive)
+const CLASS_RULES = {
+  ranger: [{ lv: 6, speed: 10, noHeavy: true, name: "Вездеходность" }],
+  bard: [{ lv: 2, jack: true, name: "Мастер на все руки" }],
+};
+function activeRules(ch) {
+  const c = IDX.cls[ch.classId]; if (!c) return [];
+  const out = (CLASS_RULES[c.id] || []).filter(r => ch.level >= r.lv);
+  const sub = ch.subclassId && ch.level >= c.subLevel && c.subclasses.find(s => s.id === ch.subclassId);
+  if (sub) (SUB_RULES[sub.id] || []).forEach(r => { if (ch.level >= r.lv) out.push(r); });
+  return out;
+}
+function subChoiceSpecs(ch) {
+  const c = IDX.cls[ch.classId]; if (!c) return [];
+  return activeRules(ch).filter(r => r.choice).map(r => {
+    const s = { ...r.choice };
+    if (s.type === "skill") s.options = s.from === "any" ? SKILL_IDS : s.from === "class" ? (c.skills.from === "any" ? SKILL_IDS : c.skills.from) : s.from;
+    if (s.type === "tool") s.options = toolOptions(s.from);
+    return s;
+  });
+}
+function subOpt(ch) { return ch.subOpt || (ch.subOpt = {}); }
+
+// группы заклинаний подкласса (у Круга земли — 4 таблицы по типам местности)
+function subSpellGroups(sub) {
+  if (!sub || !sub.alwaysSpells) return [];
+  const rows = sub.alwaysSpells.filter(r => r.from !== "Сотворение заклинаний"); // таблица заклинаний подкласса, а не таблица ячеек
+  const groups = []; let g = null, prev = 99;
+  rows.forEach(r => { if (!g || r.level <= prev) { g = []; groups.push(g); } g.push(r); prev = r.level; });
+  return groups;
+}
+function subAlwaysRows(ch, sub) {
+  const groups = subSpellGroups(sub); if (groups.length <= 1) return groups[0] || [];
+  const k = (ch.subOpt || {}).land; return k != null && groups[+k] ? groups[+k] : [];
+}
+// заклинания «всегда подготовлено» из текста умений класса и подкласса (Кара паладина, Разрушитель заклинаний и т. п.)
+function featureAlwaysSpells(features, L) {
+  const out = [];
+  features.forEach(f => {
+    if (f.level > L || /^Сотворение заклинаний|^Магия договора/.test(f.title)) return;
+    (f.html || "").split(/(?<=[.!?])\s+|<\/p>/).forEach(sent => {
+      if (!/всегда\s+(?:\S+\s+){0,3}подготовлен/i.test(stripTags(sent))) return;
+      [...sent.matchAll(/data-spell="(\d+)"/g)].forEach(m => out.push({ id: +m[1], from: f.title, level: f.level }));
+    });
+  });
+  return out;
+}
+
+// заклинания, которые уже «всегда подготовлены» (класс, подкласс, вид, черты) — их не нужно и нельзя занимать обычным слотом
+function alwaysSpellIds(ch) {
+  const c = IDX.cls[ch.classId]; const L = ch.level; const out = new Set();
+  if (c) {
+    featureAlwaysSpells(c.features, L).forEach(r => out.add(r.id));
+    const sub = ch.subclassId && L >= c.subLevel && c.subclasses.find(s => s.id === ch.subclassId);
+    if (sub) { subAlwaysRows(ch, sub).forEach(r => { if (L >= r.level) r.ids.forEach(id => out.add(id)); }); featureAlwaysSpells(sub.features, L).forEach(r => out.add(r.id)); }
+  }
+  const sp = IDX.sp[ch.speciesId]; if (sp) speciesSpells(sp, ch.sp.variant).forEach(r => { if (L >= r.level) out.add(r.id); });
+  return out;
+}
+// ---------- уровень, с которого действует особенность вида («Начиная с 5-го уровня персонажа…»)
+function traitMinLevel(t) {
+  const m = stripTags(t.html || "").match(/^(?:Начиная с|Достигнув|По достижении|Когда вы достигаете|С) (\d+)-го уровня/i);
+  return m ? +m[1] : 1;
+}
+const DMG_TYPES = [["Кислот", "Кислота"], ["Дробящ", "Дробящий"], ["Холод", "Холод"], ["Огн", "Огонь"], ["Силов", "Силовое поле"], ["Электричеств", "Электричество"], ["Некротическ", "Некротическая энергия"], ["Колющ", "Колющий"], ["Яд", "Яд"], ["Психическ", "Психический"], ["Излучени", "Излучение"], ["Рубящ", "Рубящий"], ["Звук", "Звук"]];
+function dmgTypesIn(txt) { return DMG_TYPES.filter(([stem]) => new RegExp("(?:^|[\\s(«])" + stem, "i").test(txt)).map(x => x[1]); }
+
+// ---------- лимиты выборов
+// Каждая запись: path — где хранится выбор в персонаже, max — сколько нужно (и можно) выбрать,
+// ok(v) — допустим ли элемент сейчас, label/step/key — для сообщений и перехода к полю.
+function choiceLimits(ch) {
+  const out = []; const c = IDX.cls[ch.classId]; const L = ch.level; const S = srcList(ch);
+  const add = o => out.push(o);
+  const always = alwaysSpellIds(ch);
+  const spellOk = (list, lo, hi, book) => id => { const s = IDX.spell[id]; return !!s && s.classes.includes(list) && s.level >= lo && s.level <= hi && S.includes(s.source) && (book || !always.has(+id)); };
+  add({ path: "languages", max: 2, step: "species", key: "languages", label: "Языки", ok: v => !!v && v !== "Общий" });
+  if (!c) return out;
+  const m = c.meta; const skillFrom = c.skills.from === "any" ? SKILL_IDS : c.skills.from;
+  add({ path: "classSkills", max: c.skills.n, step: "features", key: "classSkills", label: "Навыки класса", ok: k => skillFrom.includes(k) });
+  // экспертность — только в навыках, которыми персонаж владеет (без учёта самой экспертности)
+  const prof = skillProfs({ ...ch, expertise: {} }).prof;
+  const expLv = Object.keys(m.expertise || {});
+  expLv.forEach(l => add({ path: "expertise." + l, max: L >= +l ? m.expertise[l] : 0, step: "features", key: "expertise:" + l, label: "Экспертность (" + l + " ур.)", ok: k => !!prof[k] }));
+  if (m.scholar) add({ path: "expertise.scholar", max: L >= m.scholar.level ? 1 : 0, step: "features", key: "expertise:scholar", label: "Академические знания (экспертность)", ok: k => !!prof[k] && m.scholar.skills.includes(k) });
+  const mc = masteryCount(ch);
+  if (m.mastery) { const okW = masteryWeapons(ch).map(e => e.id); add({ path: "masteries", max: mc, step: "features", key: "masteries", label: "Оружейное мастерство", ok: id => okW.includes(+id) }); }
+  if (m.tools && m.tools.choose) { const opts = toolOptions(m.tools.choose.from); add({ path: "classTools", max: m.tools.choose.n, step: "features", key: "classTools", label: "Инструменты класса", ok: t => opts.includes(t) }); }
+  add({ path: "langExtra", max: langSlots(ch), step: "features", key: "langExtra", label: "Дополнительные языки класса", ok: l => !!l && !ch.languages.includes(l) && l !== "Общий" });
+  { const n = m.invocations ? tableNum(c, L, m.invocations.col) : 0; const okI = (DATA.special["warlock/invocations"] || []).filter(i => (i.level || 0) <= L).map(i => i.name); add({ path: "invocations", max: n, step: "features", key: "invocations", label: "Таинственные воззвания", ok: v => okI.includes(v) }); }
+  { let n = 0; if (m.metamagic) for (const l in m.metamagic) if (L >= +l) n += m.metamagic[l]; const okM = (DATA.special["sorcerer/metamagic"] || []).map(i => i.name); add({ path: "metamagic", max: n, step: "features", key: "metamagic", label: "Метамагия", ok: v => okM.includes(v) }); }
+  { const bm = ch.subclassId === "battlemaster" && c.id === "fighter" && L >= 3; const n = bm ? 3 + (L >= 7 ? 2 : 0) + (L >= 10 ? 2 : 0) + (L >= 15 ? 2 : 0) : 0; const okM = (DATA.special["fighter/maneuvers"] || []).map(i => i.name); add({ path: "maneuvers", max: n, step: "features", key: "maneuvers", label: "Боевые приёмы", ok: v => okM.includes(v) }); }
+  const alt = m.style && m.style.alt;
+  if (alt) add({ path: "altCantrips", max: ch.style === alt.id && L >= m.style.level ? alt.n : 0, step: "spells", key: "altCantrips", label: alt.name + ": заговоры", ok: spellOk(alt.cls, 0, 0) });
+  const ci = castInfo(ch);
+  add({ path: "cantrips", max: ci ? ci.cantrips : 0, step: "spells", key: "cantrips", label: "Заговоры", ok: ci ? spellOk(ci.list, 0, 0) : () => false });
+  if (ci && ci.spellbook) {
+    add({ path: "spells", max: ci.bookSize, step: "spells", key: "spellbook", label: "Заклинания в книге", ok: spellOk(ci.list, 1, ci.maxLevel, true) });
+    const inBook = id => ch.spells.includes(id);
+    add({ path: "prepared", max: Math.min(ci.prepared, ch.spells.filter(spellOk(ci.list, 1, ci.maxLevel)).length || ci.prepared), hardMax: ci.prepared, step: "spells", key: "prepared", label: "Подготовленные заклинания", ok: id => inBook(id) && spellOk(ci.list, 1, ci.maxLevel)(id) });
+  } else {
+    add({ path: "spells", max: ci && ci.maxLevel > 0 ? ci.prepared : 0, step: "spells", key: "spells", label: "Подготовленные заклинания", ok: ci ? spellOk(ci.list, 1, ci.maxLevel) : () => false });
+    add({ path: "prepared", max: 0, step: "spells", key: "spells", label: "Подготовленные заклинания", ok: () => false, silent: true });
+  }
+  // выборы подкласса (навык Странника фей, местность Круга земли…)
+  const specs = subChoiceSpecs(ch); const known = new Set(specs.map(s => s.key));
+  specs.forEach(s => {
+    if (s.type === "single") return; // одиночный — проверяется в validate
+    add({ path: "subOpt." + s.key, max: s.n, step: "features", key: "sub:" + s.key, label: s.label, ok: v => s.options.includes(v) });
+  });
+  Object.keys(ch.subOpt || {}).forEach(k => { if (!known.has(k) && Array.isArray(ch.subOpt[k])) add({ path: "subOpt." + k, max: 0, step: "features", key: "sub:" + k, label: "Выбор подкласса", ok: () => false, silent: true }); });
+  return out;
+}
+
+// оружие, для которого можно взять мастерство
+function masteryWeapons(ch) {
+  const c = IDX.cls[ch.classId]; if (!c || !c.meta.mastery) return [];
+  const wp = weaponProf(ch);
+  let w = Object.values(IDX.eq).filter(e => /weapon/.test(e.group) && e.mastery && isProfWeapon(ch, e, wp));
+  if (c.meta.mastery.filter === "melee") w = w.filter(e => /melee/.test(e.group));
+  return w;
+}
+
+// ---------- нормализация: убрать недопустимое и лишнее, отложить это в ch.stash, вернуть отложенное, когда снова можно
+// opts.restore — возвращать отложенные выборы (при повышении уровня, возврате класса и т. п.)
+// Возвращает список изменений [{label, removed:[...], restored:[...]}].
+function normalize(ch, opts = {}) {
+  const changes = []; const cid = ch.classId || "_";
+  ch.stash = ch.stash || {}; const st = ch.stash[cid] || (ch.stash[cid] = {});
+  const limits = choiceLimits(ch);
+  for (const lim of limits) {
+    const cur = (getPath(ch, lim.path) || []).slice(); const seen = new Set(); const keep = []; const removed = [];
+    for (const v of cur) { const k = String(v); if (seen.has(k) || !lim.ok(v) || keep.length >= (lim.hardMax ?? lim.max)) { if (!seen.has(k)) removed.push(v); } else keep.push(v); seen.add(k); }
+    const restored = [];
+    if (opts.restore && st[lim.path] && keep.length < lim.max) {
+      for (const v of st[lim.path]) { if (keep.length >= lim.max) break; if (!keep.some(x => String(x) === String(v)) && lim.ok(v)) { keep.push(v); restored.push(v); } }
+    }
+    if (removed.length || restored.length) {
+      setPath(ch, lim.path, keep);
+      const rest = (st[lim.path] || []).filter(v => !restored.some(x => String(x) === String(v)) && !keep.some(x => String(x) === String(v)));
+      const stashed = removed.filter(v => !lim.silent);
+      st[lim.path] = [...stashed, ...rest.filter(v => !stashed.some(x => String(x) === String(v)))];
+      if (!st[lim.path].length) delete st[lim.path];
+      if (!lim.silent || restored.length) changes.push({ path: lim.path, label: lim.label, removed, restored });
+    }
+  }
+  // боевой стиль: недоступен до нужного уровня — откладываем
+  const c = IDX.cls[ch.classId];
+  if (c && c.meta.style) {
+    if (ch.style && ch.level < c.meta.style.level) { st.style = ch.style; changes.push({ path: "style", label: "Боевой стиль", removed: [ch.style], restored: [] }); ch.style = null; }
+    else if (!ch.style && opts.restore && st.style && ch.level >= c.meta.style.level) { ch.style = st.style; delete st.style; changes.push({ path: "style", label: "Боевой стиль", removed: [], restored: [ch.style] }); }
+  }
+  if (!Object.keys(st).length) delete ch.stash[cid];
+  return changes;
+}
+// что изменится, если применить fn к персонажу (для подтверждения перед сменой уровня/класса)
+function previewChange(ch, fn) {
+  const tmp = JSON.parse(JSON.stringify(ch)); fn(tmp);
+  const ch2 = normalize(tmp, { restore: true });
+  return { after: tmp, changes: ch2 };
+}
+function changeItemName(path, v) {
+  if (/spells|cantrips|prepared|altCantrips/.test(path)) return (IDX.spell[v] || {}).name || v;
+  if (path === "masteries") return (IDX.eq[v] || {}).name || v;
+  if (path === "style") return (IDX.feat[v] || {}).name || v;
+  if (/expertise|classSkills|subOpt\.(glamourSkill|loreSkills|studentSkill)/.test(path)) return (SKILLS[v] || {}).name || v;
+  return String(v).replace(/^(Музыкальный инструмент|Игровой набор): /, "");
+}
+
+// ---------- валидатор
+// sev: error — нарушает правила или не хватает обязательного; warning — допустимо, но неудачно; info — пояснение.
+function validate(ch) {
+  const out = []; const c = IDX.cls[ch.classId]; const L = ch.level; const S = srcList(ch);
+  const push = (sev, o) => out.push({ sev, ...o });
+  const missing = (step, key, title, n, max, extra = {}) => push("error", { kind: "missing", step, key, title, n, max, reason: "Не выбрано", fix: "auto", ...extra });
+  if (!(Number.isInteger(L) && L >= 1 && L <= 20)) push("error", { kind: "bad", step: "class", key: "class", title: "Уровень персонажа", reason: "Уровень должен быть от 1 до 20", cur: L, allowed: "1–20" });
+  // класс / подкласс
+  if (!c) missing("class", "class", "Класс");
+  else {
+    if (!S.includes(c.source)) push("error", { kind: "source", step: "class", key: "class", title: "Класс из выключенной книги", reason: "Класс «" + c.name + "» из книги, которая не подключена", cur: DATA.sources[c.source] || c.source, allowed: "включите книгу или выберите другой класс" });
+    const sub = c.subclasses.find(s => s.id === ch.subclassId);
+    if (ch.subclassId && !sub) push("error", { kind: "bad", step: "class", key: "subclass", title: "Неизвестный подкласс", reason: "Подкласс не найден в данных", cur: ch.subclassId, fix: "trim" });
+    if (L >= c.subLevel && !sub) missing("class", "subclass", "Подкласс");
+    if (sub && !S.includes(sub.source)) push("error", { kind: "source", step: "class", key: "subclass", title: "Подкласс из выключенной книги", reason: "«" + sub.name + "» из книги, которая не подключена", cur: DATA.sources[sub.source] || sub.source });
+    if (sub && L < c.subLevel) push("info", { step: "class", key: "subclass", title: "Подкласс пока не действует", reason: "«" + sub.name + "» начнёт действовать с " + c.subLevel + "-го уровня" });
+  }
+  // предыстория
+  const bg = IDX.bg[ch.bgId];
+  if (!bg) missing("background", "bg", "Предыстория");
+  else {
+    if (!S.includes(bg.source)) push("error", { kind: "source", step: "background", key: "bg", title: "Предыстория из выключенной книги", reason: "«" + bg.name + "»", cur: DATA.sources[bg.source] || bg.source });
+    if (bg.featCat && !ch.bgFeat) missing("background", "bgFeat", "Черта предыстории");
+    if (bg.toolChoice && !ch.bgTool) missing("background", "bgTool", "Инструмент предыстории");
+    if (bg.toolChoice && ch.bgTool && !toolOptions(bg.toolChoice.from).includes(ch.bgTool)) push("error", { kind: "bad", step: "background", key: "bgTool", title: "Инструмент предыстории", reason: "Этот инструмент предыстория не даёт", cur: ch.bgTool, fix: "trim" });
+  }
+  // вид
+  const sp = IDX.sp[ch.speciesId];
+  if (!sp) missing("species", "species", "Вид");
+  else {
+    if (!S.includes(sp.source)) push("error", { kind: "source", step: "species", key: "species", title: "Вид из выключенной книги", reason: "«" + sp.name + "»", cur: DATA.sources[sp.source] || sp.source });
+    speciesChoiceSpecs(sp, ch.sp.variant).forEach(s => {
+      const v = ch.sp[s.key];
+      if (!v) missing("species", "sp:" + s.key, speciesSpecText(s));
+      else if (s.type === "skill" && !s.options.includes(v)) push("error", { kind: "bad", step: "species", key: "sp:" + s.key, title: speciesSpecText(s), reason: "Этот навык вид не даёт", cur: (SKILLS[v] || {}).name || v });
+      else if (s.type === "ability" && !s.options.includes(v)) push("error", { kind: "bad", step: "species", key: "sp:" + s.key, title: speciesSpecText(s), reason: "Недопустимая характеристика", cur: v });
+    });
+  }
+  // языки и списки с лимитами
+  choiceLimits(ch).forEach(lim => {
+    if (lim.silent && !(getPath(ch, lim.path) || []).length) return;
+    const arr = getPath(ch, lim.path) || []; const bad = arr.filter(v => !lim.ok(v)); const dup = arr.length - new Set(arr.map(String)).size;
+    const max = lim.hardMax ?? lim.max;
+    if (bad.length) push("error", { kind: "invalid", step: lim.step, key: lim.key, title: lim.label + ": недоступный выбор", reason: "Сейчас это выбрать нельзя (уровень, класс, книги или условия)", cur: bad.map(v => changeItemName(lim.path, v)).join(", "), allowed: lim.max ? "до " + lim.max : "ничего", fix: "trim", n: arr.length, max: lim.max });
+    else if (arr.length > max) push("error", { kind: "excess", step: lim.step, key: lim.key, title: lim.label + ": выбрано больше, чем можно", reason: "Лимит на " + L + "-м уровне — " + max, cur: arr.length, allowed: max, fix: "trim", n: arr.length, max });
+    else if (dup) push("error", { kind: "dup", step: lim.step, key: lim.key, title: lim.label + ": повтор", reason: "Один и тот же вариант выбран дважды", fix: "trim" });
+    else if (arr.length < lim.max) missing(lim.step, lim.key, lim.label, arr.length, lim.max);
+  });
+  // одиночные выборы класса и подкласса
+  if (c) {
+    const m = c.meta;
+    if (m.order && !ch.order) missing("features", "order", m.order.feature);
+    if (m.order && ch.order && !m.order.options.some(o => o.id === ch.order)) push("error", { kind: "bad", step: "features", key: "order", title: m.order.feature, reason: "Неизвестный вариант", cur: ch.order, fix: "trim" });
+    if (m.style && L >= m.style.level) {
+      if (!ch.style) missing("features", "style", "Боевой стиль");
+      else if (ch.style !== (m.style.alt || {}).id && !(IDX.feat[ch.style] && IDX.feat[ch.style].cat === "fighting")) push("error", { kind: "bad", step: "features", key: "style", title: "Боевой стиль", reason: "Это не черта боевого стиля", cur: (IDX.feat[ch.style] || {}).name || ch.style });
+    }
+    subChoiceSpecs(ch).filter(s => s.type === "single").forEach(s => { const v = subOpt(ch)[s.key]; if (v == null || !s.options.some(o => o.id === String(v))) missing("features", "sub:" + s.key, s.label); });
+    // повышения характеристик и черты
+    [...c.asiLevels, c.epicLevel].filter(l => l <= L).forEach(l => {
+      const a = ch.asi[l]; const label = (l === c.epicLevel ? "Эпический дар" : "Увеличение характеристик") + " (" + l + " ур.)";
+      const aType = a && (a.type || (l === c.epicLevel ? "feat" : "asi"));
+      const ok = a && ((aType === "asi" && a.a1 && ((a.mode || "2") !== "11" || (a.a2 && a.a2 !== a.a1))) || (aType === "feat" && a.feat));
+      if (!ok) { missing("features", "asi:" + l, label); return; }
+      if (aType === "asi" && l === c.epicLevel) push("error", { kind: "bad", step: "features", key: "asi:" + l, title: label, reason: "На " + l + "-м уровне выбирается черта Эпического дара", fix: null });
+      if (aType === "feat") {
+        const f = IDX.feat[a.feat];
+        if (!f) push("error", { kind: "bad", step: "features", key: "asi:" + l, title: label, reason: "Черта не найдена", cur: a.feat });
+        else {
+          if (l === c.epicLevel && f.cat !== "epic") push("error", { kind: "bad", step: "features", key: "asi:" + l, title: label, reason: "Здесь нужна черта Эпического дара", cur: f.name });
+          if (l !== c.epicLevel && !["general", "origin", "fighting"].includes(f.cat)) push("error", { kind: "bad", step: "features", key: "asi:" + l, title: label, reason: "Эпический дар можно взять только на " + c.epicLevel + "-м уровне", cur: f.name });
+          if (f.cat === "fighting" && !(m.style)) push("error", { kind: "bad", step: "features", key: "asi:" + l, title: label, reason: "Черты боевого стиля доступны только классам с умением «Боевой стиль»", cur: f.name });
+          if ((f.minLevel || 0) > l) push("error", { kind: "bad", step: "features", key: "asi:" + l, title: label, reason: "Черта требует " + f.minLevel + "-го уровня", cur: f.name });
+          if (!S.includes(f.source)) push("error", { kind: "source", step: "features", key: "asi:" + l, title: label, reason: "Черта из выключенной книги", cur: f.name });
+        }
+      }
+    });
+  }
+  // черты: условия, повторы, выборы внутри черт
+  const feats = charFeats(ch); const AS = abilityScores(ch).scores; const seenF = {};
+  feats.forEach(fe => {
+    const f = fe.feat; seenF[f.id] = (seenF[f.id] || 0) + 1;
+    if (seenF[f.id] === 2 && !f.repeatable) push("error", { kind: "dup", step: "features", key: "feat:" + fe.key + ":", title: "Черта «" + f.name + "» взята дважды", reason: "Эту черту нельзя брать больше одного раза", cur: 2, allowed: 1 });
+    if (fe.level && !featReqOkAt(ch, f, fe.level)) push("error", { kind: "req", step: "features", key: "asi:" + fe.level, title: "Черта «" + f.name + "»: не выполнены требования", reason: f.req || "Требования черты", cur: f.req ? requirementCur(f, AS) : "" });
+    featChoiceReqs(ch, fe).forEach(r => {
+      if (r.over) push("error", { kind: "excess", step: "features", key: r.key, title: r.text + ": выбрано больше, чем можно", cur: r.n, allowed: r.max, n: r.n, max: r.max, fix: "trim" });
+      else if (!r.done) missing("features", r.key, r.text, r.n, r.max);
+    });
+  });
+  // характеристики
+  const b = baseScores(ch); const vals = ABILITIES.map(a => b[a.id]); const nb = vals.filter(v => v != null).length;
+  if (nb < 6) missing("abilities", "scores", "Значения характеристик", nb, 6);
+  else {
+    if (vals.some(v => !Number.isFinite(v) || v < 3 || v > 18)) push("error", { kind: "bad", step: "abilities", key: "scores", title: "Значения характеристик", reason: "Базовое значение должно быть от 3 до 18", cur: vals.join(", ") });
+    if (ch.abilityMethod === "standard") { const s = vals.slice().sort((x, y) => y - x).join(","); if (s !== STANDARD_ARRAY.join(",")) push("error", { kind: "bad", step: "abilities", key: "scores", title: "Стандартный набор", reason: "Значения должны быть 15, 14, 13, 12, 10, 8 — каждое по одному разу", cur: vals.join(", "), allowed: STANDARD_ARRAY.join(", "), fix: null }); }
+    if (ch.abilityMethod === "pointbuy") { const sp2 = pointsSpent(ch.pointBuy); if (vals.some(v => v < 8 || v > 15)) push("error", { kind: "bad", step: "abilities", key: "scores", title: "Покупка за очки", reason: "Каждое значение — от 8 до 15", cur: vals.join(", ") }); if (sp2 > 27) push("error", { kind: "excess", step: "abilities", key: "scores", title: "Покупка за очки: потрачено больше 27 очков", cur: sp2, allowed: 27, n: sp2, max: 27 }); else if (sp2 < 27) push("info", { step: "abilities", key: "scores", title: "Покупка за очки", reason: "Осталось неистраченных очков: " + (27 - sp2) }); }
+    if (ch.abilityMethod === "roll" && ch.rolls && ch.rolls.length === 6) { const r = ch.rolls.map(x => x.total).sort((x, y) => y - x).join(","); if (vals.slice().sort((x, y) => y - x).join(",") !== r) push("error", { kind: "bad", step: "abilities", key: "scores", title: "Броски кубиков", reason: "Значения должны совпадать с выброшенными", cur: vals.join(", "), allowed: r }); }
+  }
+  if (bg && ch.bgMode === "21") {
+    if (!ch.bgPlus2 || !ch.bgPlus1) missing("abilities", "bgBonus", "Бонусы предыстории +2/+1");
+    else if (ch.bgPlus2 === ch.bgPlus1 || !bg.abilities.includes(ch.bgPlus2) || !bg.abilities.includes(ch.bgPlus1)) push("error", { kind: "bad", step: "abilities", key: "bgBonus", title: "Бонусы предыстории", reason: "+2 и +1 — к двум разным характеристикам из списка предыстории", cur: [ch.bgPlus2, ch.bgPlus1].map(x => (AB[x] || {}).short || x).join(" / "), allowed: bg.abilities.map(x => AB[x].short).join(", "), fix: "auto" });
+  }
+  // снаряжение
+  if (c && !ch.equipClass) missing("equipment", "equipClass", "Снаряжение класса");
+  if (bg && !ch.equipBg) missing("equipment", "equipBg", "Снаряжение предыстории");
+  if (!ch.name) missing("details", "name", "Имя персонажа");
+  // предупреждения и проверки чисел — по рассчитанному листу
+  let d = null; try { d = derive(ch); } catch (e) { push("error", { kind: "bad", step: "sheet", key: "", title: "Ошибка расчёта", reason: String(e && e.message || e) }); }
+  if (d) {
+    const bad = badNumbers(d); if (bad.length) push("error", { kind: "nan", step: "sheet", key: "", title: "Некорректные числа в листе", reason: "Расчёт дал NaN / undefined / Infinity", cur: bad.slice(0, 6).join(", ") });
+    if (d.acOpts.some(o => o.untrained)) push("warning", { step: "equipment", key: "equipClass", title: "Доспех без тренированности", reason: "Такой доспех не учитывается в КЗ: без тренированности — помеха на проверки, спасброски и атаки по Силе и Ловкости, нельзя творить заклинания", cur: d.acOpts.filter(o => o.untrained).map(o => o.armor.name).join(", ") });
+    if (d.acBest.armor && d.acBest.armor.strReq && d.S.str != null && d.S.str < d.acBest.armor.strReq) push("warning", { step: "equipment", key: "equipClass", title: "Не хватает Силы для доспеха", reason: d.acBest.armor.name + " требует Силы " + d.acBest.armor.strReq + " — Скорость −10 футов", cur: "Сила " + d.S.str, allowed: d.acBest.armor.strReq });
+    if (c && c.primary && c.primary.every(a => (d.S[a] || 0) < 13)) push("warning", { step: "abilities", key: "scores", title: "Основная характеристика ниже 13", reason: "Классу «" + c.name + "» важна характеристика " + c.primary.map(a => AB[a].name).join(" или ") + "; с низким значением персонаж будет слабее" });
+    if (d.M.con < 0) push("warning", { step: "abilities", key: "scores", title: "Отрицательный модификатор Телосложения", reason: "Меньше хитов на каждом уровне" });
+    const sk = d.skillProf; Object.keys(sk.why).forEach(k => { if (sk.why[k].length > 1) push("warning", { step: "features", key: "classSkills", title: "Повторное владение: " + SKILLS[k].name, reason: "Владение получено несколько раз (" + sk.why[k].join(", ") + ") — второе ничего не даёт; лучше выбрать другой навык" }); });
+    const unl = (d.spTraits || []).filter(t => !t.active); if (unl.length) push("info", { step: "species", key: "species", title: "Особенности вида на более высоком уровне", reason: unl.map(t => "«" + t.name + "» — с " + t.minLevel + "-го уровня").join("; ") });
+  }
+  const st = (ch.stash || {})[ch.classId || "_"]; const nSt = st ? Object.values(st).reduce((s, v) => s + (Array.isArray(v) ? v.length : 1), 0) : 0;
+  if (nSt) push("info", { step: "features", key: "", title: "Отложенные выборы", reason: "Сохранено выборов, недоступных на этом уровне: " + nSt + ". Они вернутся, когда уровень снова станет достаточным." });
+  return out;
+}
+function featReqOkAt(ch, f, lvl) {
+  if ((f.minLevel || 0) > lvl) return false;
+  // требование к характеристике проверяем по значениям ДО этой черты (без её собственного +1)
+  const tmp = JSON.parse(JSON.stringify(ch)); Object.keys(tmp.asi).forEach(l => { if (+l >= lvl) delete tmp.asi[l]; });
+  const S = abilityScores(tmp).scores;
+  if (!featReqOk(f, S)) return false;
+  if (/Тренированность со Средними доспехами/i.test(f.req || "") && !armorTraining(tmp).has("medium")) return false;
+  if (/Тренированность с Лёгкими доспехами/i.test(f.req || "") && !armorTraining(tmp).has("light")) return false;
+  if (/Сотворение заклинаний|Магия договора|способность сотворять хотя бы одно заклинание/i.test(f.req || "") && !castInfo(tmp) && !collectSpells(tmp, derive(tmp)).some(k => k.spell.level > 0)) return false;
+  return true;
+}
+function requirementCur(f, S) { const abs = ABILITIES.filter(a => (f.req || "").includes(a.name)); return abs.map(a => a.name + " " + (S[a.id] ?? "—")).join(", "); }
+function badNumbers(d) {
+  const out = []; const chk = (k, v) => { if (v === undefined || v === null || (typeof v === "number" && !Number.isFinite(v))) out.push(k); };
+  chk("КЗ", d.ac); chk("Инициатива", d.init); chk("Скорость", d.speed); chk("Бонус владения", d.pb); chk("Пассивное восприятие", d.passive);
+  if (d.cls && d.S.con != null) chk("Хиты", d.hp);
+  ABILITIES.forEach(a => { if (d.S[a.id] != null) { chk(a.short, d.M[a.id]); chk("Спасбросок " + a.short, d.saves[a.id].val); } });
+  SKILL_IDS.forEach(k => chk(SKILLS[k].name, d.skills[k].val));
+  d.attacks.forEach(a => { if (a.atk != null) chk("Атака " + a.name, a.atk); if (/NaN|undefined/.test(String(a.dmg))) out.push("Урон " + a.name); });
+  if (d.cast) { chk("Сл заклинаний", d.spellDC); chk("Атака заклинанием", d.spellAtk); }
+  return out;
+}
+// совместимость: прежний список «что не выбрано» = все ошибки
+function todos(ch) {
+  return validate(ch).filter(i => i.sev === "error").map(i => {
+    const text = i.kind === "missing" ? i.title : i.title + (i.cur != null && i.kind !== "excess" ? " (" + i.cur + ")" : "");
+    return i.n != null && i.max != null ? { step: i.step, key: i.key, text, n: i.n, max: i.max, kind: i.kind } : { step: i.step, key: i.key, text, kind: i.kind };
+  });
+}
+// безопасное исправление: убрать недопустимое/лишнее (в отложенные), затем дозаполнить недостающее
+function autoFix(ch) {
+  normalize(ch, { restore: true });
+  if (ch.bgId && IDX.bg[ch.bgId] && ch.bgMode === "21") { const bg = IDX.bg[ch.bgId]; if (!bg.abilities.includes(ch.bgPlus2) || !bg.abilities.includes(ch.bgPlus1) || ch.bgPlus1 === ch.bgPlus2) { ch.bgPlus2 = null; ch.bgPlus1 = null; } }
+  const c = IDX.cls[ch.classId]; if (c && ch.subclassId && !c.subclasses.some(s => s.id === ch.subclassId)) ch.subclassId = null;
+  for (let i = 0; i < 4; i++) { autoStep(ch, "all"); normalize(ch); if (!validate(ch).some(x => x.sev === "error" && x.kind !== "missing")) break; }
+  return ch;
+}
+
+// ---------- смена класса: выборы прежнего класса откладываются целиком и возвращаются, если класс выбрать снова
+const CLASS_FIELDS = ["subclassId", "classSkills", "expertise", "masteries", "style", "order", "invocations", "metamagic", "maneuvers", "classTools", "cantrips", "spells", "prepared", "altCantrips", "equipClass", "asi", "langExtra", "subOpt"];
+const CLASS_EMPTY = () => ({ subclassId: null, classSkills: [], expertise: {}, masteries: [], style: null, order: null, invocations: [], metamagic: [], maneuvers: [], classTools: [], cantrips: [], spells: [], prepared: [], altCantrips: [], equipClass: null, asi: {}, langExtra: [], subOpt: {} });
+function switchClass(ch, newId) {
+  if (ch.classId === newId) return false;
+  ch.classStash = ch.classStash || {};
+  if (ch.classId) { const keep = {}; CLASS_FIELDS.forEach(f => keep[f] = JSON.parse(JSON.stringify(ch[f] ?? null))); ch.classStash[ch.classId] = keep; }
+  const back = ch.classStash[newId]; Object.assign(ch, CLASS_EMPTY(), back ? JSON.parse(JSON.stringify(back)) : {});
+  delete ch.classStash[newId]; ch.classId = newId;
+  normalize(ch, { restore: true });
+  return !!back;
+}
+// что потеряется при смене класса (для подтверждения)
+function classChangeSummary(ch) {
+  const n = ["classSkills", "masteries", "invocations", "metamagic", "maneuvers", "cantrips", "spells", "langExtra"].reduce((s, f) => s + (ch[f] || []).length, 0) + Object.values(ch.expertise || {}).flat().length + Object.keys(ch.asi || {}).length + (ch.subclassId ? 1 : 0) + (ch.style ? 1 : 0);
+  return n;
+}
+
+// ---------- формат сохранений и миграция
+const SAVE_VERSION = 2;
+function migrateChar(raw) {
+  if (!raw || typeof raw !== "object") throw new Error("Пустой или повреждённый персонаж");
+  const n = newChar(); const c = JSON.parse(JSON.stringify(raw));
+  const out = Object.assign(n, c);
+  out.details = Object.assign(newChar().details, c.details && typeof c.details === "object" ? c.details : {});
+  ["sp", "featCh", "asi", "expertise", "subOpt"].forEach(k => { if (!out[k] || typeof out[k] !== "object" || Array.isArray(out[k])) out[k] = {}; });
+  ["languages", "classSkills", "masteries", "invocations", "metamagic", "maneuvers", "classTools", "langExtra", "cantrips", "spells", "prepared", "altCantrips", "extraItems", "extraSkills", "rolls"].forEach(k => { if (!Array.isArray(out[k])) out[k] = []; });
+  out.level = Math.min(20, Math.max(1, parseInt(out.level, 10) || 1));
+  if (out.classId && !IDX.cls[out.classId]) out.classId = null;
+  if (out.speciesId && !IDX.sp[out.speciesId]) out.speciesId = null;
+  if (out.bgId && !IDX.bg[out.bgId]) out.bgId = null;
+  if (!Array.isArray(out.sources) || !out.sources.length) out.sources = (typeof SETTINGS !== "undefined" ? SETTINGS.sources : ["PH24"]).slice();
+  out.sources = out.sources.filter(s => DATA.sources[s]); if (!out.sources.length) out.sources = ["PH24"];
+  // вычисляемые значения из файла не используются — всё пересчитывается из выборов
+  ["derived", "hp", "ac", "init", "speed"].forEach(k => delete out[k]);
+  out.v = SAVE_VERSION;
+  if (!out.id) out.id = uid();
+  return out;
+}

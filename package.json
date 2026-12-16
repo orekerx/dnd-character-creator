@@ -1,0 +1,11 @@
+{
+  "name": "svitok-geroya",
+  "private": true,
+  "description": "Конструктор персонажа D&D 2024",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test tests/core.test.js tests/mass.test.js",
+    "test:quick": "MASS_N=500 node --test tests/core.test.js tests/mass.test.js",
+    "test:e2e": "node scripts/build.js && node tests/e2e/drv.js tests/e2e/e2e.js"
+  }
+}

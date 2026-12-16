@@ -1,11 +1,16 @@
 // ===== Auto-fill & random character =====
 function srcList(ch) { return ch.sources || SETTINGS.sources; }
+// Режимы автогенерации: beginner — рекомендованный для новичка (по умолчанию), optimized — сильнее по числам, random — случайный, но легальный
+const AUTO = { mode: "beginner" };
+const autoPref = p => AUTO.mode === "random" ? [] : p;
+// Оптимизированный набор (покупка за очки, 27 очков): основная 15, Телосложение 15, вторая важная 15, остальные 8
+const OPT_SECOND = { barbarian: "dex", bard: "dex", cleric: "con", druid: "con", fighter: "con", monk: "wis", paladin: "cha", ranger: "wis", rogue: "con", sorcerer: "con", warlock: "con", wizard: "con", artificer: "con" };
 function autoStep(ch, step) {
   const S = srcList(ch); const on = s => S.includes(s);
   if (step === "class" || step === "all") {
     if (!ch.classId) ch.classId = pick(CLASS_ORDER.filter(id => IDX.cls[id] && on(IDX.cls[id].source)));
     const c = IDX.cls[ch.classId];
-    if (c && ch.level >= c.subLevel && !ch.subclassId) { const subs = c.subclasses.filter(s => on(s.source)); const ph = subs.filter(s => s.source === "PH24"); const s = pick(ph.length ? ph : subs.length ? subs : c.subclasses); if (s) ch.subclassId = s.id; }
+    if (c && ch.level >= c.subLevel && !ch.subclassId) { const subs = c.subclasses.filter(s => on(s.source)); const ph = AUTO.mode === "random" ? [] : subs.filter(s => s.source === "PH24"); const s = pick(ph.length ? ph : subs.length ? subs : c.subclasses); if (s) ch.subclassId = s.id; }
   }
   const c = IDX.cls[ch.classId];
   if (step === "background" || step === "all") {
@@ -41,23 +46,26 @@ function autoStep(ch, step) {
     const b = baseScores(ch);
     if (Object.values(b).some(v => v == null)) {
       if (ch.abilityMethod === "roll" && ch.rolls.length === 6) assignRolled(ch);
+      else if (AUTO.mode === "random") { ch.abilityMethod = "standard"; const v = shuffle(STANDARD_ARRAY); ch.base = {}; ABILITIES.forEach((a, i) => ch.base[a.id] = v[i]); }
+      else if (AUTO.mode === "optimized" && c) { ch.abilityMethod = "pointbuy"; const pb = { str: 8, dex: 8, con: 8, int: 8, wis: 8, cha: 8 }; const want = [...new Set([c.primary[0], "con", OPT_SECOND[c.id] || "dex", "dex", "wis"])].slice(0, 3); want.forEach(a => pb[a] = 15); ch.pointBuy = pb; ch.base = { ...pb }; }
       else { ch.abilityMethod = "standard"; ch.base = { ...(c ? c.meta.array : { str: 15, dex: 14, con: 13, int: 12, wis: 10, cha: 8 }) }; }
     }
     if (ch.abilityMethod === "pointbuy" && pointsSpent(ch.pointBuy) > 27) ch.pointBuy = { str: 8, dex: 8, con: 8, int: 8, wis: 8, cha: 8 };
     const bg = IDX.bg[ch.bgId];
     if (bg && ch.bgMode === "21" && (!ch.bgPlus2 || !ch.bgPlus1)) {
       const base = baseScores(ch); const prim = c ? c.primary : [];
-      const order = bg.abilities.slice().sort((x, y) => (prim.includes(y) - prim.includes(x)) || ((base[y] || 0) - (base[x] || 0)));
+      const order = AUTO.mode === "random" ? shuffle(bg.abilities) : bg.abilities.slice().sort((x, y) => (prim.includes(y) - prim.includes(x)) || ((base[y] || 0) % 2 - (base[x] || 0) % 2) || ((base[y] || 0) - (base[x] || 0)));
       ch.bgPlus2 = order[0]; ch.bgPlus1 = order[1];
     }
   }
-  if (step === "features" || step === "all") autoFeatures(ch);
-  if (step === "spells" || step === "all") autoSpells(ch);
+  // снаряжение выбираем до мастерства оружия: мастерство берётся для оружия, которое реально есть
   if (step === "equipment" || step === "all") {
-    if (c && !ch.equipClass) ch.equipClass = c.equipment[0].letter;
-    const bg = IDX.bg[ch.bgId]; if (bg && !ch.equipBg) ch.equipBg = bg.equipment[0].letter;
+    if (c && !ch.equipClass) ch.equipClass = bestEquipOption(ch);
+    const bg = IDX.bg[ch.bgId]; if (bg && !ch.equipBg) ch.equipBg = AUTO.mode === "random" ? pick(bg.equipment).letter : bg.equipment[0].letter;
     if (step === "equipment") autoFeatures(ch, true);
   }
+  if (step === "features" || step === "all") autoFeatures(ch);
+  if (step === "spells" || step === "all") autoSpells(ch);
   if (step === "details" || step === "all") autoDetails(ch, step === "details");
   return ch;
 }
@@ -68,7 +76,8 @@ function assignRolled(ch) {
   ch.base = {}; order.forEach((a, i) => ch.base[a] = vals[i]);
 }
 function fillMulti(arr, n, options, prefer = []) {
-  const out = (arr || []).filter(x => options.includes(x)).slice(0, n);
+  prefer = autoPref(prefer);
+  const out = [...new Set((arr || []).filter(x => options.includes(x)))].slice(0, n);
   for (const p of prefer) { if (out.length >= n) break; if (options.includes(p) && !out.includes(p)) out.push(p); }
   const rest = shuffle(options.filter(o => !out.includes(o)));
   while (out.length < n && rest.length) out.push(rest.shift());
@@ -108,16 +117,27 @@ function autoFeatures(ch, onlyMastery = false) {
       if (p) ch.asi[l] = { type: "asi", mode: "2", a1: p };
       else { const two = ["con", "dex", "wis", ...ABILITIES.map(x => x.id)].filter(x => (S[x] || 0) < 20); ch.asi[l] = { type: "asi", mode: "11", a1: two[0], a2: two.find(x => x !== two[0]) }; }
     });
+    // выборы подкласса
+    subChoiceSpecs(ch).forEach(spec => {
+      const so = subOpt(ch);
+      if (spec.type === "single") { if (so[spec.key] == null) so[spec.key] = pick(spec.options).id; return; }
+      const pr = skillProfs({ ...ch, subOpt: { ...so, [spec.key]: [] } }).prof;
+      const opts = spec.type === "skill" ? spec.options.filter(k => !pr[k]) : spec.options;
+      so[spec.key] = fillMulti(so[spec.key], spec.n, opts.length >= spec.n ? opts : spec.options, spec.type === "skill" ? (SKILL_PREF[c.id] || []).concat(["persuasion", "perception", "insight"]) : []);
+    });
     // feat choices
     charFeats(ch).forEach(fe => autoFeatChoices(ch, fe));
   }
   // masteries (after equipment chosen ideally)
   const mc = masteryCount(ch);
   if (mc) {
-    const wp = weaponProf(ch); let weapons = Object.values(IDX.eq).filter(e => /weapon/.test(e.group) && e.mastery && isProfWeapon(ch, e, wp));
-    if (m.mastery.filter === "melee") weapons = weapons.filter(e => /melee/.test(e.group));
-    const invIds = inventory(ch).items.map(i => i.id).filter(id => weapons.some(w => w.id === id));
-    ch.masteries = fillMulti(ch.masteries, mc, weapons.map(w => w.id), [...new Set(invIds)]);
+    const weapons = masteryWeapons(ch);
+    // приоритет — оружие из снаряжения, лучшее для персонажа; ручной выбор другого оружия сохраняется
+    const S = abilityScores(ch).scores; const dexy = (S.dex || 0) > (S.str || 0); const arch = hasFeatEn(ch, "Archery");
+    const score = e => dieAvg(e.dmg) + ((/ranged/.test(e.group) || (e.props || []).includes("finesse")) === dexy ? 2 : 0) + (arch && /ranged/.test(e.group) ? 3 : 0);
+    const invIds = [...new Set(inventory(ch).items.map(i => i.id).filter(id => weapons.some(w => w.id === id)))].sort((a, b) => score(IDX.eq[b]) - score(IDX.eq[a]));
+    ch.masteries = fillMulti(ch.masteries, mc, weapons.map(w => w.id), AUTO.mode === "random" ? [] : invIds);
+    if (AUTO.mode !== "random" && invIds.length) ch.masteries = fillMulti(ch.masteries, mc, weapons.map(w => w.id), invIds);
   }
 }
 function autoFeatChoices(ch, fe) {
@@ -141,13 +161,13 @@ function autoFeatChoices(ch, fe) {
   if (schoolM && !(fc.spells || []).length) { const schools = [SCHOOL_GEN[schoolM[1]], SCHOOL_GEN[schoolM[2]]]; const list = DATA.spells.filter(s => s.level === 1 && schools.includes(s.school) && srcList(ch).includes(s.source)); if (list.length) fc.spells = [pick(list).id]; }
 }
 function autoSpells(ch) {
-  const ci = castInfo(ch); const c = IDX.cls[ch.classId]; const S = srcList(ch);
+  const ci = castInfo(ch); const c = IDX.cls[ch.classId]; const S = srcList(ch); const always = alwaysSpellIds(ch);
   if (ci) {
     const recC = DATA.spells.filter(s => (REC_SPELLS.cantrip[ci.list] || []).includes(s.en)).sort((a, b) => REC_SPELLS.cantrip[ci.list].indexOf(a.en) - REC_SPELLS.cantrip[ci.list].indexOf(b.en)).map(s => s.id);
-    const cans = spellListFor(ci.list, 0, S).map(s => s.id);
+    const cans = spellListFor(ci.list, 0, S).map(s => s.id).filter(id => !always.has(id));
     if (ci.cantrips) ch.cantrips = fillMulti(ch.cantrips, ci.cantrips, cans, recC);
     if (ci.maxLevel > 0) {
-      const recS = (REC_SPELLS.spell[ci.list] || []); const list = spellListFor(ci.list, ci.maxLevel, S, 1);
+      const recS = (REC_SPELLS.spell[ci.list] || []); const list = spellListFor(ci.list, ci.maxLevel, S, 1).filter(s => ci.spellbook || !always.has(s.id));
       const recIds = list.filter(s => recS.includes(s.en)).sort((a, b) => recS.indexOf(a.en) - recS.indexOf(b.en)).map(s => s.id);
       // spread across levels: prefer higher levels for the rest
       const byHigh = list.slice().sort((a, b) => b.level - a.level).map(s => s.id);
@@ -158,20 +178,37 @@ function autoSpells(ch) {
       while (out.length < n && rest.length) out.push(rest.shift());
       const all = shuffle(list.map(s => s.id)).filter(id => !out.includes(id)); while (out.length < n && all.length) out.push(all.shift());
       ch.spells = out;
-      if (ci.spellbook) ch.prepared = fillMulti(ch.prepared.filter(id => out.includes(id)), Math.min(ci.prepared, out.length), out, recIds);
+      if (ci.spellbook) { const canPrep = out.filter(id => !always.has(id)); ch.prepared = fillMulti(ch.prepared.filter(id => canPrep.includes(id)), Math.min(ci.prepared, canPrep.length), canPrep, recIds); }
     }
   }
   const alt = c && c.meta.style && c.meta.style.alt;
   if (alt && ch.style === alt.id && ch.level >= c.meta.style.level) ch.altCantrips = fillMulti(ch.altCantrips, alt.n, spellListFor(alt.cls, 0, S).map(s => s.id), DATA.spells.filter(s => ["Guidance", "Sacred Flame", "Starry Wisp"].includes(s.en)).map(s => s.id));
   charFeats(ch).forEach(fe => autoFeatChoices(ch, fe));
 }
+// лучший вариант стартового снаряжения: учитываем КЗ, штраф Скорости за Силу, тренированность и полезное оружие
+function bestEquipOption(ch) {
+  const c = IDX.cls[ch.classId]; const opts = c.equipment;
+  if (AUTO.mode === "random") return pick(opts).letter;
+  let best = opts[0].letter, bestScore = -1e9;
+  opts.forEach(o => {
+    const tmp = { ...ch, equipClass: o.letter, masteries: [] }; let d; try { d = derive(tmp); } catch (e) { return; }
+    const items = o.items.map(i => i.id && IDX.eq[i.id]).filter(Boolean);
+    const weapons = d.attacks.filter(a => a.eq && a.prof);
+    const bestAtk = weapons.reduce((m, a) => Math.max(m, a.atk + dieAvg(a.dmg) / 2), 0);
+    let sc = d.ac * 3 + (d.speed - 30) / 2 + bestAtk + (items.length ? 0 : -6);
+    if (d.speedNotes.some(n => /требует Силы/.test(n))) sc -= 8;
+    if (d.acOpts.some(x => x.untrained)) sc -= 4;
+    if (sc > bestScore) { bestScore = sc; best = o.letter; }
+  });
+  return best;
+}
 function randomName(ch, g) {
   const key = { "aasimar": "aasimar", "dragonborn": "dragonborn", "dwarf": "dwarf", "elf": "elf", "gnome": "gnome", "goliath": "goliath", "halfling": "halfling", "human": "human", "orc": "orc", "tiefling": "tiefling" }[ch.speciesId] || "default";
   const L = NAMES[key] || NAMES.default; const first = pick(L[g] || L.m);
-  if (key === "tiefling" && Math.random() < 0.4) return pick(L.virtue);
+  if (key === "tiefling" && rnd() < 0.4) return pick(L.virtue);
   if (!(L.last && L.last.length)) return first;
   let last = pick(L.last);
-  if (g === "f") last = last.replace(/([сц])кий$/, "$1кая").replace(/(ов|ев|ёв|ин|ын)$/, "$1а");
+  if (g === "f") last = last.replace(/([сц])кий$/, "$1кая").replace(/([^сц])(ый|ий)$/, "$1ая").replace(/(ов|ев|ёв|ин|ын)$/, "$1а");
   return first + " " + last;
 }
 function autoDetails(ch, force) {
@@ -188,13 +225,26 @@ function autoDetails(ch, force) {
   if (force || !D.ideals) D.ideals = D.ideals || pick(["Свобода. Никто не должен жить в цепях.", "Честь. Я держу слово, чего бы это ни стоило.", "Знание. Истина стоит любого риска.", "Защита. Я стою между невинными и тьмой.", "Слава. Обо мне будут слагать песни.", "Семья. Ради близких я пойду на всё.", "Равновесие. Ни в чём не должно быть крайностей.", "Благо. Помогать нуждающимся — мой долг."]);
   if (force || !D.bonds) D.bonds = D.bonds || pick(["Наставник, научивший меня всему, пропал без вести.", "Я поклялся вернуть реликвию моей семьи.", "Мой родной город — всё, что у меня есть.", "Я в долгу перед тем, кто спас мне жизнь.", "Старый друг детства теперь служит моим врагам.", "Я ищу человека, который предал мою семью."]);
   if (force || !D.flaws) D.flaws = D.flaws || pick(["Не могу устоять перед азартной игрой.", "Слишком доверяю красивым словам.", "Вспыльчив и легко поддаюсь на провокации.", "Не умею держать язык за зубами.", "Боюсь признаться в своих ошибках.", "Жадность иногда берёт надо мной верх."]);
-  if (!D.age) { const ages = { elf: [100, 400], dwarf: [50, 200], gnome: [40, 300], halfling: [20, 100], dragonborn: [15, 60], goliath: [18, 70], orc: [16, 50], aasimar: [18, 100], tiefling: [18, 90], human: [18, 55] }[ch.speciesId] || [18, 60]; D.age = String(ages[0] + Math.floor(Math.random() * (ages[1] - ages[0]))); }
+  if (!D.age) { const ages = { elf: [100, 400], dwarf: [50, 200], gnome: [40, 300], halfling: [20, 100], dragonborn: [15, 60], goliath: [18, 70], orc: [16, 50], aasimar: [18, 100], tiefling: [18, 90], human: [18, 55] }[ch.speciesId] || [18, 60]; D.age = String(ages[0] + Math.floor(rnd() * (ages[1] - ages[0]))); }
   if (!D.eyes) D.eyes = pick(["карие", "серые", "зелёные", "голубые", "янтарные", "чёрные", "золотистые"]);
   if (!D.hair) D.hair = pick(["чёрные", "русые", "рыжие", "седые", "каштановые", "светлые", "нет (бритая голова)"]);
 }
-function randomCharacter(level) {
-  const ch = newChar(); ch.level = level || SETTINGS.level || 1; ch.sources = SETTINGS.sources.slice();
-  for (let i = 0; i < 2; i++) autoStep(ch, "all");
-  ch.visited = STEPS.map(s => s.id);
-  return ch;
+// «Доделать автоматически»: сохраняем корректные выборы, дозаполняем недостающее и проверяем результат валидатором
+function completeCharacter(ch, maxTries = 5) {
+  normalize(ch, { restore: true });
+  for (let i = 0; i < maxTries; i++) {
+    autoStep(ch, "all"); normalize(ch);
+    if (!validate(ch).some(x => x.sev === "error")) return { ok: true, tries: i + 1 };
+  }
+  return { ok: !validate(ch).some(x => x.sev === "error"), tries: maxTries };
+}
+function randomCharacter(level, opts = {}) {
+  const prev = AUTO.mode; if (opts.mode) AUTO.mode = opts.mode; if (opts.seed != null) setSeed(opts.seed);
+  try {
+    const ch = newChar(); ch.level = level || SETTINGS.level || 1; ch.sources = (opts.sources || SETTINGS.sources).slice();
+    if (opts.classId) ch.classId = opts.classId; if (opts.subclassId) ch.subclassId = opts.subclassId;
+    completeCharacter(ch);
+    ch.visited = STEPS.map(s => s.id);
+    return ch;
+  } finally { AUTO.mode = prev; if (opts.seed != null) setSeed(null); }
 }

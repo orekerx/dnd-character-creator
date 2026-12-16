@@ -46,25 +46,83 @@ function refreshNeeds() {
   document.querySelectorAll("[data-foot]").forEach(el => { el.outerHTML = footStatus(el.dataset.foot); });
 }
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const pick = a => a[Math.floor(Math.random() * a.length)];
-const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const pick = a => a[Math.floor(rnd() * a.length)];
+const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const srcBadge = s => s ? `<span class="src ${s}" title="${esc(DATA.sources[s] || s)}">${s === "PH24" ? "PHB" : s}</span>` : "";
 const srcOn = s => (CH && CH.sources ? CH.sources : SETTINGS.sources).includes(s);
 
 let SETTINGS = { sources: ["PH24"] };
 function loadSettings() { try { SETTINGS = Object.assign(SETTINGS, JSON.parse(localStorage.getItem("dndgen.settings") || "{}")); } catch (e) { } }
 function saveSettings() { try { localStorage.setItem("dndgen.settings", JSON.stringify(SETTINGS)); } catch (e) { } }
-function allChars() { try { return JSON.parse(localStorage.getItem("dndgen.chars") || "{}"); } catch (e) { return {}; } }
-let saveTimer = null;
-function save() {
-  if (!CH) return; clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => {
-    try { const all = allChars(); all[CH.id] = CH; localStorage.setItem("dndgen.chars", JSON.stringify(all)); localStorage.setItem("dndgen.current", CH.id); }
-    catch (e) { toast("Не удалось сохранить в браузере (переполнено хранилище?)"); }
-  }, 250);
+// ---------- хранилище: localStorage с запасным вариантом в памяти, резервной копией перед миграцией и защитой от порчи
+const MEM_STORE = {}; let STORE_OK = true;
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { STORE_OK = false; return MEM_STORE[k] ?? null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { MEM_STORE[k] = v; if (STORE_OK) { STORE_OK = false; } throw e; } }
+function allChars() {
+  const raw = lsGet("dndgen.chars"); if (!raw) return {};
+  try { const o = JSON.parse(raw); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; }
+  catch (e) { // повреждённые данные не удаляем: откладываем копию и начинаем с пустого списка
+    try { if (!lsGet("dndgen.corrupt")) lsSet("dndgen.corrupt", raw); } catch (e2) { }
+    return {};
+  }
 }
+// перед первым запуском новой версии — резервная копия всех персонажей (персонажи не удаляются никогда)
+function backupBeforeMigration() {
+  try {
+    const raw = lsGet("dndgen.chars"); if (!raw) return;
+    const all = allChars(); const old = Object.values(all).some(c => c && c.v !== SAVE_VERSION);
+    if (old && !lsGet("dndgen.backup.v1")) lsSet("dndgen.backup.v1", raw);
+  } catch (e) { }
+}
+let saveTimer = null; let SAVED_AT = 0;
+function save(now) {
+  if (!CH) return; clearTimeout(saveTimer);
+  const run = () => {
+    try { CH.v = SAVE_VERSION; const all = allChars(); all[CH.id] = CH; lsSet("dndgen.chars", JSON.stringify(all)); lsSet("dndgen.current", CH.id); SAVED_AT = Date.now(); }
+    catch (e) { toast(STORE_OK ? "Не удалось сохранить: хранилище браузера переполнено. Сохраните персонажа файлом (кнопка «Сохранить файл»)." : "Браузер не даёт сохранять данные (приватный режим?). Персонаж хранится, пока открыта вкладка — сохраните его файлом."); }
+  };
+  if (now) run(); else saveTimer = setTimeout(run, 250);
+}
+// изменение в другой вкладке: обновляем список, а открытого персонажа не трогаем молча
+window.addEventListener("storage", e => {
+  if (e.key !== "dndgen.chars" || !CH) { if (e.key === "dndgen.chars" && STEP === "home") render(); return; }
+  const other = allChars()[CH.id];
+  if (other && other.updated > (CH.updated || 0) + 1000) toast("Этот персонаж изменён в другой вкладке. Последнее сохранение будет из той вкладки, где вы правили последней.");
+  if (STEP === "home") render();
+});
+// ---------- отмена последнего изменения
+const UNDO = [];
+function pushUndo(snap) { UNDO.push(snap); if (UNDO.length > 40) UNDO.shift(); }
+function undo() { if (!UNDO.length) return toast("Отменять нечего"); const prev = JSON.parse(UNDO.pop()); if (CH && prev.id !== CH.id) { UNDO.length = 0; return; } CH = prev; save(); render(); toast("Последнее изменение отменено"); }
+// ---------- подтверждения в стиле сайта
+function askConfirm({ title, html = "", yes = "Да", no = "Отмена", danger = false, onYes }) {
+  UI.pendingYes = onYes;
+  openModal(esc(title), html + `<div class="btn-row" style="margin-top:16px;justify-content:flex-end"><button class="btn ghost" data-act="closeModal">${esc(no)}</button><button class="btn ${danger ? "danger-solid" : "primary"}" data-act="confirmYes">${esc(yes)}</button></div>`);
+  setTimeout(() => { const b = document.querySelector('#modal [data-act="confirmYes"]'); if (b) b.focus(); }, 0);
+}
+// маленькое подтверждение прямо над кнопкой
+function popConfirm(anchor, { text, yes, no = "Нет", onYes }) {
+  closePop();
+  const p = document.createElement("div"); p.className = "pop-confirm"; p.id = "popc"; p.setAttribute("role", "alertdialog");
+  p.innerHTML = `<div class="pc-t">${esc(text)}</div><div class="pc-b"><button class="btn sm danger-solid" data-act="popYes">${esc(yes)}</button><button class="btn sm ghost" data-act="popNo">${esc(no)}</button></div>`;
+  document.body.appendChild(p); UI.popYes = onYes;
+  const r = anchor.getBoundingClientRect(); const w = p.offsetWidth; const h = p.offsetHeight;
+  let left = r.right - w; if (left < 8) left = 8; if (left + w > innerWidth - 8) left = innerWidth - 8 - w;
+  let top = r.top - h - 10; const below = top < 8; if (below) top = r.bottom + 10;
+  p.style.left = left + scrollX + "px"; p.style.top = top + scrollY + "px"; p.classList.toggle("below", below);
+  p.style.setProperty("--ax", Math.min(w - 16, Math.max(16, r.left + r.width / 2 - left)) + "px");
+  setTimeout(() => { const b = p.querySelector('[data-act="popNo"]'); if (b) b.focus(); }, 0);
+}
+function closePop() { const p = document.getElementById("popc"); if (p) p.remove(); UI.popYes = null; }
 function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
-function update(fn, opts = {}) { if (fn) fn(CH); CH.updated = Date.now(); save(); render(opts); }
+// любое изменение персонажа: снимок для отмены → изменение → нормализация (недопустимое уходит в отложенные) → сохранение
+function update(fn, opts = {}) {
+  const before = JSON.stringify(CH);
+  if (fn) fn(CH);
+  normalize(CH);
+  if (JSON.stringify(CH) !== before) { pushUndo(before); CH.updated = Date.now(); save(); }
+  render(opts);
+}
 function go(step) { STEP = step; UI.sideOpen = false; render(); window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" }); }
 
 // ---------- render root
@@ -78,6 +136,7 @@ function render() {
     <a class="logo" data-act="home" title="На главную"><span class="logo-t">Свиток героя</span><span class="logo-s">${isHome ? "Создание персонажа D&amp;D 2024" : esc((STEPS.find(s => s.id === STEP) || {}).title || "")}</span></a>
     <div class="top-actions">
       ${!isHome ? `<label class="lvl-pick" title="Уровень персонажа"><span>Уровень</span><select data-bind="level">${Array.from({ length: 20 }, (_, i) => `<option value="${i + 1}" ${CH.level === i + 1 ? "selected" : ""}>${i + 1}</option>`).join("")}</select></label>` : ""}
+      ${!isHome && UNDO.length ? `<button class="btn sm ghost" data-act="undo" title="Отменить последнее изменение (Ctrl+Z)" aria-label="Отменить">${icon("arrowL")} <span class="hide-m">Отменить</span></button>` : ""}
       ${!isHome ? `<button class="btn sm ghost hide-m" data-act="sources">${icon("book")} Книги</button>` : ""}
       ${!isHome ? `<button class="btn sm" data-act="go" data-step="sheet">${icon("scroll")} <span class="hide-m">Лист</span></button>` : ""}
     </div>
@@ -143,7 +202,7 @@ function sideHtml() {
     <div class="mob-bar" data-act="side">${icon("user")} ${esc(CH.name || "Ваш персонаж")} · ${td.length ? `осталось ${td.length}` : "готов"} <span class="chev">${icon("chevU")}</span></div>
     <div class="sum-head"><div class="avatar" ${av}>${initial}</div><div><div class="sum-name">${esc(CH.name || "Безымянный герой")}</div><div class="sum-sub">${sub || "Начните с выбора класса"}</div><div class="sum-sub muted">${CH.level}-й уровень</div></div></div>
     <div class="sum-stats">
-      <div><div class="v">${c ? d.ac : "—"}</div><div class="l">КД</div></div>
+      <div><div class="v">${c ? d.ac : "—"}</div><div class="l">КЗ</div></div>
       <div><div class="v">${d.hp || "—"}</div><div class="l">Хиты</div></div>
       <div><div class="v">${d.S.dex != null ? fmt(d.init) : "—"}</div><div class="l">Иниц.</div></div>
       <div><div class="v">${d.speed}</div><div class="l">Скор.</div></div>
@@ -173,6 +232,7 @@ function viewHome() {
       ${all[0] ? `<button class="btn lg ghost" data-act="open" data-id="${all[0].id}">${icon("arrowR")} Продолжить: ${esc(all[0].name || "без имени")}</button>` : ""}
     </div>
     <div class="fgrid home-opts" style="max-width:600px;margin-top:22px">
+      <div style="grid-column:1/-1"><label class="f">Как подбирать «Случайного героя» и «Доделать автоматически»</label><div class="seg" role="radiogroup">${[["beginner", "Для новичка", "понятные и надёжные варианты"], ["optimized", "Оптимизированный", "сильнее по числам"], ["random", "Случайный", "любые допустимые варианты"]].map(([v, n, h]) => `<button class="seg-b ${AUTO.mode === v ? "on" : ""}" role="radio" aria-checked="${AUTO.mode === v}" data-act="automode" data-v="${v}" title="${h}">${n}</button>`).join("")}</div></div>
       <div><label class="f">Уровень нового персонажа</label><select class="inp" data-bind="homeLevel">${Array.from({ length: 20 }, (_, i) => `<option value="${i + 1}" ${(SETTINGS.level || 1) === i + 1 ? "selected" : ""}>${i + 1}-й уровень${i === 0 ? " — для новичков" : ""}</option>`).join("")}</select></div>
       <div><label class="f">Книги</label><button class="btn" style="width:100%" data-act="sources">${icon("book")} ${SETTINGS.sources.length === 1 ? "Только Книга игрока" : SETTINGS.sources.length + (SETTINGS.sources.length < 5 ? " книги" : " книг")}</button></div>
     </div>
@@ -180,7 +240,7 @@ function viewHome() {
   <div class="home-grid">
     <div class="panel"><div class="how"><div class="n">1</div><div><h4>Класс и происхождение</h4><div class="muted">13 классов, ${DATA.backgrounds.length} предысторий и ${DATA.species.length} видов с полным описанием умений и особенностей.</div></div></div></div>
     <div class="panel"><div class="how"><div class="n">2</div><div><h4>Характеристики и умения</h4><div class="muted">Стандартный набор, покупка очков или броски 4к6. Навыки, черты, ${DATA.spells.length} заклинаний.</div></div></div></div>
-    <div class="panel"><div class="how"><div class="n">3</div><div><h4>Готовый лист</h4><div class="muted">КД, хиты, атаки, спасброски и ячейки заклинаний считаются сами. Печать в PDF и сохранение.</div></div></div></div>
+    <div class="panel"><div class="how"><div class="n">3</div><div><h4>Готовый лист</h4><div class="muted">КЗ, хиты, атаки, спасброски и ячейки заклинаний считаются сами. Печать в PDF и сохранение.</div></div></div></div>
   </div>
   <div class="panel" style="margin-top:18px">
     <div class="section-t" style="margin-top:0"><h3>Мои персонажи</h3><div class="cnt btn-row"><label class="btn sm">${icon("upload")} Импорт JSON<input type="file" accept=".json,application/json" data-act="import" hidden></label></div></div>

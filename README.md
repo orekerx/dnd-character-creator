@@ -11,10 +11,11 @@
 Персонажи хранятся только в браузере (localStorage), на сервер ничего не отправляется.
 
 ## Структура
-- `src/` — код приложения: `meta, engine, ui, ui2, sheet, pdf, auto, main` (.js), `style.css`, шаблон `index.html`
+- `src/` — код приложения: `meta, engine, rules, ui, ui2, sheet, pdf, auto, main` (.js), `style.css`, шаблон `index.html`
 - `scripts/` — парсеры страниц next.dnd.su → `data/app_data.json`, сборка `build.js`, публикация `deploy.sh`
 - `data/` — данные из dnd.su (сырые и собранные)
 - `vendor/` — html2canvas 1.4.1 (MIT) для кнопки «Скачать PDF»; встраивается в сайт сжатой
+- `tests/` — автотесты (`npm test`: модульные + 10 000 случайных персонажей; `npm run test:e2e`: браузерные проверки, результаты в `tests/out/`)
 - `docs/index.html` — собранный сайт (его показывает GitHub Pages)
 
 ## Сборка и публикация
@@ -45,3 +46,7 @@
 Если текст не помещается, он продолжается на следующей карточке с пометкой «продолжение» и номером «2/3».
 Раскладку по карточкам и листам делает `layoutCards` в `src/pdf.js` (режет текст по словам, измеряя его в браузере);
 `cardsHtml` в `src/sheet.js` даёт только «исходники» карточек.
+
+## Аудит 2024
+Отчёты: [AUDIT.md](AUDIT.md) — архитектура, [BUGS.md](BUGS.md) — ошибки, [MECHANICS.md](MECHANICS.md) — что из правил рассчитывается,
+[TEST_REPORT.md](TEST_REPORT.md) — результаты тестов, [CHANGELOG.md](CHANGELOG.md). Примеры PDF — `examples/`.

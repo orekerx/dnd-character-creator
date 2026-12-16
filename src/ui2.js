@@ -34,6 +34,15 @@ function viewFeatures() {
   out.push(reqBox("classSkills", `<div class="section-t"><h3>Навыки класса</h3>${counter(CH.classSkills.length, c.skills.n)}</div>
     <div class="muted small" style="margin-bottom:8px">Выберите ${c.skills.n} из списка класса. Навыки от предыстории и вида уже отмечены зелёным — выбирать их повторно не нужно.</div>
     ${multiChips("classSkills", classOpts.map(k => ({ id: k, name: SKILLS[k].name, sub: AB[SKILLS[k].ab].short, fixed: otherProf(k) })), c.skills.n)}`));
+  // выборы подкласса (навык Странника фей, местность Круга земли, «Изучающий войну»…)
+  subChoiceSpecs(CH).forEach(s => {
+    const path = "subOpt." + s.key; const key = "sub:" + s.key;
+    if (s.type === "single") { out.push(reqBox(key, `<div class="section-t"><h3>${esc(s.label)}</h3>${needTag(key)}</div>${optionCards(path, s.options.map(o => ({ id: o.id, name: o.name, short: o.hint })))}`)); return; }
+    const val = (CH.subOpt || {})[s.key] || [];
+    const pr = skillProfs({ ...CH, subOpt: { ...(CH.subOpt || {}), [s.key]: [] } }).prof;
+    const opts = s.type === "skill" ? s.options.map(k => ({ id: k, name: SKILLS[k].name, sub: AB[SKILLS[k].ab].short, dis: pr[k] })) : s.options.map(toolChip);
+    out.push(reqBox(key, `<div class="section-t"><h3>${esc(s.label)}</h3>${counter(val.length, s.n)}</div><div class="muted small" style="margin-bottom:8px">Умение подкласса «${esc((IDX.cls[CH.classId].subclasses.find(x => x.id === CH.subclassId) || {}).name || "")}».${s.type === "skill" ? " Навыки, которыми вы уже владеете, недоступны — второе владение ничего не даёт." : ""}</div>${multiChips(path, opts, s.n)}`));
+  });
   // expertise
   if (m.expertise) Object.keys(m.expertise).forEach(l => {
     if (L < +l) return; const n = m.expertise[l]; const path = "expertise." + l; const val = CH.expertise[l] || [];
@@ -242,7 +251,7 @@ function viewEquipment() {
     ${bg ? reqBox("equipBg", `<div class="section-t"><h3>Снаряжение предыстории «${bg.name}»</h3>${needTag("equipBg")}</div><div class="grid g-3">${bg.equipment.map(o => optCard(o, "equipBg", CH.equipBg)).join("")}</div>`) : ""}
     <div class="section-t"><h3>Итог</h3><span class="cnt counter ok">${d.inv.gold} ЗМ</span></div>
     <div class="grid g-2">
-      <div class="panel" style="background:var(--card2);margin:0"><h4>${icon("shield")} Класс доспеха: ${d.ac}</h4><div class="muted small">${esc(d.acBest.how)}</div>${d.acOpts.filter(o => o.untrained).map(o => `<div class="small bad-t" style="margin-top:4px">${esc(o.armor.name)}: нет тренированности — носить нельзя без штрафов</div>`).join("")}
+      <div class="panel" style="background:var(--card2);margin:0"><h4>${icon("shield")} Класс Защиты: ${d.ac}</h4><div class="muted small">${esc(d.acBest.how)}</div>${d.acOpts.filter(o => o.untrained).map(o => `<div class="small bad-t" style="margin-top:4px">${esc(o.armor.name)}: нет тренированности — носить нельзя без штрафов</div>`).join("")}
         <h4 style="margin-top:14px">Атаки</h4>${d.attacks.filter(a => !a.cantrip).map(a => `<div class="small" style="display:flex;gap:8px;justify-content:space-between;border-bottom:1px dashed var(--line);padding:4px 0"><span>${esc(a.name)}${a.mastery ? ` <span class="badge blue">${esc(a.mastery)}</span>` : ""}</span><span><b>${fmt(a.atk)}</b> · ${esc(a.dmg)} ${esc(a.type.toLowerCase())}</span></div>`).join("")}</div>
       <div class="panel" style="background:var(--card2);margin:0"><h4>${icon("bag")} Инвентарь</h4>${d.inv.items.length ? `<ul class="small" style="padding-left:18px;margin:0">${d.inv.items.map((i, idx) => `<li>${i.qty > 1 ? i.qty + " × " : ""}${esc(i.name)}${i.note ? ` <span class="muted">(${esc(i.note)})</span>` : ""} <span class="muted tiny">— ${i.from}</span>${i.from === "куплено" ? ` <a class="unbuy" title="Убрать покупку и вернуть золото" data-act="unbuy" data-i="${(CH.extraItems || []).indexOf((CH.extraItems || []).find(x => x.uid === i.uid))}">${icon("x")}</a>` : ""}</li>`).join("")}</ul>` : `<div class="muted small">Пока пусто — выберите варианты выше.</div>`}</div>
     </div>
@@ -257,7 +266,7 @@ function shopHtml() {
   let items = Object.values(IDX.eq).filter(e => e.cost && (!q || (e.name + " " + (e.en || "")).toLowerCase().includes(q)));
   const groups = {}; items.forEach(e => (groups[e.group] = groups[e.group] || []).push(e));
   return `<div class="search" style="margin-bottom:10px">${icon("sparkle")}<input class="inp" placeholder="Поиск предмета…" value="${esc(UI.shopSearch)}" data-bind="ui.shopSearch"></div><div class="muted small" style="margin-bottom:8px">Золото: <b>${gold} ЗМ</b>. Нажмите «+», чтобы купить (стоимость спишется).</div>
-    ${Object.keys(GROUP_NAMES).filter(g => groups[g]).map(g => `<div class="lvl-t">${GROUP_NAMES[g]}</div><div class="spell-list">${groups[g].sort((a, b) => a.name.localeCompare(b.name, "ru")).map(e => `<div class="spell" style="cursor:default"><div><div class="nm">${esc(e.name)}</div><div class="mt">${esc(e.cost)}${e.dmg ? " · " + esc(e.dmg) + " " + esc((e.dmgType || "").toLowerCase()) : ""}${e.ac ? " · КД " + (e.group === "shield" ? "+" : "") + e.ac : ""}${e.weight ? " · " + esc(e.weight) : ""}</div></div><button class="btn sm" style="margin-left:auto" data-act="buy" data-id="${e.id}" ${costGp(e.cost) > gold ? "disabled" : ""}>+</button></div>`).join("")}</div>`).join("")}`;
+    ${Object.keys(GROUP_NAMES).filter(g => groups[g]).map(g => `<div class="lvl-t">${GROUP_NAMES[g]}</div><div class="spell-list">${groups[g].sort((a, b) => a.name.localeCompare(b.name, "ru")).map(e => `<div class="spell" style="cursor:default"><div><div class="nm">${esc(e.name)}</div><div class="mt">${esc(e.cost)}${e.dmg ? " · " + esc(e.dmg) + " " + esc((e.dmgType || "").toLowerCase()) : ""}${e.ac ? " · КЗ " + (e.group === "shield" ? "+" : "") + e.ac : ""}${e.weight ? " · " + esc(e.weight) : ""}</div></div><button class="btn sm" style="margin-left:auto" data-act="buy" data-id="${e.id}" ${costGp(e.cost) > gold ? "disabled" : ""}>+</button></div>`).join("")}</div>`).join("")}`;
 }
 
 // ---------- DETAILS

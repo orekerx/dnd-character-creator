@@ -292,6 +292,7 @@ function armorTraining(ch) {
   const c = IDX.cls[ch.classId]; const set = new Set(c ? c.meta.armor : []);
   const ord = c && c.meta.order && c.meta.order.options.find(o => o.id === ch.order);
   if (ord) { if (ord.heavy) set.add("heavy"); if (ord.medium) set.add("medium"); }
+  activeRules(ch).forEach(r => (r.armor || []).forEach(a => set.add(a)));
   charFeats(ch).forEach(f => {
     const en = (f.feat.en || "").toLowerCase();
     if (en === "lightly armored") { set.add("light"); set.add("shield"); }
@@ -305,6 +306,7 @@ function weaponProf(ch) {
   const ord = c && c.meta.order && c.meta.order.options.find(o => o.id === ch.order);
   if (ord && ord.martial) set.add("martial");
   if (hasFeatEn(ch, "Martial Weapon Training")) set.add("martial");
+  activeRules(ch).forEach(r => (r.weapons || []).forEach(a => set.add(a)));
   return set;
 }
 function isProfWeapon(ch, e, wp = weaponProf(ch)) {
@@ -335,6 +337,7 @@ function skillProfs(ch) {
     if (en === "skill expert") { if (fc.skill) add(fc.skill, "черта «Эксперт в навыке»"); if (fc.exp) exp[fc.exp] = true; }
   });
   (ch.extraSkills || []).forEach(k => add(k, "дополнительно"));
+  activeRules(ch).forEach(r => { (r.skills || []).forEach(k => add(k, "подкласс")); if (r.choice && r.choice.type === "skill") ((ch.subOpt || {})[r.choice.key] || []).forEach(k => add(k, "подкласс")); });
   // expertise from class
   const c = IDX.cls[ch.classId];
   if (c) {
@@ -355,6 +358,7 @@ function toolProfs(ch) {
     if (en === "skilled") (fc.picks || []).forEach(p => { if (!SKILLS[p]) out.push(p); });
     if (en === "crafter" || en === "musician") (fc.tools || []).forEach(t => out.push(t));
   });
+  activeRules(ch).forEach(r => { (r.tools || []).forEach(t => out.push(t)); if (r.choice && r.choice.type === "tool") ((ch.subOpt || {})[r.choice.key] || []).forEach(t => out.push(t)); });
   return [...new Set(out)];
 }
 function languagesOf(ch) {
@@ -380,92 +384,128 @@ function inventory(ch) {
 }
 
 // --- main derive
+// Единый расчёт листа: экран, PDF, карточки, валидатор и тесты используют только его.
+// У чисел есть «parts» — из чего они сложились (для пояснений «Скрытность +7 = Ловкость +3 + …»).
 function derive(ch) {
   const c = IDX.cls[ch.classId]; const meta = c ? c.meta : {}; const L = ch.level; const pb = profBonus(L);
   const sub = c && c.subclasses.find(s => s.id === ch.subclassId && L >= c.subLevel);
   const sp = IDX.sp[ch.speciesId]; const bg = IDX.bg[ch.bgId];
   const ab = abilityScores(ch); const S = ab.scores; const M = {};
   ABILITIES.forEach(a => M[a.id] = S[a.id] == null ? 0 : mod(S[a.id]));
-  const feats = charFeats(ch);
-  const d = { ch, cls: c, meta, sub, sp, bg, L, pb, ab, S, M, feats };
-  // saves
-  const saveProf = new Set(c ? c.saves : []);
-  feats.forEach(f => { if ((f.feat.en || "").toLowerCase() === "resilient") { const fc = fch(ch, f); if (fc.ab) saveProf.add(fc.ab); } });
-  if (ch.classId === "monk" && L >= 14) ABILITIES.forEach(a => saveProf.add(a.id));
-  d.saves = {}; ABILITIES.forEach(a => d.saves[a.id] = { prof: saveProf.has(a.id), val: M[a.id] + (saveProf.has(a.id) ? pb : 0) });
-  // skills
+  const feats = charFeats(ch); const rules = activeRules(ch);
+  const d = { ch, cls: c, meta, sub, sp, bg, L, pb, ab, S, M, feats, rules };
+  const P = (t, v, src) => ({ t, v, src });
+  // особенности вида с учётом уровня получения
+  d.spTraits = sp ? parseTraits(speciesTraitsHtml(sp, ch.sp.variant)).map(t => { const lv = traitMinLevel(t); return { ...t, name: t.name || "Особенность", minLevel: lv, active: L >= lv }; }) : [];
+  // спасброски
+  const saveProf = new Set(c ? c.saves : []); const saveWhy = {};
+  feats.forEach(f => { if ((f.feat.en || "").toLowerCase() === "resilient") { const fc = fch(ch, f); if (fc.ab) { saveProf.add(fc.ab); saveWhy[fc.ab] = "черта «" + f.feat.name + "»"; } } });
+  if (ch.classId === "monk" && L >= 14) ABILITIES.forEach(a => { if (!saveProf.has(a.id)) saveWhy[a.id] = "Алмазная душа"; saveProf.add(a.id); });
+  rules.forEach(r => { if (r.saveProf && !saveProf.has(r.saveProf)) { saveProf.add(r.saveProf); saveWhy[r.saveProf] = r.name; } });
+  d.saves = {}; ABILITIES.forEach(a => { const prof = saveProf.has(a.id); const parts = [P(a.name, M[a.id], "характеристика")]; if (prof) parts.push(P("Бонус владения" + (saveWhy[a.id] ? " (" + saveWhy[a.id] + ")" : ""), pb, saveWhy[a.id] ? "подкласс" : "класс")); if (ch.classId === "paladin" && L >= 6) parts.push(P("Аура защиты (ХАР, мин. +1; не действует, если Недееспособен)", Math.max(1, M.cha), "класс")); d.saves[a.id] = { prof, val: parts.reduce((s, p) => s + p.v, 0), parts }; });
+  // проверки характеристик и навыки
   const sk = skillProfs(ch); d.skillProf = sk;
-  const jack = ch.classId === "bard" && L >= 2;
+  const jack = rules.some(r => r.jack); const half = Math.floor(pb / 2);
   const ord = meta.order && meta.order.options.find(o => o.id === ch.order);
+  const checkB = rules.filter(r => r.checkBonus);
+  const chkBonus = abId => checkB.filter(r => r.checkBonus.ab === abId).map(r => P(r.name, Math.max(r.checkBonus.min ?? -99, M[r.checkBonus.from]), "подкласс"));
+  d.checks = {}; ABILITIES.forEach(a => { const parts = [P(a.name, M[a.id], "характеристика"), ...chkBonus(a.id)]; d.checks[a.id] = { val: parts.reduce((s, p) => s + p.v, 0), parts }; });
   d.skills = {};
   SKILL_IDS.forEach(k => {
-    const a = SKILLS[k].ab; let v = M[a]; let note = [];
-    if (sk.exp[k]) v += pb * 2; else if (sk.prof[k]) v += pb; else if (jack) { v += Math.floor(pb / 2); note.push("Мастер на все руки"); }
-    if (ord && ord.bonusSkills && ord.bonusSkills.includes(k)) { v += Math.max(1, M.wis); note.push(ord.name); }
-    d.skills[k] = { val: v, prof: !!sk.prof[k], exp: !!sk.exp[k], note };
+    const a = SKILLS[k].ab; const parts = [P(AB[a].name, M[a], "характеристика")]; const note = [];
+    if (sk.prof[k]) parts.push(P("Бонус владения", pb, (sk.why[k] || []).join(", ")));
+    if (sk.exp[k]) parts.push(P("Экспертность", pb, "класс"));
+    if (!sk.prof[k] && jack) { parts.push(P("Мастер на все руки", half, "класс")); note.push("Мастер на все руки"); }
+    if (ord && ord.bonusSkills && ord.bonusSkills.includes(k)) { parts.push(P(ord.name, Math.max(1, M.wis), "класс")); note.push(ord.name); }
+    chkBonus(a).forEach(p => { parts.push(p); note.push(p.t); });
+    d.skills[k] = { val: parts.reduce((s, p) => s + p.v, 0), prof: !!sk.prof[k], exp: !!sk.exp[k], note, parts };
   });
   d.passive = 10 + d.skills.perception.val;
   d.passiveInv = 10 + d.skills.investigation.val;
   d.passiveIns = 10 + d.skills.insight.val;
-  // HP
+  // хиты: 1-й уровень — максимум кости, дальше среднее (округлённое вверх) + ТЕЛ, минимум 1 за уровень
   if (c && S.con != null) {
-    const hd = c.hd; let hp = hd + M.con; for (let i = 2; i <= L; i++) hp += Math.max(1, hd / 2 + 1 + M.con);
-    hp = Math.max(1, hp); const parts = [`${L}к${hd} (среднее) + ТЕЛ`];
+    const hd = c.hd; const per = hd / 2 + 1; let hp = Math.max(1, hd + M.con); for (let i = 2; i <= L; i++) hp += Math.max(1, per + M.con);
+    const parts = ["1-й уровень: " + hd + " " + fmt(M.con) + " ТЕЛ" + (L > 1 ? "; уровни 2–" + L + ": по " + per + " " + fmt(M.con) + " ТЕЛ (мин. 1)" : "")];
     if (hasFeatEn(ch, "Tough")) { hp += 2 * L; parts.push("Крепкий +" + 2 * L); }
     if (sp && sp.id === "dwarf") { hp += L; parts.push("Дварфийская стойкость +" + L); }
     if (sub && /draconic/.test(sub.id)) { hp += L; parts.push("Драконья стойкость +" + L); }
     if (hasFeatEn(ch, "Boon of Fortitude")) { hp += 40; parts.push("Дар стойкости +40"); }
-    d.hp = hp; d.hpParts = parts; d.hitDice = `${L}к${hd}`;
+    d.hp = hp; d.hpParts = parts; d.hitDice = L + "к" + hd;
   }
-  // armor & AC
+  // КЗ: варианты не складываются — берётся лучший допустимый
   const inv = inventory(ch); d.inv = inv;
   const at = armorTraining(ch); d.armorTraining = at; d.weaponProf = weaponProf(ch);
   const armors = inv.items.map(i => i.id && IDX.eq[i.id]).filter(e => e && /armor/.test(e.group));
-  const hasShield = inv.items.some(i => i.id && IDX.eq[i.id] && IDX.eq[i.id].group === "shield") && at.has("shield");
+  const shieldItem = inv.items.some(i => i.id && IDX.eq[i.id] && IDX.eq[i.id].group === "shield");
+  const hasShield = shieldItem && at.has("shield");
   const defense = hasFeatEn(ch, "Defense");
   const acOpts = [];
-  const dex = M.dex;
-  acOpts.push({ ac: 10 + dex + (hasShield ? 2 : 0), how: "10 + ЛОВ" + (hasShield ? " + щит" : ""), armor: null });
-  if (meta.unarmored === "con") acOpts.push({ ac: 10 + dex + M.con + (hasShield ? 2 : 0), how: "Защита без доспехов: 10 + ЛОВ + ТЕЛ" + (hasShield ? " + щит" : "") });
-  if (meta.unarmored === "wis") acOpts.push({ ac: 10 + dex + M.wis, how: "Защита без доспехов: 10 + ЛОВ + МДР" });
-  if (sub && /draconic/.test(sub.id)) acOpts.push({ ac: 10 + dex + M.cha + (hasShield ? 2 : 0), how: "Драконья стойкость: 10 + ЛОВ + ХАР" + (hasShield ? " + щит" : "") });
+  const dex = M.dex; const sh = hasShield ? " + щит (+2)" : "";
+  acOpts.push({ ac: 10 + dex + (hasShield ? 2 : 0), how: "10 + ЛОВ" + sh, armor: null, shield: hasShield });
+  if (meta.unarmored === "con") acOpts.push({ ac: 10 + dex + M.con + (hasShield ? 2 : 0), how: "Защита без доспехов: 10 + ЛОВ + ТЕЛ" + sh, shield: hasShield });
+  if (meta.unarmored === "wis") acOpts.push({ ac: 10 + dex + M.wis, how: "Защита без доспехов: 10 + ЛОВ + МДР (без щита)", shield: false });
+  if (sub && /draconic/.test(sub.id)) acOpts.push({ ac: 10 + dex + M.cha + (hasShield ? 2 : 0), how: "Драконья стойкость: 10 + ЛОВ + ХАР" + sh, shield: hasShield });
+  if (sub && sub.id === "dance") acOpts.push({ ac: 10 + dex + M.cha, how: "Ослепительная работа ног: 10 + ЛОВ + ХАР (без доспехов и щита)", shield: false });
   armors.forEach(e => {
     const trained = at.has(e.group.replace("_armor", ""));
-    const base = e.ac + Math.min(dex, e.dexMax == null ? 99 : e.dexMax) + (hasShield ? 2 : 0) + (defense ? 1 : 0);
-    acOpts.push({ ac: base, how: e.name + (e.dexMax ? " + ЛОВ" + (e.dexMax < 10 ? " (макс. " + e.dexMax + ")" : "") : "") + (hasShield ? " + щит" : "") + (defense ? " + Оборона" : ""), armor: e, trained, untrained: !trained });
+    const dx = e.dexMax === 0 ? 0 : Math.min(dex, e.dexMax == null ? 99 : e.dexMax);   // тяжёлый доспех не учитывает Ловкость вовсе (и штраф тоже)
+    const base = e.ac + dx + (hasShield ? 2 : 0) + (defense ? 1 : 0);
+    acOpts.push({ ac: base, how: e.name + " " + e.ac + (e.dexMax !== 0 ? " + ЛОВ" + (e.dexMax != null && e.dexMax < 10 ? " (макс. " + e.dexMax + ")" : "") : "") + sh + (defense ? " + Оборона (+1)" : ""), armor: e, trained, untrained: !trained, shield: hasShield });
   });
   const valid = acOpts.filter(o => !o.untrained);
   valid.sort((a, b) => b.ac - a.ac);
   d.acBest = valid[0]; d.ac = valid[0].ac; d.acOpts = acOpts;
-  if (sp && sp.id === "warforged") { d.ac += 1; d.acBest = { ...d.acBest, how: d.acBest.how + " + Встроенная защита" }; }
-  d.wearingHeavy = d.acBest.armor && d.acBest.armor.group === "heavy_armor";
-  // speed
+  if (sp && sp.id === "warforged") { d.ac += 1; d.acBest = { ...d.acBest, how: d.acBest.how + " + Встроенная защита (+1)" }; }
+  d.wearingHeavy = !!(d.acBest.armor && d.acBest.armor.group === "heavy_armor");
+  d.acNotes = []; if (shieldItem && !at.has("shield")) d.acNotes.push("щит не учтён: нет тренированности");
+  // скорость
   let speed = speciesSpeed(sp, ch.sp.variant); const spNotes = [];
+  const noArmor = !d.acBest.armor;
   if (ch.classId === "barbarian" && L >= 5 && !d.wearingHeavy) { speed += 10; spNotes.push("Быстрое передвижение +10"); }
-  if (ch.classId === "monk" && L >= 2 && !d.acBest.armor) { const v = tableNum(c, L, "Движение без доспехов"); if (v) { speed += v; spNotes.push("Движение без доспехов +" + v); } }
+  if (ch.classId === "monk" && L >= 2 && noArmor && !d.acBest.shield && !hasShield) { const v = tableNum(c, L, "Движение без доспехов"); if (v) { speed += v; spNotes.push("Движение без доспехов +" + v); } }
+  rules.forEach(r => { if (r.speed && !(r.noHeavy && d.wearingHeavy)) { speed += r.speed; spNotes.push(r.name + " +" + r.speed); } });
   if (hasFeatEn(ch, "Speedy")) { speed += 10; spNotes.push("Быстрый +10"); }
   if (hasFeatEn(ch, "Boon of Speed")) { speed += 30; spNotes.push("Дар скорости +30"); }
   if (d.acBest.armor && d.acBest.armor.strReq && S.str != null && S.str < d.acBest.armor.strReq) { speed -= 10; spNotes.push("доспех требует Силы " + d.acBest.armor.strReq + ": −10"); }
   d.speed = speed; d.speedNotes = spNotes;
   d.size = ch.sp.size || (sp ? sp.sizes[0] : "M");
+  // чувства
   d.darkvision = speciesDarkvision(sp, ch.sp.variant);
-  d.init = M.dex + (hasFeatEn(ch, "Alert") ? pb : 0);
-  // tools & languages
+  rules.forEach(r => { if (r.darkvision) d.darkvision = d.darkvision ? d.darkvision + r.darkvision : r.darkvision; });
+  d.senses = d.darkvision ? ["Тёмное зрение " + d.darkvision + " фт."] : [];
+  // инициатива
+  const initParts = [P("Ловкость", M.dex, "характеристика")];
+  if (hasFeatEn(ch, "Alert")) initParts.push(P("Бдительный", pb, "черта"));
+  // «Мастер на все руки» (PHB 2024) — только к проверкам, использующим навык без владения; к Инициативе и «чистым» проверкам не добавляется
+  rules.forEach(r => { if (r.init) initParts.push(P(r.name + " (" + AB[r.init].short + ")", M[r.init], "подкласс")); });
+  d.init = initParts.reduce((s, p) => s + p.v, 0); d.initParts = initParts;
+  // защиты и ситуативные бонусы
+  d.resist = []; d.condImm = []; d.situational = rules.filter(r => r.situational).map(r => r.situational);
+  rules.forEach(r => { (r.resist || []).forEach(x => d.resist.push(x + " (" + r.name + ")")); (r.condImm || []).forEach(x => d.condImm.push(x + " (" + r.name + ")")); if (r.resistBy) { const v = (ch.subOpt || {})[r.resistBy.key]; if (v != null && r.resistBy.map[v]) d.resist.push(r.resistBy.map[v] + " (" + r.name + ")"); } });
+  d.spTraits.filter(t => t.active).forEach(t => { const txt = stripTags(t.html); const m = txt.match(/Сопротивлени\S*\s+(?:к\s+)?(?:урону\s+)?([^.]*)/i); if (!m) return; let types = dmgTypesIn(m[1].split(/\.\s/)[0]); if (!types.length && sp.id === "dragonborn" && ch.sp.ancestry) { const opt = (speciesChoiceSpecs(sp, ch.sp.variant).find(x => x.key === "ancestry") || { options: [] }).options.find(o => o.id === ch.sp.ancestry); if (opt) types = dmgTypesIn(opt.hint); } types.forEach(x => d.resist.push(x + " (" + t.name + ")")); });
+  d.resist = [...new Set(d.resist)];
+  // владения и языки
   d.tools = toolProfs(ch); d.languages = languagesOf(ch);
-  // spellcasting
+  // заклинания
   const ci = castInfo(ch); d.cast = ci;
   if (ci) { d.spellMod = M[ci.ab]; d.spellDC = 8 + pb + M[ci.ab]; d.spellAtk = pb + M[ci.ab]; }
   d.spellsKnown = collectSpells(ch, d);
-  // attacks
   d.attacks = attacks(ch, d);
-  // resources
+  // ресурсы класса
   d.resources = c ? resourceCols(c).map(n => ({ name: n, val: tableVal(c, L, n) })).filter(r => r.val && r.val !== "-" && r.val !== "—") : [];
   if (ch.classId === "paladin") d.resources.unshift({ name: "Возложение рук (запас)", val: 5 * L });
   if (ch.classId === "monk" && L >= 1) d.resources.unshift({ name: "Безоружный удар (Боевые искусства)", val: tableVal(c, L, "Боевые искусства") });
-  // features
+  // ресурсы, которых нет в таблице класса (числа — из текста умений)
+  if (ch.classId === "fighter" && L >= 2) d.resources.push({ name: "Всплеск действий", val: L >= 17 ? 2 : 1, rest: "Короткий или Долгий отдых" });
+  if (ch.classId === "fighter" && L >= 9) d.resources.push({ name: "Неукротимый", val: L >= 17 ? 3 : L >= 13 ? 2 : 1, rest: "Долгий отдых" });
+  if (ch.classId === "bard") d.resources.push({ name: "Бардовское вдохновение (использований)", val: Math.max(1, M.cha), rest: L >= 5 ? "Короткий или Долгий отдых" : "Долгий отдых" });
+  if (ch.classId === "wizard") d.resources.push({ name: "Магическое восстановление (сумма уровней ячеек)", val: Math.ceil(L / 2), rest: "1 раз в день, после Короткого отдыха" });
   d.features = featureList(ch, d);
   return d;
 }
+// для пояснений: «Скрытность +7 = Ловкость +3, Бонус владения +2, Экспертность +2»
+function partsText(parts) { return (parts || []).filter(p => p.v || p.t).map(p => p.t + " " + fmt(p.v)).join(", "); }
 
 function collectSpells(ch, d) {
   // returns [{id, spell, src, always, prepared, kind:'cantrip'|'spell', ab}]
@@ -482,9 +522,11 @@ function collectSpells(ch, d) {
     ch.spells.forEach(id => push(id, "Книга заклинаний", { ab: ci.ab, prepared: ch.prepared.includes(id), book: true }));
   } else ch.spells.forEach(id => push(id, c ? c.name : "Класс", { ab: ci && ci.ab, prepared: true }));
   // always prepared
-  if (ch.classId === "ranger") { const hm = DATA.spells.find(s => s.en === "Hunter's Mark"); if (hm) push(hm.id, "Избранный враг", { always: true, ab: "wis" }); }
-  if (ch.classId === "druid") { const sa = DATA.spells.find(s => s.en === "Speak with Animals"); if (sa) push(sa.id, "Друидический язык", { always: true, ab: "wis" }); }
-  if (d.sub && d.sub.alwaysSpells) d.sub.alwaysSpells.forEach(r => { if (ch.level >= r.level) r.ids.forEach(id => push(id, d.sub.name, { always: true, ab: ci && ci.ab })); });
+  if (c) featureAlwaysSpells(c.features, ch.level).forEach(r => push(r.id, r.from, { always: true, ab: (ci && ci.ab) || c.primary[0] }));
+  if (d.sub) {
+    subAlwaysRows(ch, d.sub).forEach(r => { if (ch.level >= r.level) r.ids.forEach(id => push(id, d.sub.name, { always: true, ab: ci && ci.ab })); });
+    featureAlwaysSpells(d.sub.features, ch.level).forEach(r => push(r.id, d.sub.name + ": " + r.from, { always: true, ab: ci && ci.ab }));
+  }
   // species
   if (d.sp) speciesSpells(d.sp, ch.sp.variant).forEach(r => { if (ch.level >= r.level) push(r.id, d.sp.name, { always: true, ab: ch.sp.spAbility || "cha", species: true }); });
   // feats (Magic Initiate etc.)
@@ -564,46 +606,7 @@ function featureList(ch, d) {
   return out;
 }
 
-// ---- validation: list of todo items per step
-// Всё, что ещё не выбрано. Каждый пункт: step — шаг, key — якорь блока на странице (data-need), text — что выбрать, n/max — счётчик.
-function todos(ch) {
-  const t = []; const c = IDX.cls[ch.classId]; const L = ch.level;
-  const add = (step, key, text, n, max) => t.push(max != null ? { step, key, text, n, max } : { step, key, text });
-  if (!c) add("class", "class", "Класс");
-  else if (L >= c.subLevel && !ch.subclassId) add("class", "subclass", "Подкласс");
-  const bg = IDX.bg[ch.bgId];
-  if (!bg) add("background", "bg", "Предыстория");
-  else if (bg.featCat && !ch.bgFeat) add("background", "bgFeat", "Черта предыстории");
-  const sp = IDX.sp[ch.speciesId];
-  if (!sp) add("species", "species", "Вид");
-  else speciesChoiceSpecs(sp, ch.sp.variant).forEach(s => { if (!ch.sp[s.key]) add("species", "sp:" + s.key, speciesSpecText(s)); });
-  const nl = ch.languages.filter(Boolean).length; if (nl < 2) add("species", "languages", "Языки", nl, 2);
-  const b = baseScores(ch); const nb = Object.values(b).filter(v => v != null).length;
-  if (nb < 6) add("abilities", "scores", "Значения характеристик", nb, 6);
-  if (ch.abilityMethod === "pointbuy" && pointsSpent(ch.pointBuy) > 27) add("abilities", "scores", "Потрачено больше 27 очков");
-  if (bg && ch.bgMode === "21" && (!ch.bgPlus2 || !ch.bgPlus1)) add("abilities", "bgBonus", "Бонусы предыстории +2/+1");
-  if (c) {
-    const n = c.skills.n; if (ch.classSkills.length < n) add("features", "classSkills", "Навыки класса", ch.classSkills.length, n);
-    choiceSpecs(ch).forEach(s => {
-      if (s.count && (s.value || []).length < s.count) add(s.step || "features", s.key, s.label, (s.value || []).length, s.count);
-      if (s.single && !s.value) add(s.step || "features", s.key, s.label);
-    });
-    charFeats(ch).forEach(fe => featChoiceReqs(ch, fe).forEach(r => { if (!r.done) add("features", r.key, r.text, r.n, r.max); }));
-    const ci = castInfo(ch);
-    if (ci) {
-      if (ch.cantrips.length < ci.cantrips) add("spells", "cantrips", "Заговоры", ch.cantrips.length, ci.cantrips);
-      if (ci.spellbook) {
-        if (ch.spells.length < ci.bookSize) add("spells", "spellbook", "Заклинания в книге", ch.spells.length, ci.bookSize);
-        const need = Math.min(ci.prepared, ch.spells.length || ci.prepared);
-        if (ch.prepared.length < need) add("spells", "prepared", "Подготовленные заклинания", ch.prepared.length, ci.prepared);
-      } else if (ch.spells.length < ci.prepared) add("spells", "spells", "Подготовленные заклинания", ch.spells.length, ci.prepared);
-    }
-    if (!ch.equipClass) add("equipment", "equipClass", "Снаряжение класса");
-  }
-  if (bg && !ch.equipBg) add("equipment", "equipBg", "Снаряжение предыстории");
-  if (!ch.name) add("details", "name", "Имя персонажа");
-  return t;
-}
+// ---- валидация: validate()/todos() — в rules.js
 function speciesSpecText(s) {
   if (s.type === "variant") return s.label === "Наследие исчадий" ? s.label : "Разновидность";
   if (s.type === "size") return "Размер";
@@ -620,7 +623,7 @@ function featChoiceReqs(ch, fe) {
   const f = fe.feat; const fc = (fe.level ? ((ch.asi[fe.level] || {}).ch) : ch.featCh[fe.key]) || {};
   const en = (f.en || "").toLowerCase(); const out = []; const k = "feat:" + fe.key + ":"; const nm = f.name;
   const one = (sub, text, done) => out.push({ key: k + sub, text: nm + ": " + text, done: !!done });
-  const many = (sub, text, arr, max) => out.push({ key: k + sub, text: nm + ": " + text, done: (arr || []).length >= max, n: (arr || []).length, max });
+  const many = (sub, text, arr, max) => out.push({ key: k + sub, text: nm + ": " + text, done: (arr || []).length === max, over: (arr || []).length > max, n: (arr || []).length, max });
   if (f.asi) one("ab", "+1 к характеристике", fc.ab);
   if (en === "magic initiate") {
     const mi = featMiList(fe, fc);
