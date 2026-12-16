@@ -60,8 +60,10 @@ function activeRules(ch) {
 }
 function subChoiceSpecs(ch) {
   const c = IDX.cls[ch.classId]; if (!c) return [];
-  return activeRules(ch).filter(r => r.choice).map(r => {
+  const specs = activeRules(ch).filter(r => r.choice).map(r => {
     const s = { ...r.choice };
+    if (typeof s.options === "function") s.options = s.options(ch);
+    if (s.type === "creature") { s.options = wildShapeOptions(ch).map(b => b.id); s.optName = v => (creatureById(v) || {}).name || String(v); s.optSub = v => { const b = creatureById(v); return b ? "ПО " + CR_TXT(b.crNum) + (b.speed && b.speed.fly ? ", полёт" : "") + (b.speed && b.speed.swim ? ", плавание" : "") : ""; }; }
     if (s.type === "skill") s.options = s.from === "any" ? SKILL_IDS : s.from === "class" ? (c.skills.from === "any" ? SKILL_IDS : c.skills.from) : s.from;
     if (s.type === "tool") s.options = toolOptions(s.from);
     if (s.type === "spell") { s.options = spellChoiceOptions(ch, s.spellFilter); s.order = 7.5; s.optName = v => (IDX.spell[v] || {}).name || String(v); s.optSub = v => { const sp = IDX.spell[v]; return sp ? sp.level + "-й ур." : ""; }; }
@@ -76,6 +78,9 @@ function subChoiceSpecs(ch) {
     if (s.type === "tool") s.optName = v => v;
     return s;
   });
+  // фамильяр — необязательный выбор формы, если персонаж может его призвать
+  if (typeof familiarAccess === "function" && familiarAccess(ch)) specs.push({ key: "familiar", type: "single", optional: true, label: "Фамильяр: форма (необязательно)", options: familiarOptions(ch).map(f => ({ id: f.id, name: f.name, hint: "ПО " + CR_TXT(f.crNum) })) });
+  return specs;
 }
 function subChoiceLabel(key) { for (const rs of Object.values(SUB_RULES)) for (const r of rs) if (r.choice && r.choice.key === key) return r.choice.label; return "Выбор подкласса"; }
 // ---------- таинственные воззвания: требования (уровень, другое воззвание, заговор с уроном) и повторяемость
@@ -179,7 +184,7 @@ function choiceLimits(ch) {
   const specs = subChoiceSpecs(ch); const known = new Set(specs.map(s => s.key));
   specs.forEach(s => {
     if (s.type === "single") return; // одиночный — проверяется в validate
-    add({ path: "subOpt." + s.key, max: s.n, step: "features", key: "sub:" + s.key, label: s.label, order: s.order, ok: v => s.options.some(o => String(o) === String(v)), exists: s.type === "spell" ? (v => !!IDX.spell[v]) : s.type === "feat" ? (v => !!IDX.feat[v]) : s.type === "skill" ? (v => !!SKILLS[v]) : undefined });
+    add({ path: "subOpt." + s.key, max: s.n, step: "features", key: "sub:" + s.key, label: s.label, order: s.order, ok: v => s.options.some(o => String(o) === String(v)), exists: s.type === "creature" ? (v => !!creatureById(v)) : s.type === "spell" ? (v => !!IDX.spell[v]) : s.type === "feat" ? (v => !!IDX.feat[v]) : s.type === "skill" ? (v => !!SKILLS[v]) : undefined });
   });
   Object.keys(ch.subOpt || {}).forEach(k => { if (!known.has(k) && Array.isArray(ch.subOpt[k])) add({ path: "subOpt." + k, max: 0, step: "features", key: "sub:" + k, label: subChoiceLabel(k), ok: () => false }); });
   return out;
@@ -342,7 +347,7 @@ function validate(ch) {
       else if (ch.style !== (m.style.alt || {}).id && !(IDX.feat[ch.style] && IDX.feat[ch.style].cat === "fighting")) push("error", { kind: "bad", step: "features", key: "style", title: "Боевой стиль", reason: "Это не черта боевого стиля", cur: (IDX.feat[ch.style] || {}).name || ch.style });
     }
     { const sm = ((ch.subOpt || {}).spellMastery || []).map(id => (IDX.spell[id] || {}).level).sort().join(","); if (ch.classId === "wizard" && L >= 18 && ((ch.subOpt || {}).spellMastery || []).length === 2 && sm !== "1,2") push("error", { kind: "bad", step: "features", key: "sub:spellMastery", title: "Мастерство заклинателя", reason: "Нужно одно заклинание 1-го уровня и одно 2-го уровня", cur: sm, allowed: "1,2", fix: "trim" }); }
-    subChoiceSpecs(ch).filter(s => s.type === "single").forEach(s => { const v = subOpt(ch)[s.key]; if (v == null || !s.options.some(o => o.id === String(v))) missing("features", "sub:" + s.key, s.label); });
+    subChoiceSpecs(ch).filter(s => s.type === "single" && !s.optional).forEach(s => { const v = subOpt(ch)[s.key]; if (v == null || !s.options.some(o => o.id === String(v))) missing("features", "sub:" + s.key, s.label); });
     // повышения характеристик и черты
     [...c.asiLevels, c.epicLevel].filter(l => l <= L).forEach(l => {
       const a = ch.asi[l]; const label = (l === c.epicLevel ? "Эпический дар" : "Увеличение характеристик") + " (" + l + " ур.)";

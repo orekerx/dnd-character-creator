@@ -29,10 +29,10 @@ function sheetNeedHtml(td) {
 // варианты экспорта PDF / печати
 const EXPORT_MODES = [
   { id: "compact", name: "Компактный (1 лист + магия)", parts: ["main", "spells"] },
-  { id: "full", name: "Полный лист", parts: ["main", "features", "spells", "gear"] },
-  { id: "cards", name: "Лист + карточки умений и заклинаний", parts: ["main", "features", "spells", "gear", "cards"] },
-  { id: "guide", name: "Лист + памятка новичка + карточки", parts: ["main", "features", "spells", "gear", "guide", "cards"] },
-  { id: "eco", name: "Экономичный ч/б (лист + карточки)", parts: ["main", "features", "spells", "gear", "cards"], eco: true },
+  { id: "full", name: "Полный лист", parts: ["main", "features", "spells", "creatures", "gear"] },
+  { id: "cards", name: "Лист + карточки умений и заклинаний", parts: ["main", "features", "spells", "creatures", "gear", "cards"] },
+  { id: "guide", name: "Лист + памятка новичка + карточки", parts: ["main", "features", "spells", "creatures", "gear", "guide", "cards"] },
+  { id: "eco", name: "Экономичный ч/б (лист + карточки)", parts: ["main", "features", "spells", "creatures", "gear", "cards"], eco: true },
 ];
 const exportMode = () => EXPORT_MODES.find(m => m.id === (UI.exportMode || "cards")) || EXPORT_MODES[2];
 function parseWeight(w) { const m = String(w || "").replace(",", ".").match(/([\d.]+)\s*фнт/); return m ? +m[1] : 0; }
@@ -74,7 +74,7 @@ function sheetHtml(d) {
     <div class="stat-box big"><div class="l">Хиты (макс.)</div><div class="v">${d.hp || "—"}</div><div class="n">${d.hpParts ? esc(d.hpParts.slice(1).join(", ")) : ""}</div></div>
     <div class="stat-box"><div class="l">Кости хитов</div><div class="v">${d.hitDice || "—"}</div><div class="n">потрачено: ____</div></div>
     <div class="stat-box"><div class="l">Инициатива</div><div class="v">${fmt(d.init)}</div></div>
-    <div class="stat-box"><div class="l">Скорость</div><div class="v">${d.speed}</div><div class="n">футов${d.speedNotes.length ? "; " + esc(d.speedNotes.join(", ")) : ""}</div></div>
+    <div class="stat-box"><div class="l">Скорость</div><div class="v">${d.speed}</div><div class="n">футов${Object.keys(d.speeds || {}).length ? "; " + Object.entries(d.speeds).map(([k, v]) => SPEED_NAMES[k] + " " + v).join(", ") : ""}${d.speedNotes.length ? "; " + esc(d.speedNotes.join(", ")) : ""}</div></div>
     <div class="stat-box"><div class="l">Бонус владения</div><div class="v">${fmt(d.pb)}</div></div>
     <div class="stat-box"><div class="l">Пасс. восприятие</div><div class="v">${d.passive}</div></div>
     <div class="stat-box"><div class="l">Героич. вдохновение</div><div class="v"><span class="inspo"></span></div></div>
@@ -100,7 +100,7 @@ function sheetHtml(d) {
   const at = [...d.armorTraining].map(x => ARMOR_NAMES[x]);
   const wpn = [...d.weaponProf].map(x => WEAPON_NAMES[x]);
   const masteries = (ch.masteries || []).map(id => IDX.eq[id]).filter(Boolean).map(e => `${e.name} (${e.mastery})`);
-  const defs = [["Сопротивления", d.resist], ["Иммунитеты к состояниям", d.condImm], ["Чувства", d.senses], ["Ситуативно", d.situational]].filter(x => x[1] && x[1].length);
+  const defs = [["Сопротивления", d.resist], ["Сопротивления при условии", (d.condResist || []).map(x => x.type + " — " + x.cond + " (" + x.src + ")")], ["Иммунитеты", d.condImm], ["Чувства", d.senses], ["Сл умений", (d.classDCs || []).map(x => x.name + " " + x.dc)], ["Ситуативно", d.situational]].filter(x => x[1] && x[1].length);
   const prof = `<div class="sh-box sh-prof"><h4>Владения, языки и защиты</h4><table class="sh-table">
     <tr><td style="width:150px"><b>Доспехи</b></td><td>${at.join(", ") || "нет"}</td></tr>
     <tr><td><b>Оружие</b></td><td>${wpn.join(", ") || "—"}</td></tr>
@@ -118,7 +118,7 @@ function sheetHtml(d) {
     ...(ch.maneuvers || []).map(n => ({ n, list: DATA.special["fighter/maneuvers"], t: "Приём" })),
   ].map(o => { const it = (o.list || []).find(x => x.name === o.n); return it ? `<details class="sh-feat"><summary>${esc(it.name)}<span class="s">${o.t}</span></summary><div class="rich">${it.req ? `<p><i>${esc(it.req)}</i></p>` : ""}${it.html}</div></details>` : ""; }).join("");
   const order = c && c.meta.order && c.meta.order.options.find(o => o.id === ch.order);
-  const subLine = subChoiceSpecs(ch).map(s => { const v = (ch.subOpt || {})[s.key]; if (v == null) return ""; const txt = s.type === "single" ? (s.options.find(o => o.id === String(v)) || {}).name : (v || []).map(x => (SKILLS[x] || {}).name || x).join(", "); return `<div class="sh-feat"><b>${esc(s.label)}:</b> ${esc(txt || "—")}</div>`; }).join("");
+  const subLine = subChoiceSpecs(ch).map(s => { const v = (ch.subOpt || {})[s.key]; if (v == null || (Array.isArray(v) && !v.length)) return ""; const txt = s.type === "single" ? (s.options.find(o => o.id === String(v)) || {}).name : (v || []).map(x => s.optName ? s.optName(x) : (SKILLS[x] || {}).name || x).join(", "); return `<div class="sh-feat"><b>${esc(s.label)}:</b> ${esc(txt || "—")}</div>`; }).join("");
   // снаряжение
   const inv = d.inv; let wt = 0; inv.items.forEach(i => { const e = i.id && IDX.eq[i.id]; wt += (e ? parseWeight(e.weight) : 0) * (i.qty || 1); });
   const cap = (d.S.str || 0) * 15 * (d.size === "L" ? 2 : 1);
@@ -130,7 +130,7 @@ function sheetHtml(d) {
   const looks = [["Пол", D.gender], ["Возраст", D.age], ["Рост", D.height], ["Вес", D.weight], ["Глаза", D.eyes], ["Волосы", D.hair], ["Кожа", D.skin], ["Вера", D.faith]].filter(x => x[1]);
   const answers = BACKSTORY_Q.map((q, i) => (D.answers || {})[i] ? `<p><b>${esc(q)}</b> ${esc(D.answers[i])}</p>` : "").join("");
   const pMain = `<div class="page" data-part="main">${head}${combat}<div class="sh-cols">${abs}<div>${atk}${res}${prof}</div></div></div>`;
-  const pFeat = `<div class="page" data-part="features"><h2 class="pg-t">Способности и особенности</h2><div class="sh-cols eq"><div>
+  const pFeat = `<div class="page" data-part="features"><h2 class="pg-t">Способности и особенности</h2>${abilitiesBox(d)}<div class="sh-cols eq"><div>
       <div class="sh-box"><h4>Умения класса${d.sub ? " и подкласса" : ""}</h4>${order ? `<div class="sh-feat"><b>${esc(c.meta.order.feature)}: ${esc(order.name)}</b> <span class="muted small">— ${esc(order.short)}</span></div>` : ""}${subLine}${featList || '<div class="muted small">—</div>'}${extraOpts}</div></div><div>
       <div class="sh-box"><h4>Особенности вида</h4>${speciesChoiceLine(ch, d)}${spTraits || '<div class="muted small">—</div>'}</div>
       <div class="sh-box"><h4>Черты</h4>${feats || '<div class="muted small">—</div>'}</div></div></div></div>`;
@@ -142,7 +142,7 @@ function sheetHtml(d) {
       <div class="sh-box"><h4>Заметки</h4><div class="sh-note">${esc(D.notes || "")}</div><div class="sh-lines">${'<div class="ln"></div>'.repeat(8)}</div></div>
     </div></div>
     <div class="foot">Создано в «Свитке героя» · правила D&amp;D 2024 · тексты: next.dnd.su</div></div>`;
-  return `<div class="sheet">${pMain}${pFeat}${spellPage(d)}${pGear}${guideHtml(d)}${cardsHtml(d)}</div>`;
+  return `<div class="sheet">${pMain}${pFeat}${spellPage(d)}${creaturesPage(d)}${pGear}${guideHtml(d)}${cardsHtml(d)}</div>`;
 }
 
 // ---------- карточки для PDF и печати: одинаковые карты 62×87 мм, по 9 на лист A4
@@ -264,4 +264,42 @@ function guideHtml(d) {
       ${box("Расходуемые ресурсы", d.resources.length ? `<ul class="g-list">${d.resources.map(r => `<li><b>${esc(r.name)}</b>: ${esc(r.val)}</li>`).join("")}${d.cast ? `<li><b>Ячейки заклинаний</b> — см. страницу «Магия»</li>` : ""}</ul>` : `<div class="muted small">—</div>`)}
       ${box("Отдых", `<div class="small"><b>Короткий отдых</b> (1 час): можно потратить Кости хитов (${esc(d.hitDice || "")}) на лечение${d.cast && d.cast.pact ? "; восстанавливаются ячейки Магии договора" : ""}${A.short.length ? "; восстанавливаются: " + esc([...new Set(A.short)].join(", ")) : ""}.</div><div class="small" style="margin-top:6px"><b>Долгий отдых</b> (8 часов): все хиты и все Кости хитов${d.cast ? ", все ячейки заклинаний" : ""}${A.long.length ? "; " + esc([...new Set(A.long)].join(", ")) : ""}; можно сменить подготовленные заклинания.</div>`)}
     </div></div></div>`;
+}
+
+// ---------- способности: как и когда применять (единое структурированное представление, src/abilities.js)
+const SPEED_NAMES = { walk: "ходьба", fly: "полёт", swim: "плавание", climb: "лазание", burrow: "копание" };
+function abilitiesBox(d) {
+  const rows = (d.abilities || []).filter(a => a.kind !== "passive" || a.uses != null || a.choice || /учтено/.test(a.fx) === false);
+  if (!rows.length) return "";
+  const cbx = n => n > 0 && n <= 12 ? ` <span class="cbxs">${'<span class="cbx"></span>'.repeat(n)}</span>` : "";
+  return `<div class="sh-box sh-abil"><h4>Способности: как применять</h4><table class="sh-table abil-t">
+    <tr><th>Способность</th><th>Чем / когда</th><th>Применения</th><th>Эффект</th></tr>
+    ${rows.map(a => `<tr><td><b>${esc(a.name)}</b> <span class="muted tiny">${a.lv} ур.${a.src === "подкласс" ? ", подкласс" : ""}</span></td>
+      <td class="small">${esc(a.act || "")}${a.cond ? `<div class="tiny muted">условие: ${esc(a.cond)}</div>` : ""}${a.dur ? `<div class="tiny muted">длится: ${esc(a.dur)}</div>` : ""}</td>
+      <td class="small">${a.uses != null ? `<b>${a.uses}</b>${a.uses <= 12 ? cbx(a.uses) : ""}<div class="tiny muted">${esc(a.usesF || "")}${a.rest ? "; восст.: " + esc(a.rest) : ""}</div>` : '<span class="muted">—</span>'}</td>
+      <td class="small">${esc(a.fx || "")}${a.scale ? `<div class="tiny muted">рост: ${esc(a.scale)}</div>` : ""}</td></tr>`).join("")}
+  </table></div>`;
+}
+// ---------- существа: отдельная страница с блоками статистики
+function creatureCard(x, d) {
+  const v = creatureView(x.c, d, x.extra); const c = x.c; const A = c.abilities || {};
+  const sp = c.speed ? Object.entries(c.speed).filter(([k, n]) => n && k !== "hover").map(([k, n]) => (k === "walk" ? "" : SPEED_NAMES[k] + " ") + n + " фт.").join(", ") : (c.speedText || "—");
+  const ab = ABILITIES.map(a => `<div class="cr-ab"><div class="l">${a.short}</div><div class="v">${A[a.id] ?? "—"}</div><div class="m">${A[a.id] != null ? fmt(mod(A[a.id])) : ""}</div></div>`).join("");
+  const list = (t, arr) => arr && arr.length ? `<div class="cr-sec"><div class="cr-h">${t}</div>${arr.map(a => `<p><b>${esc(a.name)}.</b> ${esc(a.text)}</p>`).join("")}</div>` : "";
+  const skills = c.skills ? Object.entries(c.skills).map(([k, n]) => k + " " + fmt(n)).join(", ") : "";
+  return `<div class="cr-card"><div class="cr-top"><div><div class="cr-role">${esc(x.role)}</div><div class="cr-name">${esc(c.name)}</div><div class="tiny muted">${esc(c.sizeTypeText || "")}</div></div>
+    <div class="cr-nums"><div><span class="l">КЗ</span><b>${v.ac ?? "—"}</b></div><div><span class="l">Хиты</span><b>${v.hp ?? "—"}</b></div><div><span class="l">ПО</span><b>${c.cr ?? "—"}</b></div></div></div>
+    ${v.acNote ? `<div class="tiny muted">КЗ: ${esc(v.acNote)}</div>` : ""}${v.hpNote ? `<div class="tiny muted">Хиты: ${esc(v.hpNote)}</div>` : c.hpFormula ? `<div class="tiny muted">Хиты: ${esc(c.hpFormula)}</div>` : ""}
+    <div class="small"><b>Скорость</b> ${esc(sp)}</div>
+    <div class="cr-abs">${ab}</div>
+    ${skills ? `<div class="small"><b>Навыки</b> ${esc(skills)}</div>` : ""}${c.resist ? `<div class="small"><b>Сопротивления</b> ${esc([].concat(c.resist).join(", "))}</div>` : ""}${c.immune ? `<div class="small"><b>Иммунитеты</b> ${esc([].concat(c.immune).join(", "))}</div>` : ""}
+    <div class="small"><b>Чувства</b> ${esc(c.senses || "—")}${c.languages ? ` · <b>Языки</b> ${esc(c.languages)}` : ""}</div>
+    ${v.atk.length ? `<div class="cr-sec"><div class="cr-h">Атаки с вашими числами</div>${v.atk.map(a => `<p><b>${esc(a.name)}:</b> ${a.hit != null ? "попадание " + fmt(a.hit) : ""}${a.dc != null ? " Сл " + a.dc : ""}${a.dmg ? ", урон " + esc(a.dmg) : ""}</p>`).join("")}</div>` : ""}
+    ${list("Особенности", c.traits)}${list("Действия", c.actions)}${list("Бонусные действия", c.bonus)}${list("Реакции", c.reactions)}
+    ${x.note ? `<div class="tiny muted" style="margin-top:4px">${esc(x.note)}</div>` : ""}
+    <div class="tiny muted">Источник: ${esc(c.sourceShort || c.source || "")}${(c.missing || []).length ? " · в источнике нет: " + esc(c.missing.join(", ")) : ""}</div></div>`;
+}
+function creaturesPage(d) {
+  const list = characterCreatures(d); if (!list.length) return "";
+  return `<div class="page" data-part="creatures"><h2 class="pg-t">Существа</h2><div class="cr-grid">${list.map(x => creatureCard(x, d)).join("")}</div></div>`;
 }

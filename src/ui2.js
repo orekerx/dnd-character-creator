@@ -19,7 +19,7 @@ function optionCards(path, items, single = true, max = 1) {
     const on = single ? String(val) === String(it.id) : (val || []).includes(it.id);
     return `<div class="card ${on ? "sel" : ""} ${it.dis && !on ? "dis" : ""}" data-act="${single ? "setv" : "multi"}" data-k="${esc(path)}" data-v="${esc(it.id)}" data-max="${max}" data-num="${typeof it.id === "number" ? 1 : ""}">
       <h4 style="font-size:1.1rem;padding-right:26px">${esc(it.name)} ${it.src ? srcBadge(it.src) : ""}</h4>${it.req ? `<div class="tiny" style="color:var(--gold2)">${esc(it.req)}</div>` : ""}
-      ${it.short ? `<p class="small">${esc(it.short)}</p>` : ""}${it.html ? `<details class="feat" style="margin:8px 0 0;background:transparent" onclick="event.stopPropagation()"><summary class="small">Подробнее</summary><div class="body rich small">${it.html}</div></details>` : ""}</div>`;
+      ${it.short ? `<p class="small">${esc(it.short)}</p>` : ""}${it.extra || ""}${it.html ? `<details class="feat" style="margin:8px 0 0;background:transparent" onclick="event.stopPropagation()"><summary class="small">Подробнее</summary><div class="body rich small">${it.html}</div></details>` : ""}</div>`;
   }).join("")}</div>`;
 }
 
@@ -37,10 +37,12 @@ function viewFeatures() {
   // выборы подкласса (навык Странника фей, местность Круга земли, «Изучающий войну»…)
   subChoiceSpecs(CH).forEach(s => {
     const path = "subOpt." + s.key; const key = "sub:" + s.key;
+    if (s.type === "single" && s.options.length > 8) { const cur = String((CH.subOpt || {})[s.key] ?? ""); out.push(reqBox(key, `<div class="section-t"><h3>${esc(s.label)}</h3>${s.optional ? "" : needTag(key)}</div><div class="chips">${s.options.map(o => `<span class="chip ${cur === String(o.id) ? "on" : ""}" data-act="setv" data-k="subOpt.${esc(s.key)}" data-v="${esc(o.id)}">${esc(o.name)}${o.hint ? ` <span class="sub">${esc(o.hint)}</span>` : ""}</span>`).join("")}</div>`)); return; }
     if (s.type === "single") { out.push(reqBox(key, `<div class="section-t"><h3>${esc(s.label)}</h3>${needTag(key)}</div>${optionCards(path, s.options.map(o => ({ id: o.id, name: o.name, short: o.hint })))}`)); return; }
     const val = (CH.subOpt || {})[s.key] || [];
     const pr = skillProfs({ ...CH, subOpt: { ...(CH.subOpt || {}), [s.key]: [] } }).prof;
-    const opts = s.type === "skill" ? s.options.map(k => ({ id: k, name: SKILLS[k].name, sub: AB[SKILLS[k].ab].short, dis: pr[k] })) : s.options.map(toolChip);
+    const opts = s.type === "skill" ? s.options.map(k => ({ id: k, name: SKILLS[k].name, sub: AB[SKILLS[k].ab].short, dis: pr[k] })) : s.type === "tool" ? s.options.map(toolChip) : s.options.map(v => ({ id: v, name: s.optName ? s.optName(v) : String(v), sub: s.optSub ? s.optSub(v) : "" }));
+    if (!opts.length) { out.push(reqBox(key, `<div class="section-t"><h3>${esc(s.label)}</h3>${counter(val.length, s.n)}</div><div class="hint gold">${icon("info")}<div>${s.type === "spell" ? "В книге заклинаний нет подходящих заклинаний — добавьте их на шаге «Заклинания»." : "Нет доступных вариантов."}</div></div>`)); return; }
     out.push(reqBox(key, `<div class="section-t"><h3>${esc(s.label)}</h3>${counter(val.length, s.n)}</div><div class="muted small" style="margin-bottom:8px">Умение подкласса «${esc((IDX.cls[CH.classId].subclasses.find(x => x.id === CH.subclassId) || {}).name || "")}».${s.type === "skill" ? " Навыки, которыми вы уже владеете, недоступны — второе владение ничего не даёт." : ""}</div>${multiChips(path, opts, s.n)}`));
   });
   // expertise
@@ -87,9 +89,11 @@ function viewFeatures() {
   // invocations
   if (m.invocations) {
     const n = tableNum(c, L, m.invocations.col);
-    const list = (DATA.special["warlock/invocations"] || []).filter(i => (i.level || 0) <= L);
-    out.push(reqBox("invocations", `<div class="section-t"><h3>Таинственные воззвания</h3>${counter(CH.invocations.length, n)}</div><div class="muted small" style="margin-bottom:8px">Показаны воззвания, доступные на ${L}-м уровне. Проверьте прочие требования в описании.</div>
-      ${optionCards("invocations", list.map(i => ({ id: i.name, name: i.name, req: i.req.replace(/^Требования:\s*/, "Треб.: "), html: i.html })), false, n)}`));
+    const list = (DATA.special["warlock/invocations"] || []).filter(i => (i.level || 0) <= L && srcList(CH).includes(i.source));
+    const why = i => { const q = invocationReq(i); if (q.inv && !CH.invocations.includes(q.inv)) return "сначала нужно воззвание «" + q.inv + "»"; if (q.cantrip && !warlockDmgCantrips(CH, q.attack).length) return "нужен известный заговор Колдуна, наносящий урон" + (q.attack ? " броском атаки" : ""); return ""; };
+    const cnt = nm => CH.invocations.filter(x => x === nm).length;
+    out.push(reqBox("invocations", `<div class="section-t"><h3>Таинственные воззвания</h3>${counter(CH.invocations.length, n)}</div><div class="muted small" style="margin-bottom:8px">Показаны воззвания, доступные на ${L}-м уровне. Требования проверяются: недоступные отмечены причиной. Повторяемые воззвания (Мучительный взрыв, Мистическое копьё, Отталкивающий заряд, Уроки древних) можно взять несколько раз — кнопкой «ещё раз».</div>
+      ${optionCards("invocations", list.map(i => { const w = why(i); const c = cnt(i.name); const cap = invocationCap(CH, i.name); return { id: i.name, name: i.name + (c > 1 ? " ×" + c : ""), req: i.req.replace(/^Требования:\s*/, "Треб.: ") + (w ? " — " + w : ""), dis: !!w, html: i.html, extra: c >= 1 && cap > c && CH.invocations.length < n ? `<button class="btn small" style="margin-top:8px" data-act="invAgain" data-v="${esc(i.name)}">Взять ещё раз</button>` : "" }; }), false, n)}`));
   }
   if (m.metamagic) {
     let n = 0; for (const l in m.metamagic) if (L >= +l) n += m.metamagic[l];

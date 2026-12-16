@@ -60,6 +60,7 @@ const ACTIONS = {
   clearAb: () => update(ch => { ch.base = { str: null, dex: null, con: null, int: null, wis: null, cha: null }; ch.pointBuy = { str: 8, dex: 8, con: 8, int: 8, wis: 8, cha: 8 }; }),
   bgMode: el => update(ch => { ch.bgMode = el.dataset.v; }),
   bgPlus: el => update(ch => { const v = el.dataset.v; if (el.dataset.k === "2") { ch.bgPlus2 = ch.bgPlus2 === v ? null : v; if (ch.bgPlus1 === ch.bgPlus2) ch.bgPlus1 = null; } else ch.bgPlus1 = ch.bgPlus1 === v ? null : v; }),
+  invAgain: el => update(ch => { const v = el.dataset.v; const c = IDX.cls[ch.classId]; const n = tableNum(c, ch.level, c.meta.invocations.col); if (ch.invocations.length < n && ch.invocations.filter(x => x === v).length < invocationCap(ch, v)) ch.invocations.push(v); }),
   multi: el => update(ch => {
     const path = el.dataset.k; const max = +el.dataset.max || 99; let v = el.dataset.v; if (el.dataset.num) v = +v;
     let arr = (getPath(ch, path) || []).slice(); const i = arr.indexOf(v);

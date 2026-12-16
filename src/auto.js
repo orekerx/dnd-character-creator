@@ -120,7 +120,8 @@ function autoFeatures(ch, onlyMastery = false) {
     // выборы подкласса
     subChoiceSpecs(ch).forEach(spec => {
       const so = subOpt(ch);
-      if (spec.type === "single") { if (so[spec.key] == null) so[spec.key] = pick(spec.options).id; return; }
+      if (spec.type === "single") { if (so[spec.key] == null && !spec.optional && spec.options.length) so[spec.key] = pick(spec.options).id; return; }
+      if (spec.type === "creature") { const rec = ["Волк", "Ездовая лошадь", "Крыса", "Паук"].map(n => ((CR().beasts || []).find(b => b.name === n) || {}).id).filter(Boolean); so[spec.key] = fillMulti(so[spec.key], spec.n, spec.options, rec); return; }
       if (spec.key === "spellMastery") { // одно заклинание 1-го и одно 2-го уровня
         const cur = (so.spellMastery || []).filter(id => spec.options.includes(id)); const lv = id => (IDX.spell[id] || {}).level;
         [1, 2].forEach(l => { if (!cur.some(id => lv(id) === l)) { const o = spec.options.filter(id => lv(id) === l); if (o.length) cur.push(pick(o)); } });

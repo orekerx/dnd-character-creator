@@ -35,7 +35,7 @@ function parseList(h){
   const j=h.indexOf("</script>",i);return JSON.parse(h.slice(i+14,j).trim().replace(/;\s*$/,""));
 }
 // filter codes taken from the page's own filter widgets
-const CH_CODES={"9":"0","10":"0","11":"1/8","12":"1/4","13":"1/2","14":"1"};
+const CH_CODES={"9":"0","10":"0","11":"1/8","12":"1/4","13":"1/2","14":"1","15":"2","16":"3","17":"4","18":"5","19":"6"}; // CR 2–6: Circle of the Moon only
 const SRC={"301":"Player's Handbook 2024","302":"Dungeon Master's Guide 2024","303":"Monster Manual 2024","305":"Forgotten Realms: Adventures in Faerun","306":"Eberron: Forge of the Artificer","307":"Netheril's Fall","308":"Astarion's Book of Hungers","309":"Lorwyn: First Light","313":"Ravenloft: The Horrors Within","315":"Arcana Unleashed","317":"Arcana Unleashed: Deadfall","318":"World of Warcraft"};
 const SRC_SHORT={"Player's Handbook 2024":"PH24","Dungeon Master's Guide 2024":"DMG24","Monster Manual 2024":"MM24","Eberron: Forge of the Artificer":"EFA","Ravenloft: The Horrors Within":"RTW","Arcana Unleashed":"AU","Forgotten Realms: Heroes of Faerûn":"FRHoF","Astarion's Book of Hungers":"ABH","Lorwyn: First Light":"LFL"};
 const EXCLUDED_SOURCES=new Set(["318"]); // World of Warcraft — excluded project-wide
@@ -160,7 +160,7 @@ function parseCreature(h,url){
     traits:out.traits,actions:out.actions,bonus:out.bonus,reactions:out.reactions};
   if(extraSections.length)o.extraSections=extraSections;
   if(Object.keys(extraParams).length)o.extraParams=extraParams;
-  if(intro.length)o.introLines=intro.map(l=>text(l.raw));
+  {const il=intro.map(l=>text(l.raw)).filter(Boolean);if(il.length)o.introLines=il}
   o.html=html;
   // record missing values (never filled in)
   for(const k of ["size","type","ac","hp","cr","senses","languages"])if(o[k]==null&&!miss.includes(k))miss.push(k);
@@ -261,7 +261,7 @@ async function main(){
   }
   // 1. Wild Shape beasts
   const beasts=[];
-  for(const c of beastCards){const o=await load(c.link);if(o){o.wildShape={maxCr:o.crNum,fly:!o.noFly};beasts.push(o)}}
+  for(const c of beastCards){const o=await load(c.link);if(o){o.wildShape={maxCr:o.crNum,fly:o.speed.fly!=null};if(o.crNum>1)o.wildShape.moonOnly=true;beasts.push(o)}}
   // read app_data for links (familiar forms, pact of chain, steed, companions, artificer)
   const A=JSON.parse(fs.readFileSync(path.join(__dirname,"../data/app_data.json"),"utf8"));
   const links=h=>[...new Set(((h||"").match(/\/bestiary\/\d+-[a-z\-]+/g)||[]))];
@@ -284,7 +284,7 @@ async function main(){
   for(const o of [...companions,...steeds,...other])attachFormulas(o,errors);
   const beastIds=new Set(beasts.map(b=>b.id));
   const res={generated:new Date().toISOString(),source:BASE,
-    notes:{beasts:"Звери ПО 0–1 из бестиария next.dnd.su (Monster Manual 2024 / PHB 2024). wildShape.fly=false — нет скорости полёта.",
+    notes:{beasts:"Звери ПО 0–6 из бестиария next.dnd.su (книги 2024). ПО 2–6 — только Круг луны (wildShape.moonOnly=true). wildShape.fly=false — нет скорости полёта.",
       familiars:"Формы фамильяра из текста «Обретение фамильяра» (via find-familiar) и «Договор цепи» (via pact-of-chain). По тексту заклинания допускается также любой Зверь с ПО 0 — см. familiarAlsoAny.",
       missing:"Поля, отсутствующие на странице, = null и перечислены в missing; значения не додумываются."},
     familiarAlsoAny:{spell:"Find Familiar",type:"Зверь",cr:"0",ids:beasts.filter(b=>b.cr=="0").map(b=>b.id)},

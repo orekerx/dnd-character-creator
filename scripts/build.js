@@ -3,7 +3,7 @@ const R=p=>fs.readFileSync(path.join(__dirname,"..",p),"utf8");
 const data=R("data/app_data.json");
 const gz=zlib.gzipSync(Buffer.from(data,"utf8"),{level:9});
 const b64=gz.toString("base64").replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-const js=["meta","engine","rules","species_rules","abilities","ui","ui2","sheet","pdf","auto","main"].map(f=>`// ---- ${f}.js\n`+R("src/"+f+".js")).join("\n");
+const js=["meta","engine","rules","species_rules","abilities","creatures","ui","ui2","sheet","pdf","auto","main"].map(f=>`// ---- ${f}.js\n`+R("src/"+f+".js")).join("\n");
 // html2canvas (MIT) — для кнопки «Скачать PDF», хранится сжатой и распаковывается только по нажатию
 const h2c=zlib.gzipSync(Buffer.from(R("vendor/html2canvas.min.js"),"utf8"),{level:9}).toString("base64").replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 let html=R("src/index.html");
