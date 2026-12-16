@@ -366,7 +366,7 @@ function speciesDetail(s) {
     else if (sp.type === "tool") inner = toolSelect("sp.tool", CH.sp.tool, ALL_TOOLS);
     else if (sp.type === "list") inner = chipsHtml(sp.options.map(o => ({ id: o.id, name: o.name, sub: o.hint })), CH.sp[sp.key], "spSet", sp.key);
     else if (sp.type === "originFeat") { const opts = DATA.feats.filter(f => f.cat === "origin" && srcOn(f.source)); inner = `<select class="inp" data-bind="sp.originFeat"><option value="">— выберите черту —</option>${opts.map(f => `<option value="${f.id}" ${+CH.sp.originFeat === f.id ? "selected" : ""}>${esc(f.name)}${f.en === "Skilled" ? " (рекомендуется)" : ""}</option>`).join("")}</select>${CH.sp.originFeat && IDX.feat[CH.sp.originFeat] ? `<div class="muted small" style="margin-top:6px">Детали черты настраиваются на шаге «Умения и черты».</div>` : ""}`; }
-    return `<div ${reqAttr("sp:" + sp.key)} style="margin:12px 0"><label class="f">${esc(sp.label)} ${needTag("sp:" + sp.key)}</label>${inner}</div>`;
+    return `<div ${reqAttr("sp:" + sp.key)} style="margin:12px 0"><label class="f">${esc(sp.label)} ${sp.oneOf ? '<span class="small muted">— только одно: навык или инструмент</span> ' : ""}${needTag("sp:" + sp.key)}</label>${inner}</div>`;
   }).join("");
   return `<div class="detail">
     <h2>${s.name} <span class="muted small" style="font-family:var(--ff)">${s.en}</span> ${srcBadge(s.source)}</h2>

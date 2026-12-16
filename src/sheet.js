@@ -10,13 +10,23 @@ function viewSheet() {
       <button class="btn" data-act="sharelink">${icon("link")} Ссылка на персонажа</button>
       <button class="btn ghost" data-act="go" data-step="class">${icon("feather")} Редактировать</button>
       <button class="btn ghost" data-act="dup">Копия</button>
-      ${td.length ? `<span class="small draft-badge" title="Есть ошибки — лист будет помечен как черновик">Черновик</span>` : `<span class="small" style="margin-left:auto;display:inline-flex;align-items:center;gap:5px;color:var(--jade)">${icon("check")} Персонаж готов</span>`}
+      ${td.length ? `<span class="small draft-badge" title="Есть ошибки — лист будет помечен как черновик">Черновик</span>` : `<span class="small" style="margin-left:auto;display:inline-flex;align-items:center;gap:5px;color:var(--jade)">${icon("check")} Персонаж заполнен корректно</span>`}
     </div>
     ${td.length ? sheetNeedHtml(td) : ""}
     ${warns.length || infos.length ? `<details class="sheet-warn no-print" ${warns.length ? "open" : ""}><summary>${icon("info")} ${warns.length ? "Предупреждения: " + warns.length : ""}${warns.length && infos.length ? " · " : ""}${infos.length ? "Пояснения: " + infos.length : ""}</summary>${[...warns, ...infos].map(i => `<div class="sw-i ${i.sev}"><b>${esc(i.title)}</b>${i.reason ? " — " + esc(i.reason) : ""}${i.cur != null && i.cur !== "" ? ` <span class="muted">(сейчас: ${esc(i.cur)}${i.allowed != null ? ", нужно: " + esc(i.allowed) : ""})</span>` : ""}${i.key && i.step !== "sheet" ? ` <a class="need-link sm" data-act="need" data-step="${i.step}" data-k="${esc(i.key)}">перейти</a>` : ""}</div>`).join("")}</details>` : ""}
+    ${autoStatusHtml(d)}
     ${explainHtml(d)}
     ${sheetHtml(d)}
   </div>`;
+}
+// второй показатель: насколько механики персонажа автоматизированы (не путать с корректностью заполнения)
+function autoStatusHtml(d) {
+  const a = automationStatus(d); if (!a) return "";
+  const head = a.full ? "Все механики персонажа автоматизированы" : "Автоматизация частичная" + (a.manual.length ? " — вручную: " + a.manual.length : "");
+  return `<details class="sheet-warn auto-st no-print"><summary>${icon(a.full ? "check" : "info")} ${head}${a.unconfirmed ? " · не сверено с первоисточником (" + esc(a.src) + ")" : ""}</summary>
+    <div class="small" style="margin:6px 0">Это отдельный показатель: персонаж может быть заполнен корректно, но часть умений сайт только описывает — их числа и эффекты учитывайте сами по тексту умения.${a.unconfirmed ? " Класс или подкласс не из Книги игрока 2024: перенос правил не сверен, проверяйте по книге." : ""}</div>
+    ${a.manual.length ? a.manual.map(m => `<div class="sw-i info"><b>${esc(m.name)}</b> <span class="small">${esc(m.from)}, ур. ${m.lv} — только описание</span></div>`).join("") : '<div class="small">Все умения класса и подкласса посчитаны в листе.</div>'}
+  </details>`;
 }
 // что ещё не выбрано — над листом (не печатается)
 function sheetNeedHtml(td) {

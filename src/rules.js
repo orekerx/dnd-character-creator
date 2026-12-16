@@ -319,8 +319,19 @@ function validate(ch) {
   if (!sp) missing("species", "species", "Вид");
   else {
     if (!S.includes(sp.source)) push("error", { kind: "source", step: "species", key: "species", title: "Вид из выключенной книги", reason: "«" + sp.name + "»", cur: DATA.sources[sp.source] || sp.source });
-    speciesChoiceSpecs(sp, ch.sp.variant).forEach(s => {
+    const spSpecs = speciesChoiceSpecs(sp, ch.sp.variant);
+    const oneOfSet = g => spSpecs.filter(x => x.oneOf === g && ch.sp[x.key]);
+    const oneOfDone = new Set();
+    spSpecs.forEach(s => {
       const v = ch.sp[s.key];
+      if (s.oneOf) { // группа «одно из»: нужен ровно один выбор из ключей группы
+        if (oneOfDone.has(s.oneOf)) return; oneOfDone.add(s.oneOf);
+        const set = oneOfSet(s.oneOf), grp = spSpecs.filter(x => x.oneOf === s.oneOf);
+        if (!set.length) return missing("species", "sp:" + s.key, grp.map(speciesSpecText).join(" или "));
+        if (set.length > 1) return push("error", { kind: "excess", step: "species", key: "sp:" + set[1].key, title: grp.map(speciesSpecText).join(" или "), reason: "Вид даёт только одно из этого: выберите навык или инструмент, второе уберите", cur: set.length, allowed: 1 });
+        const x = set[0]; if (x.type === "skill" && !x.options.includes(ch.sp[x.key])) push("error", { kind: "bad", step: "species", key: "sp:" + x.key, title: speciesSpecText(x), reason: "Этот навык вид не даёт", cur: (SKILLS[ch.sp[x.key]] || {}).name || ch.sp[x.key] });
+        return;
+      }
       if (!v) missing("species", "sp:" + s.key, speciesSpecText(s));
       else if (s.type === "skill" && !s.options.includes(v)) push("error", { kind: "bad", step: "species", key: "sp:" + s.key, title: speciesSpecText(s), reason: "Этот навык вид не даёт", cur: (SKILLS[v] || {}).name || v });
       else if (s.type === "ability" && !s.options.includes(v)) push("error", { kind: "bad", step: "species", key: "sp:" + s.key, title: speciesSpecText(s), reason: "Недопустимая характеристика", cur: v });

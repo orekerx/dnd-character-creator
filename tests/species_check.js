@@ -1,10 +1,10 @@
-// Сверка src/species_rules.js со старым regex-парсером (speciesSpeed/Darkvision/FixedSkills/Spells/ChoiceSpecs)
-// и проверка целостности данных. Запуск: node tests/species_check.js (код выхода 1 при ошибках).
+// Целостность src/species_rules.js: ссылки на заклинания/навыки/типы урона, совпадение движка (engine.js) с правилами.
+// (Изначально — сверка со старым regex-парсером; после перехода движка на SPECIES_RULES сравнение «парсер ≠ правила» = регрессия.) Запуск: node tests/species_check.js
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const { makeEnv } = require("./env.js");
 const T = makeEnv();
 const src = fs.readFileSync(path.join(__dirname, "..", "src", "species_rules.js"), "utf8");
-vm.runInContext(src + "\n;globalThis.__SR=SPECIES_RULES;globalThis.__SRM=speciesRulesMerged;", T.ctx, { filename: "species_rules.js" });
+vm.runInContext(";globalThis.__SR=SPECIES_RULES;globalThis.__SRM=speciesRulesMerged;", T.ctx);
 const SR = T.ctx.__SR, merged = T.ctx.__SRM;
 
 // Намеренные расхождения со старым парсером (исправления ошибок regex). Ключ: "вид[/разновидность]:поле".
@@ -92,7 +92,8 @@ T.DATA.species.forEach(s => {
   });
 });
 
-Object.keys(INTENDED).forEach(k => { if (!intendedHit.has(k)) errors.push(`INTENDED «${k}» не сработал — устарело?`); });
+// движок уже читает SPECIES_RULES, поэтому прежние расхождения со старым regex-парсером больше не воспроизводятся — это справка, не ошибка
+const gone = Object.keys(INTENDED).filter(k => !intendedHit.has(k)); if (gone.length) console.log(`Исправлено при переходе со старого парсера (уже в движке): ${gone.length}`);
 
 console.log(`\nВидов: ${Object.keys(SR).length}, блоков (с разновидностями): ${blocks}`);
 console.log(`Намеренных расхождений: ${intendedHit.size}, неожиданных: ${mismatches.length}, ошибок данных: ${errors.length}`);

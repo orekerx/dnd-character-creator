@@ -28,6 +28,7 @@ function autoStep(ch, step) {
     const sp = IDX.sp[ch.speciesId];
     for (let pass = 0; pass < 2; pass++) speciesChoiceSpecs(sp, ch.sp.variant).forEach(spec => {
       if (ch.sp[spec.key]) return;
+      if (spec.oneOf && speciesChoiceSpecs(sp, ch.sp.variant).some(x => x.oneOf === spec.oneOf && ch.sp[x.key])) return; // «одно из»
       if (spec.type === "variant") ch.sp.variant = pick(sp.variants.filter(v => on(v.source))).id;
       else if (spec.type === "size") ch.sp.size = sp.sizes.includes("M") ? "M" : sp.sizes[0];
       else if (spec.type === "ability") { const ca = c && c.meta.cast && c.meta.cast.ab; ch.sp.spAbility = spec.options.includes(ca) ? ca : bestOf(ch, spec.options); }
