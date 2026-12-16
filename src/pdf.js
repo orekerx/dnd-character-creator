@@ -34,12 +34,15 @@ function pdfSlices(box) {
     for (const r of rng.getClientRects()) if (r.height > 0 && r.width > 0) lines.push([r.top - base, r.bottom - base]);
   }
   // заголовок не остаётся внизу страницы без текста: держим его вместе с началом блока
-  const heads = [...box.querySelectorAll("h2,h3,h4,summary")].map(h => { const r = rect(h); const p = h.closest(".sh-box"); const pt = p ? rect(p)[0] : r[0]; return [r[0] - pt < 40 ? pt : r[0], r[1] + 24]; });
+  const heads = [...box.querySelectorAll("h2,h3,h4,summary,.sh-spell-lv")].map(h => { const r = rect(h); const p = h.closest(".sh-box"); const pt = p ? rect(p)[0] : r[0];
+    // заголовок держится вместе с первым пунктом после него (строка заклинания ~50px), а не с 24px пустоты
+    const nx = h.classList.contains("sh-spell-lv") && h.nextElementSibling ? rect(h.nextElementSibling)[1] : r[1] + 24;
+    return [r[0] - pt < 40 ? pt : r[0], Math.min(nx, r[1] + 90)]; });
   box.querySelectorAll(".dot,.cbx,svg,img,.lv").forEach(el => lines.push(rect(el)));   // значки тоже не режем
   const atoms = [...[...box.querySelectorAll(".sh-head,.stat-box,.sh-ab,.sh-spell,.sh-feat,.coins,.sh-tag,.pc,.pc-h,.pc-m,tr,li")].map(rect), ...heads]
     .filter(([a, b]) => b - a > 0 && b - a < PDF_BODY * 0.7);
-  // объединяем занятые полосы по высоте; резать можно только в просвете, свободном во всех колонках
-  const merge = iv => { const m = []; iv.filter(([a, b]) => b > a).sort((p, q) => p[0] - q[0]).forEach(([a, b]) => { const L = m[m.length - 1]; if (L && a < L[1] + 0.5) L[1] = Math.max(L[1], b); else m.push([a, b]); }); return m; };
+  // объединяем занятые полосы по высоте (перекрытие > 1px); резать можно в просвете или ровно на стыке соседних блоков
+  const merge = iv => { const m = []; iv.filter(([a, b]) => b > a).sort((p, q) => p[0] - q[0]).forEach(([a, b]) => { const L = m[m.length - 1]; if (L && a < L[1] - 1) L[1] = Math.max(L[1], b); else m.push([a, b]); }); return m; };
   const mAll = merge([...lines, ...atoms]), mLines = merge(lines);
   const gapCut = (m, lo, lim) => {
     let best = null;
@@ -71,6 +74,7 @@ async function sheetToPdf(mode = exportMode(), draft = false) {
   const box = document.createElement("div"); box.className = "pdf-mode" + (mode.eco ? " eco" : "");
   const sh = src.cloneNode(true);
   sh.querySelectorAll(".no-print").forEach(e => e.remove());
+  sh.querySelectorAll(".foot").forEach(e => e.remove());   // подпись «Создано в…» рисуется в строке номера страницы — не переносится на отдельный лист
   sh.querySelectorAll(".page[data-part]").forEach(p => { if (!mode.parts.includes(p.dataset.part)) p.remove(); });
   if (!mode.parts.includes("cards")) sh.querySelectorAll(".cards-wrap").forEach(e => e.remove());
   // основной лист — ровно одна страница A4: ресурсы и владения переезжают на страницу способностей
@@ -89,6 +93,7 @@ async function sheetToPdf(mode = exportMode(), draft = false) {
     const h2c = await loadH2C();
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
     await prepareCards(box);
+    pdfFitPages(sh);
     const slices = pdfSlices(box); const pages = []; const total = slices.length;
     if (!total) throw new Error("Пустой лист");
     for (let i = 0; i < total; i++) {
@@ -101,13 +106,55 @@ async function sheetToPdf(mode = exportMode(), draft = false) {
       const g = pg.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, pg.width, pg.height); g.drawImage(cv, 0, 0);
       if (mode.eco) { const im = g.getImageData(0, 0, pg.width, pg.height); const p = im.data; for (let j = 0; j < p.length; j += 4) { const y = 0.299 * p[j] + 0.587 * p[j + 1] + 0.114 * p[j + 2]; p[j] = p[j + 1] = p[j + 2] = y; } g.putImageData(im, 0, 0); }
       g.font = "20px Geist, Arial, sans-serif"; g.fillStyle = "#6b6b6b"; g.textBaseline = "bottom";
-      const label = (CH.name || "Персонаж") + " · стр. " + (i + 1) + " из " + total; g.textAlign = "right"; g.fillText(label, pg.width - 4, pg.height - 4);
+      // слева — пометка черновика или (на последней странице) подпись сайта; справа — имя и номер; имя сокращается, чтобы они не наложились
+      const leftTxt = draft ? "ЧЕРНОВИК — в персонаже есть ошибки" : i === total - 1 ? "Создано в «Свитке героя» · правила D&D 2024 · тексты: next.dnd.su" : "";
+      g.font = (draft ? "bold " : "") + "20px Geist, Arial, sans-serif"; const leftW = leftTxt ? g.measureText(leftTxt).width + 30 : 0;
+      g.font = "20px Geist, Arial, sans-serif";
+      const tail = " · стр. " + (i + 1) + " из " + total; let nm = CH.name || "Персонаж";
+      while (nm.length > 4 && g.measureText(nm + tail).width > pg.width - 8 - leftW) nm = nm.slice(0, -2).trimEnd() + "…";
+      g.textAlign = "right"; g.fillText(nm + tail, pg.width - 4, pg.height - 4);
+      if (leftTxt && !draft) { g.textAlign = "left"; g.fillText(leftTxt, 4, pg.height - 4); }
       if (draft) { g.textAlign = "left"; g.fillStyle = "#b3261e"; g.font = "bold 20px Geist, Arial, sans-serif"; g.fillText("ЧЕРНОВИК — в персонаже есть ошибки", 4, pg.height - 4); }
       const blob = await new Promise((res, rej) => pg.toBlob(b => b ? res(b) : rej(new Error("Не удалось сохранить страницу")), "image/jpeg", 0.88));
       pages.push({ jpeg: new Uint8Array(await blob.arrayBuffer()), w: pg.width, h: pg.height });
     }
     return pdfFromJpegs(pages, (CH.name || "Персонаж") + (draft ? " (черновик)" : ""));
   } finally { box.remove(); }
+}
+// Раскладка перед нарезкой: основной лист — ровно одна страница, хвосты страниц (< 15% листа) убираются уплотнением
+function pdfFitPages(sh) {
+  const H = el => el.getBoundingClientRect().height;
+  // 1) лишние строки таблицы атак переезжают в продолжение таблицы на следующей странице
+  const main = sh.querySelector('.page[data-part="main"]');
+  const tb = main && main.querySelector(".sh-table");
+  if (main && tb && H(main) > PDF_BODY) {
+    const rows = [...tb.querySelectorAll("tr")].slice(1);
+    const box = document.createElement("div"); box.className = "sh-box atk-more"; box.innerHTML = '<h4>Оружие и атакующие заговоры (продолжение)</h4><table class="sh-table"></table>';
+    const t2 = box.querySelector("table"); t2.appendChild(tb.querySelector("tr").cloneNode(true));
+    const note = document.createElement("tr"); tb.appendChild(note); note.innerHTML = '<td colspan="4" class="tiny muted">Продолжение — на следующей странице</td>';
+    const moved = [];
+    while (H(main) > PDF_BODY && rows.length > 3) { const r = rows.pop(); moved.unshift(r); r.remove(); }
+    if (!moved.length) note.remove();
+    else {
+      moved.forEach(r => t2.appendChild(r));
+      note.firstChild.textContent = "Ещё " + moved.length + " — в продолжении таблицы на следующей странице";
+      const next = main.nextElementSibling && main.nextElementSibling.classList.contains("page") ? main.nextElementSibling : null;
+      if (next && next.dataset.part === "features") { const t = next.querySelector(".pg-t"); (t || next.firstChild).after(box); }
+      else { const pg = document.createElement("div"); pg.className = "page"; pg.dataset.part = "main"; pg.appendChild(box); main.after(pg); }
+    }
+  }
+  // 2) очень длинная биография: две колонки разной длины дают листы, заполненные наполовину, — текст идёт в одну колонку
+  const gear = sh.querySelector('.page[data-part="gear"]');
+  if (gear && H(gear) > PDF_BODY * 1.6) gear.querySelectorAll(":scope > .sh-2").forEach(x => x.classList.add("one-col"));
+  // 3) страница переливается на следующий лист совсем чуть-чуть — уплотняем её (отступы, межстрочный интервал)
+  sh.querySelectorAll(".page").forEach(pg => {
+    if (pg.querySelector(".cards-wrap")) return;
+    for (const lv of ["tight1", "tight2"]) {
+      const h = H(pg); const rest = h - Math.floor(h / PDF_BODY) * PDF_BODY;
+      if (h <= PDF_BODY || rest > PDF_BODY * 0.15) break;
+      pg.classList.add(lv);
+    }
+  });
 }
 function pdfFromJpegs(pages, title) {
   const enc = new TextEncoder(); const parts = []; let len = 0; const off = [];
@@ -145,13 +192,16 @@ function saveBlob(blob, name) {
 // Работает на видимом блоке шириной 190 мм (в PDF — скрытая копия листа, при печати — временно показанный блок).
 function layoutCards(wrap) {
   if (!wrap || wrap.dataset.laid) return;
+  // разделы идут подряд: новый раздел продолжает свободные места листа (без листов с 1–2 картами), подпись листа перечисляет разделы
+  let grid = null, count = 0, pageNo = 0;
   wrap.querySelectorAll(".pc-sec").forEach(sec => {
-    const cap = sec.dataset.cap || ""; let grid = null, count = 0, pageNo = 0;
+    const cap = sec.dataset.cap || "", who = sec.dataset.who || "";
     const newPage = () => {
       const pg = document.createElement("div"); pg.className = "page pc-page";
-      pg.innerHTML = `<div class="pc-cap"><span>${esc(cap)}</span><span>${++pageNo}</span></div><div class="pc-grid"></div>`;
+      pg.innerHTML = `<div class="pc-cap"><span><span class="pc-t">${esc(cap)}</span>${who ? " · " + esc(who) : ""}</span><span>${++pageNo}</span></div><div class="pc-grid"></div>`;
       wrap.insertBefore(pg, sec); grid = pg.lastChild; count = 0;
     };
+    if (grid && count < 9) { const s = grid.parentNode.querySelector(".pc-cap .pc-t"); if (cap && !s.textContent.split(" · ").includes(cap)) s.textContent += " · " + cap; }
     [...sec.querySelectorAll(".pc-src")].forEach(src => {
       const queue = normBlocks(src.querySelector(".pcard-b")); const cards = [];
       do {

@@ -277,7 +277,7 @@ function shopHtml() {
 function viewDetails() {
   const D = CH.details; const S = abilityScores(CH).scores;
   const f = (k, label, ph = "") => `<div><label class="f">${label}</label><input class="inp" data-bind="details.${k}" data-live="1" value="${esc(D[k] || "")}" placeholder="${esc(ph)}"></div>`;
-  const ta = (k, label, ph = "") => `<div style="margin-top:12px"><label class="f">${label}</label><textarea class="inp" data-bind="details.${k}" data-live="1" placeholder="${esc(ph)}">${esc(D[k] || "")}</textarea></div>`;
+  const ta = (k, label, ph = "") => `<div style="margin-top:12px"><label class="f">${label}</label><textarea class="inp" data-bind="details.${k}" data-live="1" maxlength="${BIO_MAX}" placeholder="${esc(ph)}">${esc(D[k] || "")}</textarea><div class="small muted" style="text-align:right">до ${BIO_MAX} знаков</div></div>`;
   const sugg = [];
   ABILITIES.forEach(a => { const v = S[a.id]; if (v == null) return; if (v >= 14) sugg.push(...AB_DESCRIPTORS[a.id].hi.slice(0, 2)); if (v <= 9) sugg.push(...AB_DESCRIPTORS[a.id].lo.slice(0, 2)); });
   const al = D.alignment || ""; if (/Д$/.test(al) || al === "НД" || al === "ХД" || al === "ПД") sugg.push(...ALIGN_TRAITS.good.slice(0, 2)); if (/^П/.test(al)) sugg.push(...ALIGN_TRAITS.lawful.slice(0, 2)); if (/^Х/.test(al)) sugg.push(...ALIGN_TRAITS.chaotic.slice(0, 2)); if (al === "Н" || /Н$/.test(al)) sugg.push(...ALIGN_TRAITS.neutral.slice(0, 2));

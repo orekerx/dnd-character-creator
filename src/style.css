@@ -714,3 +714,16 @@ textarea.inp{min-height:90px;resize:vertical}
 .cr-abs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:6px 0;text-align:center}.cr-ab{border:1px solid var(--line,#d6cbbb);border-radius:3px;padding:2px 0}.cr-ab .l{font-size:.6rem;color:#7a6a58}.cr-ab .v{font-weight:700;font-size:.85rem}.cr-ab .m{font-size:.7rem}
 .cr-sec{margin-top:6px}.cr-h{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:#63352d;border-bottom:1px solid #e5dccf;margin-bottom:3px}.cr-sec p{margin:2px 0;font-size:.78rem;line-height:1.3}
 .pdf-mode .cr-grid{grid-template-columns:1fr 1fr}
+
+/* PDF: уплотнение страницы, которая переливается на следующий лист на пару строк */
+.pdf-mode .page.tight1 .sh-box{padding-top:6px;padding-bottom:6px;margin-bottom:6px}
+.pdf-mode .page.tight1 .rich p,.pdf-mode .page.tight1 .sh-feat{margin-top:2px;margin-bottom:2px}
+.pdf-mode .page.tight1{line-height:1.3}
+.pdf-mode .page.tight2{line-height:1.2}
+.pdf-mode .page.tight2 .sh-table td,.pdf-mode .page.tight2 .sh-table th{padding-top:1px;padding-bottom:1px}
+.pdf-mode .page.tight2 .sh-box{padding-top:4px;padding-bottom:4px;margin-bottom:4px}
+.pdf-mode .atk-more{margin-bottom:10px}
+/* длинное имя персонажа — меньше кегль, чтобы шапка не занимала полстраницы */
+.sh-name.long{font-size:1.55rem}.sh-name.vlong{font-size:1.2rem}
+.pdf-mode .sh-name.long{font-size:1.55rem}.pdf-mode .sh-name.vlong{font-size:1.2rem}
+.pdf-mode .sh-2.one-col{grid-template-columns:1fr}

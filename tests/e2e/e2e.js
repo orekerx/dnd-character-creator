@@ -27,7 +27,7 @@ module.exports = async p => {
   ok("кнопка «Отменить» возвращает предыдущий уровень", await p.eval(`CH.level===1`));
   // ---- черновик: ошибки → статус и предупреждение при экспорте
   await p.eval(`(()=>{CH.level=5;CH.spells=[];save(true);render()})()`); await p.sleep(200);
-  ok("при ошибках нет статуса «Персонаж готов», есть «Черновик»", await p.eval(`!document.body.innerText.includes("Персонаж готов")&&!!document.querySelector(".draft-badge")`));
+  ok("при ошибках нет статуса «Персонаж заполнен корректно», есть «Черновик»", await p.eval(`!document.body.innerText.includes("Персонаж заполнен корректно")&&!!document.querySelector(".draft-badge")`));
   await p.eval(`window.saveBlob=(b,n)=>{window.__pdf=b;window.__n=n};window.__pdf=null;document.querySelector('[data-act="pdf"]').click()`); await p.sleep(200);
   ok("экспорт с ошибками — явное предупреждение", await p.eval(`/В персонаже есть ошибки/.test((document.querySelector('#modal')||{}).innerText||"")`));
   await p.click('#modal [data-act="confirmYes"]'); for (let i = 0; i < 120 && !(await p.eval("!!window.__pdf")); i++) await p.sleep(250);
@@ -59,6 +59,32 @@ module.exports = async p => {
   const id0 = await p.eval("CH.id"); await p.click('[data-act="dup"]'); await p.sleep(400);
   await p.eval(`(()=>{CH.name="Изменённая копия";save(true)})()`); await p.sleep(100);
   ok("копия независима от оригинала", await p.eval(`CH.id!=="${id0}"&&allChars()["${id0}"].name!=="Изменённая копия"`));
+  // ---- BUG-028/031: Ctrl+Z, ссылка и импорт после понижения уровня (отложенные выборы не теряются)
+  const canon = `(c=>{const o=JSON.parse(JSON.stringify(c));delete o.updated;delete o.created;delete o.id;return JSON.stringify(o)})`;
+  const sameChoices = orig => `(o=>{const c=CH;return c.level===5&&["prepared","spells","cantrips","subOpt","maneuvers","classSkills","expertise"].every(k=>JSON.stringify(c[k])===JSON.stringify(o[k]))})(${orig})`;
+  const confirmIf = async () => { if (await p.eval(`!!document.querySelector('#modal [data-act="confirmYes"]')`)) await p.click('#modal [data-act="confirmYes"]'); await p.sleep(250); };
+  for (const [cid, sub, seed] of [["wizard", "", 5], ["fighter", "battlemaster", 6]]) {
+    const orig = await p.eval(`(()=>{CH=randomCharacter(5,{classId:"${cid}",${sub ? `subclassId:"${sub}",` : ""}seed:${seed}});UNDO.length=0;save(true);go("sheet");return ${canon}(CH)})()`); await p.sleep(250);
+    await setLevel(1); await p.sleep(250); await confirmIf();
+    ok(`${cid}: 5→1 применилось`, await p.eval(`CH.level===1`));
+    await p.eval(`document.dispatchEvent(new KeyboardEvent("keydown",{key:"z",ctrlKey:true,bubbles:true}))`); await p.sleep(250);
+    ok(`${cid}: Ctrl+Z после понижения возвращает персонажа целиком`, await p.eval(`${canon}(CH)===${JSON.stringify(orig)}`));
+    await setLevel(1); await p.sleep(250); await confirmIf();
+    const code = await p.eval(`packChar(CH)`); const json = await p.eval(`JSON.stringify(CH)`);
+    // ссылка на персонажа 1 ур. → открыть → 5 ур.
+    await p.goto(URL0 + "#c=" + code); for (let i = 0; i < 40 && !(await p.eval("typeof CH!=='undefined'&&!!CH&&!!document.querySelector('.sheet')")); i++) await p.sleep(200);
+    await setLevel(5); await p.sleep(300);
+    ok(`${cid}: ссылка (1 ур.) → 5 ур. возвращает все выборы`, await p.eval(sameChoices(orig)));
+    // перезагрузка страницы на 1 ур. → 5 ур.
+    await setLevel(1); await p.sleep(250); await confirmIf(); await p.sleep(400); await load(); await p.eval(`go("sheet")`); await p.sleep(200);
+    await setLevel(5); await p.sleep(300);
+    ok(`${cid}: перезагрузка (1 ур.) → 5 ур. возвращает все выборы`, await p.eval(sameChoices(orig)));
+    // импорт JSON-файла персонажа 1 ур. → 5 ур.
+    await p.eval(`go("home")`); await p.sleep(200);
+    await p.eval(`(()=>{const inp=document.querySelector('input[data-act="import"]');const dt=new DataTransfer();dt.items.add(new File([${JSON.stringify(json)}],"hero.json",{type:"application/json"}));inp.files=dt.files;inp.dispatchEvent(new Event("change",{bubbles:true}))})()`); await p.sleep(600);
+    await setLevel(5); await p.sleep(300);
+    ok(`${cid}: импорт JSON (1 ур.) → 5 ур. возвращает все выборы`, await p.eval(sameChoices(orig)));
+  }
   // ---- ширины экрана: без горизонтальной прокрутки
   for (const [step, setup] of [["home", `go("home")`], ["class", `go("class")`], ["features", `go("features")`], ["spells", `go("spells")`], ["sheet", `go("sheet")`]]) {
     await p.eval(`(()=>{CH=randomCharacter(9,{classId:"wizard",seed:4});CH.name="Аэлинор Звездолист-Сианнодель";save(true);${setup}})()`);

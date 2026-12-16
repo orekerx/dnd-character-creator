@@ -68,7 +68,7 @@ function sheetHtml(d) {
   const al = ALIGNMENTS.find(a => a.id === D.alignment);
   const head = `<div class="sh-head">
     <div class="sh-portrait" style="${D.portrait ? `background-image:url('${D.portrait}')` : ""}">${D.portrait ? "" : esc((ch.name || "?")[0])}</div>
-    <div><div class="sh-name">${esc(ch.name || "Безымянный герой")}</div>
+    <div><div class="sh-name${(ch.name || "").length > 44 ? " vlong" : (ch.name || "").length > 26 ? " long" : ""}">${esc(ch.name || "Безымянный герой")}</div>
       <div class="sh-line">
         <span><b>Класс</b>${c ? esc(c.name) : "—"}${d.sub ? " · " + esc(d.sub.name) : ""}</span>
         <span><b>Вид</b>${d.sp ? esc(d.sp.name) + (ch.sp.variant && d.sp.variants.length ? " (" + esc((d.sp.variants.find(v => v.id === ch.sp.variant) || {}).name || "") + ")" : "") : "—"}</span>
@@ -196,7 +196,7 @@ function cardsHtml(d) {
     sp.push(card({ k: "spell", type: (s.level ? s.level + " уровень" : "Заговор") + " · " + s.school + (s.conc ? " · К" : "") + (s.ritual ? " · Р" : ""), name: s.name, lv: s.level || "0", st,
       html: (mat ? `<p class="pcard-mat">М: ${esc(mat[2])}</p>` : "") + s.html, foot: esc([k.src, prep, nums].filter(Boolean).join(" · ")) }));
   });
-  const sec = (id, title, items) => items.length ? `<div class="pc-sec" data-cap="${esc(title)} · ${who}">${items.join("")}</div>` : "";
+  const sec = (id, title, items) => items.length ? `<div class="pc-sec" data-cap="${esc(title)}" data-who="${who}">${items.join("")}</div>` : "";
   return `<div class="cards-wrap">${sec("ab", "Карточки умений", ab)}${sec("sp", "Карточки заклинаний", sp)}</div>`;
 }
 function speciesChoiceLine(ch, d) { const p = []; if (ch.sp.ancestry) p.push("Наследие: " + ch.sp.ancestry); if (ch.sp.spAbility) p.push("Заклинательная хар-ка: " + AB[ch.sp.spAbility].name); Object.keys(ch.sp).filter(k => k.startsWith("skill_") && ch.sp[k]).forEach(k => p.push("Навык: " + SKILLS[ch.sp[k]].name)); return p.length ? `<div class="small muted" style="margin-bottom:4px">${esc(p.join(" · "))}</div>` : ""; }

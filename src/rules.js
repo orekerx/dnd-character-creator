@@ -485,6 +485,7 @@ function migrateChar(raw) {
   const n = newChar(); const c = JSON.parse(JSON.stringify(raw));
   const out = Object.assign(n, c);
   out.details = Object.assign(newChar().details, c.details && typeof c.details === "object" ? c.details : {});
+  for (const k in out.details) if (typeof out.details[k] === "string" && k !== "portrait" && out.details[k].length > BIO_MAX) out.details[k] = out.details[k].slice(0, BIO_MAX); // предел длины текста (поле ввода режет так же)
   ["sp", "featCh", "asi", "expertise", "subOpt"].forEach(k => { if (!out[k] || typeof out[k] !== "object" || Array.isArray(out[k])) out[k] = {}; });
   ["languages", "classSkills", "masteries", "invocations", "metamagic", "maneuvers", "classTools", "langExtra", "cantrips", "spells", "prepared", "altCantrips", "extraItems", "extraSkills", "rolls"].forEach(k => { if (!Array.isArray(out[k])) out[k] = []; });
   out.level = Math.min(20, Math.max(1, parseInt(out.level, 10) || 1));

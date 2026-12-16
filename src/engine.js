@@ -126,6 +126,7 @@ function toolOptions(from) {
 
 // ---- character model
 function uid() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); }
+const BIO_MAX = 3000; // предел длины каждого текстового поля биографии (знаков)
 function newChar() {
   return {
     v: 2, id: uid(), created: Date.now(), updated: Date.now(),

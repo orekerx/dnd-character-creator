@@ -725,6 +725,19 @@ textarea.inp{min-height:90px;resize:vertical}
 .cr-abs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:6px 0;text-align:center}.cr-ab{border:1px solid var(--line,#d6cbbb);border-radius:3px;padding:2px 0}.cr-ab .l{font-size:.6rem;color:#7a6a58}.cr-ab .v{font-weight:700;font-size:.85rem}.cr-ab .m{font-size:.7rem}
 .cr-sec{margin-top:6px}.cr-h{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:#63352d;border-bottom:1px solid #e5dccf;margin-bottom:3px}.cr-sec p{margin:2px 0;font-size:.78rem;line-height:1.3}
 .pdf-mode .cr-grid{grid-template-columns:1fr 1fr}
+
+/* PDF: уплотнение страницы, которая переливается на следующий лист на пару строк */
+.pdf-mode .page.tight1 .sh-box{padding-top:6px;padding-bottom:6px;margin-bottom:6px}
+.pdf-mode .page.tight1 .rich p,.pdf-mode .page.tight1 .sh-feat{margin-top:2px;margin-bottom:2px}
+.pdf-mode .page.tight1{line-height:1.3}
+.pdf-mode .page.tight2{line-height:1.2}
+.pdf-mode .page.tight2 .sh-table td,.pdf-mode .page.tight2 .sh-table th{padding-top:1px;padding-bottom:1px}
+.pdf-mode .page.tight2 .sh-box{padding-top:4px;padding-bottom:4px;margin-bottom:4px}
+.pdf-mode .atk-more{margin-bottom:10px}
+/* длинное имя персонажа — меньше кегль, чтобы шапка не занимала полстраницы */
+.sh-name.long{font-size:1.55rem}.sh-name.vlong{font-size:1.2rem}
+.pdf-mode .sh-name.long{font-size:1.55rem}.pdf-mode .sh-name.vlong{font-size:1.2rem}
+.pdf-mode .sh-2.one-col{grid-template-columns:1fr}
 </style>
 </head>
 <body>
@@ -1093,6 +1106,7 @@ function toolOptions(from) {
 
 // ---- character model
 function uid() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); }
+const BIO_MAX = 3000; // предел длины каждого текстового поля биографии (знаков)
 function newChar() {
   return {
     v: 2, id: uid(), created: Date.now(), updated: Date.now(),
@@ -2102,6 +2116,7 @@ function migrateChar(raw) {
   const n = newChar(); const c = JSON.parse(JSON.stringify(raw));
   const out = Object.assign(n, c);
   out.details = Object.assign(newChar().details, c.details && typeof c.details === "object" ? c.details : {});
+  for (const k in out.details) if (typeof out.details[k] === "string" && k !== "portrait" && out.details[k].length > BIO_MAX) out.details[k] = out.details[k].slice(0, BIO_MAX); // предел длины текста (поле ввода режет так же)
   ["sp", "featCh", "asi", "expertise", "subOpt"].forEach(k => { if (!out[k] || typeof out[k] !== "object" || Array.isArray(out[k])) out[k] = {}; });
   ["languages", "classSkills", "masteries", "invocations", "metamagic", "maneuvers", "classTools", "langExtra", "cantrips", "spells", "prepared", "altCantrips", "extraItems", "extraSkills", "rolls"].forEach(k => { if (!Array.isArray(out[k])) out[k] = []; });
   out.level = Math.min(20, Math.max(1, parseInt(out.level, 10) || 1));
@@ -3745,7 +3760,7 @@ function shopHtml() {
 function viewDetails() {
   const D = CH.details; const S = abilityScores(CH).scores;
   const f = (k, label, ph = "") => `<div><label class="f">${label}</label><input class="inp" data-bind="details.${k}" data-live="1" value="${esc(D[k] || "")}" placeholder="${esc(ph)}"></div>`;
-  const ta = (k, label, ph = "") => `<div style="margin-top:12px"><label class="f">${label}</label><textarea class="inp" data-bind="details.${k}" data-live="1" placeholder="${esc(ph)}">${esc(D[k] || "")}</textarea></div>`;
+  const ta = (k, label, ph = "") => `<div style="margin-top:12px"><label class="f">${label}</label><textarea class="inp" data-bind="details.${k}" data-live="1" maxlength="${BIO_MAX}" placeholder="${esc(ph)}">${esc(D[k] || "")}</textarea><div class="small muted" style="text-align:right">до ${BIO_MAX} знаков</div></div>`;
   const sugg = [];
   ABILITIES.forEach(a => { const v = S[a.id]; if (v == null) return; if (v >= 14) sugg.push(...AB_DESCRIPTORS[a.id].hi.slice(0, 2)); if (v <= 9) sugg.push(...AB_DESCRIPTORS[a.id].lo.slice(0, 2)); });
   const al = D.alignment || ""; if (/Д$/.test(al) || al === "НД" || al === "ХД" || al === "ПД") sugg.push(...ALIGN_TRAITS.good.slice(0, 2)); if (/^П/.test(al)) sugg.push(...ALIGN_TRAITS.lawful.slice(0, 2)); if (/^Х/.test(al)) sugg.push(...ALIGN_TRAITS.chaotic.slice(0, 2)); if (al === "Н" || /Н$/.test(al)) sugg.push(...ALIGN_TRAITS.neutral.slice(0, 2));
@@ -3875,7 +3890,7 @@ function sheetHtml(d) {
   const al = ALIGNMENTS.find(a => a.id === D.alignment);
   const head = `<div class="sh-head">
     <div class="sh-portrait" style="${D.portrait ? `background-image:url('${D.portrait}')` : ""}">${D.portrait ? "" : esc((ch.name || "?")[0])}</div>
-    <div><div class="sh-name">${esc(ch.name || "Безымянный герой")}</div>
+    <div><div class="sh-name${(ch.name || "").length > 44 ? " vlong" : (ch.name || "").length > 26 ? " long" : ""}">${esc(ch.name || "Безымянный герой")}</div>
       <div class="sh-line">
         <span><b>Класс</b>${c ? esc(c.name) : "—"}${d.sub ? " · " + esc(d.sub.name) : ""}</span>
         <span><b>Вид</b>${d.sp ? esc(d.sp.name) + (ch.sp.variant && d.sp.variants.length ? " (" + esc((d.sp.variants.find(v => v.id === ch.sp.variant) || {}).name || "") + ")" : "") : "—"}</span>
@@ -4003,7 +4018,7 @@ function cardsHtml(d) {
     sp.push(card({ k: "spell", type: (s.level ? s.level + " уровень" : "Заговор") + " · " + s.school + (s.conc ? " · К" : "") + (s.ritual ? " · Р" : ""), name: s.name, lv: s.level || "0", st,
       html: (mat ? `<p class="pcard-mat">М: ${esc(mat[2])}</p>` : "") + s.html, foot: esc([k.src, prep, nums].filter(Boolean).join(" · ")) }));
   });
-  const sec = (id, title, items) => items.length ? `<div class="pc-sec" data-cap="${esc(title)} · ${who}">${items.join("")}</div>` : "";
+  const sec = (id, title, items) => items.length ? `<div class="pc-sec" data-cap="${esc(title)}" data-who="${who}">${items.join("")}</div>` : "";
   return `<div class="cards-wrap">${sec("ab", "Карточки умений", ab)}${sec("sp", "Карточки заклинаний", sp)}</div>`;
 }
 function speciesChoiceLine(ch, d) { const p = []; if (ch.sp.ancestry) p.push("Наследие: " + ch.sp.ancestry); if (ch.sp.spAbility) p.push("Заклинательная хар-ка: " + AB[ch.sp.spAbility].name); Object.keys(ch.sp).filter(k => k.startsWith("skill_") && ch.sp[k]).forEach(k => p.push("Навык: " + SKILLS[ch.sp[k]].name)); return p.length ? `<div class="small muted" style="margin-bottom:4px">${esc(p.join(" · "))}</div>` : ""; }
@@ -4158,12 +4173,15 @@ function pdfSlices(box) {
     for (const r of rng.getClientRects()) if (r.height > 0 && r.width > 0) lines.push([r.top - base, r.bottom - base]);
   }
   // заголовок не остаётся внизу страницы без текста: держим его вместе с началом блока
-  const heads = [...box.querySelectorAll("h2,h3,h4,summary")].map(h => { const r = rect(h); const p = h.closest(".sh-box"); const pt = p ? rect(p)[0] : r[0]; return [r[0] - pt < 40 ? pt : r[0], r[1] + 24]; });
+  const heads = [...box.querySelectorAll("h2,h3,h4,summary,.sh-spell-lv")].map(h => { const r = rect(h); const p = h.closest(".sh-box"); const pt = p ? rect(p)[0] : r[0];
+    // заголовок держится вместе с первым пунктом после него (строка заклинания ~50px), а не с 24px пустоты
+    const nx = h.classList.contains("sh-spell-lv") && h.nextElementSibling ? rect(h.nextElementSibling)[1] : r[1] + 24;
+    return [r[0] - pt < 40 ? pt : r[0], Math.min(nx, r[1] + 90)]; });
   box.querySelectorAll(".dot,.cbx,svg,img,.lv").forEach(el => lines.push(rect(el)));   // значки тоже не режем
   const atoms = [...[...box.querySelectorAll(".sh-head,.stat-box,.sh-ab,.sh-spell,.sh-feat,.coins,.sh-tag,.pc,.pc-h,.pc-m,tr,li")].map(rect), ...heads]
     .filter(([a, b]) => b - a > 0 && b - a < PDF_BODY * 0.7);
-  // объединяем занятые полосы по высоте; резать можно только в просвете, свободном во всех колонках
-  const merge = iv => { const m = []; iv.filter(([a, b]) => b > a).sort((p, q) => p[0] - q[0]).forEach(([a, b]) => { const L = m[m.length - 1]; if (L && a < L[1] + 0.5) L[1] = Math.max(L[1], b); else m.push([a, b]); }); return m; };
+  // объединяем занятые полосы по высоте (перекрытие > 1px); резать можно в просвете или ровно на стыке соседних блоков
+  const merge = iv => { const m = []; iv.filter(([a, b]) => b > a).sort((p, q) => p[0] - q[0]).forEach(([a, b]) => { const L = m[m.length - 1]; if (L && a < L[1] - 1) L[1] = Math.max(L[1], b); else m.push([a, b]); }); return m; };
   const mAll = merge([...lines, ...atoms]), mLines = merge(lines);
   const gapCut = (m, lo, lim) => {
     let best = null;
@@ -4195,6 +4213,7 @@ async function sheetToPdf(mode = exportMode(), draft = false) {
   const box = document.createElement("div"); box.className = "pdf-mode" + (mode.eco ? " eco" : "");
   const sh = src.cloneNode(true);
   sh.querySelectorAll(".no-print").forEach(e => e.remove());
+  sh.querySelectorAll(".foot").forEach(e => e.remove());   // подпись «Создано в…» рисуется в строке номера страницы — не переносится на отдельный лист
   sh.querySelectorAll(".page[data-part]").forEach(p => { if (!mode.parts.includes(p.dataset.part)) p.remove(); });
   if (!mode.parts.includes("cards")) sh.querySelectorAll(".cards-wrap").forEach(e => e.remove());
   // основной лист — ровно одна страница A4: ресурсы и владения переезжают на страницу способностей
@@ -4213,6 +4232,7 @@ async function sheetToPdf(mode = exportMode(), draft = false) {
     const h2c = await loadH2C();
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
     await prepareCards(box);
+    pdfFitPages(sh);
     const slices = pdfSlices(box); const pages = []; const total = slices.length;
     if (!total) throw new Error("Пустой лист");
     for (let i = 0; i < total; i++) {
@@ -4225,13 +4245,55 @@ async function sheetToPdf(mode = exportMode(), draft = false) {
       const g = pg.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, pg.width, pg.height); g.drawImage(cv, 0, 0);
       if (mode.eco) { const im = g.getImageData(0, 0, pg.width, pg.height); const p = im.data; for (let j = 0; j < p.length; j += 4) { const y = 0.299 * p[j] + 0.587 * p[j + 1] + 0.114 * p[j + 2]; p[j] = p[j + 1] = p[j + 2] = y; } g.putImageData(im, 0, 0); }
       g.font = "20px Geist, Arial, sans-serif"; g.fillStyle = "#6b6b6b"; g.textBaseline = "bottom";
-      const label = (CH.name || "Персонаж") + " · стр. " + (i + 1) + " из " + total; g.textAlign = "right"; g.fillText(label, pg.width - 4, pg.height - 4);
+      // слева — пометка черновика или (на последней странице) подпись сайта; справа — имя и номер; имя сокращается, чтобы они не наложились
+      const leftTxt = draft ? "ЧЕРНОВИК — в персонаже есть ошибки" : i === total - 1 ? "Создано в «Свитке героя» · правила D&D 2024 · тексты: next.dnd.su" : "";
+      g.font = (draft ? "bold " : "") + "20px Geist, Arial, sans-serif"; const leftW = leftTxt ? g.measureText(leftTxt).width + 30 : 0;
+      g.font = "20px Geist, Arial, sans-serif";
+      const tail = " · стр. " + (i + 1) + " из " + total; let nm = CH.name || "Персонаж";
+      while (nm.length > 4 && g.measureText(nm + tail).width > pg.width - 8 - leftW) nm = nm.slice(0, -2).trimEnd() + "…";
+      g.textAlign = "right"; g.fillText(nm + tail, pg.width - 4, pg.height - 4);
+      if (leftTxt && !draft) { g.textAlign = "left"; g.fillText(leftTxt, 4, pg.height - 4); }
       if (draft) { g.textAlign = "left"; g.fillStyle = "#b3261e"; g.font = "bold 20px Geist, Arial, sans-serif"; g.fillText("ЧЕРНОВИК — в персонаже есть ошибки", 4, pg.height - 4); }
       const blob = await new Promise((res, rej) => pg.toBlob(b => b ? res(b) : rej(new Error("Не удалось сохранить страницу")), "image/jpeg", 0.88));
       pages.push({ jpeg: new Uint8Array(await blob.arrayBuffer()), w: pg.width, h: pg.height });
     }
     return pdfFromJpegs(pages, (CH.name || "Персонаж") + (draft ? " (черновик)" : ""));
   } finally { box.remove(); }
+}
+// Раскладка перед нарезкой: основной лист — ровно одна страница, хвосты страниц (< 15% листа) убираются уплотнением
+function pdfFitPages(sh) {
+  const H = el => el.getBoundingClientRect().height;
+  // 1) лишние строки таблицы атак переезжают в продолжение таблицы на следующей странице
+  const main = sh.querySelector('.page[data-part="main"]');
+  const tb = main && main.querySelector(".sh-table");
+  if (main && tb && H(main) > PDF_BODY) {
+    const rows = [...tb.querySelectorAll("tr")].slice(1);
+    const box = document.createElement("div"); box.className = "sh-box atk-more"; box.innerHTML = '<h4>Оружие и атакующие заговоры (продолжение)</h4><table class="sh-table"></table>';
+    const t2 = box.querySelector("table"); t2.appendChild(tb.querySelector("tr").cloneNode(true));
+    const note = document.createElement("tr"); tb.appendChild(note); note.innerHTML = '<td colspan="4" class="tiny muted">Продолжение — на следующей странице</td>';
+    const moved = [];
+    while (H(main) > PDF_BODY && rows.length > 3) { const r = rows.pop(); moved.unshift(r); r.remove(); }
+    if (!moved.length) note.remove();
+    else {
+      moved.forEach(r => t2.appendChild(r));
+      note.firstChild.textContent = "Ещё " + moved.length + " — в продолжении таблицы на следующей странице";
+      const next = main.nextElementSibling && main.nextElementSibling.classList.contains("page") ? main.nextElementSibling : null;
+      if (next && next.dataset.part === "features") { const t = next.querySelector(".pg-t"); (t || next.firstChild).after(box); }
+      else { const pg = document.createElement("div"); pg.className = "page"; pg.dataset.part = "main"; pg.appendChild(box); main.after(pg); }
+    }
+  }
+  // 2) очень длинная биография: две колонки разной длины дают листы, заполненные наполовину, — текст идёт в одну колонку
+  const gear = sh.querySelector('.page[data-part="gear"]');
+  if (gear && H(gear) > PDF_BODY * 1.6) gear.querySelectorAll(":scope > .sh-2").forEach(x => x.classList.add("one-col"));
+  // 3) страница переливается на следующий лист совсем чуть-чуть — уплотняем её (отступы, межстрочный интервал)
+  sh.querySelectorAll(".page").forEach(pg => {
+    if (pg.querySelector(".cards-wrap")) return;
+    for (const lv of ["tight1", "tight2"]) {
+      const h = H(pg); const rest = h - Math.floor(h / PDF_BODY) * PDF_BODY;
+      if (h <= PDF_BODY || rest > PDF_BODY * 0.15) break;
+      pg.classList.add(lv);
+    }
+  });
 }
 function pdfFromJpegs(pages, title) {
   const enc = new TextEncoder(); const parts = []; let len = 0; const off = [];
@@ -4269,13 +4331,16 @@ function saveBlob(blob, name) {
 // Работает на видимом блоке шириной 190 мм (в PDF — скрытая копия листа, при печати — временно показанный блок).
 function layoutCards(wrap) {
   if (!wrap || wrap.dataset.laid) return;
+  // разделы идут подряд: новый раздел продолжает свободные места листа (без листов с 1–2 картами), подпись листа перечисляет разделы
+  let grid = null, count = 0, pageNo = 0;
   wrap.querySelectorAll(".pc-sec").forEach(sec => {
-    const cap = sec.dataset.cap || ""; let grid = null, count = 0, pageNo = 0;
+    const cap = sec.dataset.cap || "", who = sec.dataset.who || "";
     const newPage = () => {
       const pg = document.createElement("div"); pg.className = "page pc-page";
-      pg.innerHTML = `<div class="pc-cap"><span>${esc(cap)}</span><span>${++pageNo}</span></div><div class="pc-grid"></div>`;
+      pg.innerHTML = `<div class="pc-cap"><span><span class="pc-t">${esc(cap)}</span>${who ? " · " + esc(who) : ""}</span><span>${++pageNo}</span></div><div class="pc-grid"></div>`;
       wrap.insertBefore(pg, sec); grid = pg.lastChild; count = 0;
     };
+    if (grid && count < 9) { const s = grid.parentNode.querySelector(".pc-cap .pc-t"); if (cap && !s.textContent.split(" · ").includes(cap)) s.textContent += " · " + cap; }
     [...sec.querySelectorAll(".pc-src")].forEach(src => {
       const queue = normBlocks(src.querySelector(".pcard-b")); const cards = [];
       do {
@@ -4740,7 +4805,8 @@ function changeLevel(v) {
   const needHtml = need.length ? `<p style="margin-top:12px">После изменения <b>нужно будет выбрать</b> (отложенных подходящих вариантов нет):</p><ul class="chg-list">${need.map(i => `<li><b>${esc(i.title)}</b>${i.n != null ? ` — выбрано ${i.n} из ${i.max}` : ""}</li>`).join("")}</ul>` : "";
   const dropHtml = x => x.dropped && x.dropped.length ? ` <span class="muted">(удаляются окончательно как некорректные: ${x.dropped.map(r => esc(changeItemName(x.path, r))).join(", ")})</span>` : "";
   const apply = () => { pushUndo(JSON.stringify(CH)); CH = after; CH.updated = Date.now(); save(); render(); if (res.length) toast("Возвращены отложенные выборы: " + res.map(x => x.label).join(", ")); };
-  if (!rem.length && !need.length) return apply();
+  // повышение без потерь — сразу (новые выборы видны в списке «что выбрать»); окно — только когда что-то убирается или уровень понижается
+  if (!rem.length && (!need.length || v > CH.level)) return apply();
   askConfirm({ title: (v < CH.level ? "Понизить" : "Изменить") + " уровень до " + v + "?", yes: v < CH.level ? "Понизить уровень" : "Изменить уровень", no: "Оставить " + CH.level + "-й",
     html: (rem.length ? `<p>На ${v}-м уровне эти выборы недоступны. Они уберутся из листа, но <b>сохранятся</b> и вернутся, когда уровень снова повысится:</p><ul class="chg-list">${rem.map(x => `<li><b>${esc(x.label)}:</b> ${(x.stashed || x.removed).map(r => esc(changeItemName(x.path, r))).join(", ")}${dropHtml(x)}</li>`).join("")}</ul>` : "") + needHtml,
     onYes: apply });

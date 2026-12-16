@@ -122,7 +122,8 @@ function changeLevel(v) {
   const needHtml = need.length ? `<p style="margin-top:12px">После изменения <b>нужно будет выбрать</b> (отложенных подходящих вариантов нет):</p><ul class="chg-list">${need.map(i => `<li><b>${esc(i.title)}</b>${i.n != null ? ` — выбрано ${i.n} из ${i.max}` : ""}</li>`).join("")}</ul>` : "";
   const dropHtml = x => x.dropped && x.dropped.length ? ` <span class="muted">(удаляются окончательно как некорректные: ${x.dropped.map(r => esc(changeItemName(x.path, r))).join(", ")})</span>` : "";
   const apply = () => { pushUndo(JSON.stringify(CH)); CH = after; CH.updated = Date.now(); save(); render(); if (res.length) toast("Возвращены отложенные выборы: " + res.map(x => x.label).join(", ")); };
-  if (!rem.length && !need.length) return apply();
+  // повышение без потерь — сразу (новые выборы видны в списке «что выбрать»); окно — только когда что-то убирается или уровень понижается
+  if (!rem.length && (!need.length || v > CH.level)) return apply();
   askConfirm({ title: (v < CH.level ? "Понизить" : "Изменить") + " уровень до " + v + "?", yes: v < CH.level ? "Понизить уровень" : "Изменить уровень", no: "Оставить " + CH.level + "-й",
     html: (rem.length ? `<p>На ${v}-м уровне эти выборы недоступны. Они уберутся из листа, но <b>сохранятся</b> и вернутся, когда уровень снова повысится:</p><ul class="chg-list">${rem.map(x => `<li><b>${esc(x.label)}:</b> ${(x.stashed || x.removed).map(r => esc(changeItemName(x.path, r))).join(", ")}${dropHtml(x)}</li>`).join("")}</ul>` : "") + needHtml,
     onYes: apply });
