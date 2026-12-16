@@ -727,3 +727,15 @@ textarea.inp{min-height:90px;resize:vertical}
 .sh-name.long{font-size:1.55rem}.sh-name.vlong{font-size:1.2rem}
 .pdf-mode .sh-name.long{font-size:1.55rem}.pdf-mode .sh-name.vlong{font-size:1.2rem}
 .pdf-mode .sh-2.one-col{grid-template-columns:1fr}
+/* узкие телефоны (Firefox/Safari шире рисуют шрифты): плашки боя в 3 колонки, выбор варианта PDF не шире экрана */
+@media (max-width:420px){
+  .sh-combat{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stat-box{min-width:0}
+  .print-full{flex-wrap:wrap;max-width:100%}
+  .print-full select{max-width:100%;min-width:0}
+}
+@media (max-width:420px){
+  .sheet .sh-table{table-layout:fixed;width:100%}
+  .sheet .sh-table td,.sheet .sh-table th{overflow-wrap:anywhere;word-break:break-word}
+}
+.sh-cols>*,.sh-2>*,.sh-3>*{min-width:0} /* колонки листа не шире экрана (длинные слова в Firefox/Safari) */

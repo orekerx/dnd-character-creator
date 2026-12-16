@@ -76,6 +76,14 @@ function assignRolled(ch) {
   const order = Object.keys(arr).sort((a, b) => arr[b] - arr[a]); const vals = ch.rolls.map(r => r.total).sort((a, b) => b - a);
   ch.base = {}; order.forEach((a, i) => ch.base[a] = vals[i]);
 }
+// воззвания: берутся только те, чьи требования выполнены (уровень, другое воззвание, заговор) — иначе нормализация их отложит и выбор окажется недобран
+function fillInvocations(ch, n, options, prefer = []) {
+  const out = (ch.invocations || []).filter(x => options.includes(x) && invocationOk(ch, x, ch.invocations)).slice(0, n);
+  const order = [...autoPref(prefer).filter(p => options.includes(p)), ...shuffle(options.slice())];
+  for (let pass = 0; pass < 3 && out.length < n; pass++)
+    for (const v of order) { if (out.length >= n) break; const cap = invocationCap(ch, v); if (out.filter(x => x === v).length >= Math.min(cap, 1)) continue; if (invocationOk(ch, v, out)) out.push(v); }
+  return out;
+}
 function fillMulti(arr, n, options, prefer = []) {
   prefer = autoPref(prefer);
   const out = [...new Set((arr || []).filter(x => options.includes(x)))].slice(0, n);
@@ -101,7 +109,7 @@ function autoFeatures(ch, onlyMastery = false) {
     if (m.expertise) { const pr = skillProfs(ch).prof; const pref = { rogue: ["stealth", "sleightOfHand", "perception", "acrobatics"], bard: ["performance", "persuasion", "deception", "insight"], ranger: ["perception", "stealth", "survival"] }[c.id] || []; Object.keys(m.expertise).forEach(l => { if (L < +l) return; const taken = Object.entries(ch.expertise).filter(([k]) => k !== l).flatMap(([, v]) => v); ch.expertise[l] = fillMulti(ch.expertise[l], m.expertise[l], SKILL_IDS.filter(k => pr[k] && !taken.includes(k)), pref); }); }
     if (m.scholar && L >= m.scholar.level) { const pr = skillProfs(ch).prof; ch.expertise.scholar = fillMulti(ch.expertise.scholar, 1, m.scholar.skills.filter(k => pr[k]), ["arcana"]); }
     const ls = langSlots(ch); if (ls) ch.langExtra = fillMulti(ch.langExtra, ls, LANG_COMMON.filter(l => !ch.languages.includes(l)));
-    if (m.invocations) { const n = tableNum(c, L, m.invocations.col); const list = (DATA.special["warlock/invocations"] || []).filter(i => (i.level || 0) <= L).map(i => i.name); ch.invocations = fillMulti(ch.invocations, n, list, ["Мучительный взрыв", "Договор гримуара", "Мистическое копьё", "Договор клинка", "Маска многих лиц"]); }
+    if (m.invocations) { const n = tableNum(c, L, m.invocations.col); const list = (DATA.special["warlock/invocations"] || []).filter(i => (i.level || 0) <= L).map(i => i.name); ch.invocations = fillInvocations(ch, n, list, ["Мучительный взрыв", "Договор гримуара", "Мистическое копьё", "Договор клинка", "Маска многих лиц"]); }
     if (m.metamagic) { let n = 0; for (const l in m.metamagic) if (L >= +l) n += m.metamagic[l]; if (n) ch.metamagic = fillMulti(ch.metamagic, n, (DATA.special["sorcerer/metamagic"] || []).map(i => i.name), ["Ускоренное заклинание", "Неуловимое заклинание"]); }
     if (ch.subclassId === "battlemaster" && L >= 3) { const n = 3 + (L >= 7 ? 2 : 0) + (L >= 10 ? 2 : 0) + (L >= 15 ? 2 : 0); ch.maneuvers = fillMulti(ch.maneuvers, n, (DATA.special["fighter/maneuvers"] || []).map(i => i.name)); }
     // ASI
@@ -173,6 +181,8 @@ function autoSpells(ch) {
     const recC = DATA.spells.filter(s => (REC_SPELLS.cantrip[ci.list] || []).includes(s.en)).sort((a, b) => REC_SPELLS.cantrip[ci.list].indexOf(a.en) - REC_SPELLS.cantrip[ci.list].indexOf(b.en)).map(s => s.id);
     const cans = spellListFor(ci.list, 0, S).map(s => s.id).filter(id => !always.has(id));
     if (ci.cantrips) ch.cantrips = fillMulti(ch.cantrips, ci.cantrips, cans, recC);
+    // после заговоров могли стать доступны воззвания, требующие заговор с уроном — добираем недостающие
+    if (ch.classId === "warlock") { const c0 = IDX.cls.warlock, n = tableNum(c0, ch.level, "Таинственные воззвания"); if ((ch.invocations || []).length < n) ch.invocations = fillInvocations(ch, n, (DATA.special["warlock/invocations"] || []).filter(i => (i.level || 0) <= ch.level && S.includes(i.source || "PH24")).map(i => i.name)); }
     if (ci.maxLevel > 0) {
       const recS = (REC_SPELLS.spell[ci.list] || []); const list = spellListFor(ci.list, ci.maxLevel, S, 1).filter(s => ci.spellbook || !always.has(s.id));
       const recIds = list.filter(s => recS.includes(s.en)).sort((a, b) => recS.indexOf(a.en) - recS.indexOf(b.en)).map(s => s.id);

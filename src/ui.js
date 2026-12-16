@@ -199,7 +199,7 @@ function sideHtml() {
   const av = CH.details.portrait ? `style="background-image:url('${CH.details.portrait}')"` : "";
   const initial = CH.details.portrait ? "" : esc((CH.name || (c ? c.name : "?"))[0] || "?");
   return `<div class="sum">
-    <div class="mob-bar" data-act="side">${icon("user")} ${esc(CH.name || "Ваш персонаж")} · ${td.length ? `осталось ${td.length}` : "готов"} <span class="chev">${icon("chevU")}</span></div>
+    <div class="mob-bar" data-act="side">${icon("user")} ${esc(CH.name || "Ваш персонаж")} · ${td.length ? `осталось ${td.length}` : "заполнен"} <span class="chev">${icon("chevU")}</span></div>
     <div class="sum-head"><div class="avatar" ${av}>${initial}</div><div><div class="sum-name">${esc(CH.name || "Безымянный герой")}</div><div class="sum-sub">${sub || "Начните с выбора класса"}</div><div class="sum-sub muted">${CH.level}-й уровень</div></div></div>
     <div class="sum-stats">
       <div><div class="v">${c ? d.ac : "—"}</div><div class="l">КЗ</div></div>
@@ -208,8 +208,8 @@ function sideHtml() {
       <div><div class="v">${d.speed}</div><div class="l">Скор.</div></div>
     </div>
     <div class="sum-ab">${ABILITIES.map(a => `<div><div class="l">${a.short}</div><div class="v">${d.S[a.id] == null ? "—" : fmt(d.M[a.id])}</div><div class="s">${d.S[a.id] ?? ""}</div></div>`).join("")}</div>
-    <div class="sum-todo"><h4>${td.length ? `Осталось выбрать <span class="todo-total">${td.length}</span>` : "Готово"}</h4>
-      ${td.length ? groups.map(g => `<div class="todo-g ${g.s.id === STEP ? "cur" : ""}"><div class="todo-st" data-act="go" data-step="${g.s.id}">${g.s.title}</div>${g.items.map(t => `<div class="todo" data-act="need" data-step="${t.step}" data-k="${esc(t.key)}"><span>${esc(t.text)}</span>${t.max != null ? `<span class="todo-n">${t.n}/${t.max}</span>` : ""}</div>`).join("")}</div>`).join("") : `<div class="todo-ok">${icon("check")} Персонаж полностью готов!</div>`}
+    <div class="sum-todo"><h4>${td.length ? `Осталось выбрать <span class="todo-total">${td.length}</span>` : "Проверка"}</h4>
+      ${td.length ? groups.map(g => `<div class="todo-g ${g.s.id === STEP ? "cur" : ""}"><div class="todo-st" data-act="go" data-step="${g.s.id}">${g.s.title}</div>${g.items.map(t => `<div class="todo" data-act="need" data-step="${t.step}" data-k="${esc(t.key)}"><span>${esc(t.text)}</span>${t.max != null ? `<span class="todo-n">${t.n}/${t.max}</span>` : ""}</div>`).join("")}</div>`).join("") : `<div class="todo-ok">${icon("check")} Персонаж заполнен корректно</div>${(() => { const a = automationStatus(derive(CH)); const n = a ? a.manual.length : 0, w = n % 10 === 1 && n % 100 !== 11 ? "умение" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "умения" : "умений"; return a && !a.full ? `<div class="small muted" style="margin-top:4px">Автоматизация частичная${n ? ": " + n + " " + w + " вручную" : " (не сверено с первоисточником)"} — подробности на листе</div>` : ""; })()}`}
     </div>
     <div class="sum-foot">
       ${td.length ? `<button class="btn sm" data-act="autoall" title="Заполнить всё, что не выбрано">${icon("wand")} Доделать за меня</button>` : ""}

@@ -14,6 +14,11 @@ function rnd() {
 // ---------- механики подклассов, которые влияют на числа и выборы (D&D 2024, тексты next.dnd.su)
 // lv — уровень класса, с которого действует; всё сверено с текстом умения в данных сайта.
 const SUB_RULES = {
+  // постоянные эффекты подклассов PH24, найденные при описании умений подклассов (числа — из текста умения)
+  "war-domain": [{ lv: 17, resist: ["Дробящий", "Колющий", "Рубящий"], name: "Воплощение битвы" }],
+  "psi-warrior": [{ lv: 10, resist: ["Психический"], name: "Защищённый разум" }],
+  "warrior-of-shadow": [{ lv: 3, darkvision: 60, name: "Тёмные искусства" }],
+  "archfey": [{ lv: 10, condImm: ["Очарованный"], name: "Чарующая защита" }],
   "fey-wanderer": [
     { lv: 3, checkBonus: { ab: "cha", from: "wis", min: 1 }, name: "Потустороннее очарование" },
     { lv: 3, choice: { key: "glamourSkill", type: "skill", n: 1, from: ["deception", "performance", "persuasion"], label: "Потустороннее очарование: навык" } },

@@ -441,6 +441,7 @@ function derive(ch) {
   if (SR) Object.entries(SR.speeds || {}).forEach(([k, v]) => { if (!v) return; d.speeds[k] = (SR.speedsEqualWalk || []).includes(k) ? speed : v; });
   if (SR && d.speeds.fly && sp.id === "faerie" && d.acBest.armor && /medium|heavy/.test(d.acBest.armor.group)) { delete d.speeds.fly; spNotes.push("полёт недоступен в Среднем или Тяжёлом доспехе"); }
   if (ch.subclassId === "wild-heart" && L >= 6 && so.aspect === "0") d.speeds.swim = speed;
+  if (ch.subclassId === "sea" && ch.classId === "druid" && L >= 6) d.speeds.swim = speed; // Связь с водами
   if (ch.subclassId === "wild-heart" && L >= 6 && so.aspect === "1") d.speeds.climb = speed;
   if (ch.classId === "warlock" && (ch.invocations || []).includes("Дар глубин")) d.speeds.swim = speed;
   // чувства

@@ -94,6 +94,18 @@ async function sheetToPdf(mode = exportMode(), draft = false) {
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
     await prepareCards(box);
     pdfFitPages(sh);
+    // хвост страницы (< 15% листа) после нарезки — уплотняем эту страницу и режем заново (до 2 ступеней)
+    for (let k = 0; k < 2; k++) {
+      const sl = pdfSlices(box), top = box.getBoundingClientRect().top; let changed = false;
+      [...sh.querySelectorAll(".page")].forEach(pg => {
+        if (pg.querySelector(".cards-wrap") || pg.classList.contains("pc-page")) return;
+        const r = pg.getBoundingClientRect(), t = r.top - top, b = r.bottom - top;
+        const mine = sl.filter(([y0, y1]) => y0 >= t - 2 && y0 < b - 2);
+        const last = mine[mine.length - 1];
+        if (mine.length > 1 && last && last[1] - last[0] < PDF_BODY * 0.15) { const lv = pg.classList.contains("tight1") ? "tight2" : "tight1"; if (!pg.classList.contains(lv)) { pg.classList.add(lv); changed = true; } }
+      });
+      if (!changed) break;
+    }
     const slices = pdfSlices(box); const pages = []; const total = slices.length;
     if (!total) throw new Error("Пустой лист");
     for (let i = 0; i < total; i++) {
