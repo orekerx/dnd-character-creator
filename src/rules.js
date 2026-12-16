@@ -67,6 +67,7 @@ function subChoiceSpecs(ch) {
     return s;
   });
 }
+function subChoiceLabel(key) { for (const rs of Object.values(SUB_RULES)) for (const r of rs) if (r.choice && r.choice.key === key) return r.choice.label; return "Выбор подкласса"; }
 function subOpt(ch) { return ch.subOpt || (ch.subOpt = {}); }
 
 // группы заклинаний подкласса (у Круга земли — 4 таблицы по типам местности)
@@ -147,7 +148,7 @@ function choiceLimits(ch) {
     add({ path: "prepared", max: Math.min(ci.prepared, ch.spells.filter(spellOk(ci.list, 1, ci.maxLevel)).length || ci.prepared), hardMax: ci.prepared, step: "spells", key: "prepared", label: "Подготовленные заклинания", ok: id => inBook(id) && spellOk(ci.list, 1, ci.maxLevel)(id) });
   } else {
     add({ path: "spells", max: ci && ci.maxLevel > 0 ? ci.prepared : 0, step: "spells", key: "spells", label: "Подготовленные заклинания", ok: ci ? spellOk(ci.list, 1, ci.maxLevel) : () => false });
-    add({ path: "prepared", max: 0, step: "spells", key: "spells", label: "Подготовленные заклинания", ok: () => false, silent: true });
+    add({ path: "prepared", max: 0, step: "spells", key: "spells", label: "Подготовленные заклинания", ok: () => false, discard: true, quiet: true });
   }
   // выборы подкласса (навык Странника фей, местность Круга земли…)
   const specs = subChoiceSpecs(ch); const known = new Set(specs.map(s => s.key));
@@ -155,7 +156,7 @@ function choiceLimits(ch) {
     if (s.type === "single") return; // одиночный — проверяется в validate
     add({ path: "subOpt." + s.key, max: s.n, step: "features", key: "sub:" + s.key, label: s.label, ok: v => s.options.includes(v) });
   });
-  Object.keys(ch.subOpt || {}).forEach(k => { if (!known.has(k) && Array.isArray(ch.subOpt[k])) add({ path: "subOpt." + k, max: 0, step: "features", key: "sub:" + k, label: "Выбор подкласса", ok: () => false, silent: true }); });
+  Object.keys(ch.subOpt || {}).forEach(k => { if (!known.has(k) && Array.isArray(ch.subOpt[k])) add({ path: "subOpt." + k, max: 0, step: "features", key: "sub:" + k, label: subChoiceLabel(k), ok: () => false }); });
   return out;
 }
 
@@ -169,42 +170,66 @@ function masteryWeapons(ch) {
 }
 
 // ---------- нормализация: убрать недопустимое и лишнее, отложить это в ch.stash, вернуть отложенное, когда снова можно
-// opts.restore — возвращать отложенные выборы (при повышении уровня, возврате класса и т. п.)
-// Возвращает список изменений [{label, removed:[...], restored:[...]}].
+// Четыре разных механизма (раньше смешивались в одном флаге silent):
+//   quiet   — не показывать изменение пользователю;
+//   disable — выбор сейчас недоступен (ok(v) = false или превышен лимит) → значение ОТКЛАДЫВАЕТСЯ в ch.stash;
+//   stash   — отложенное возвращается при opts.restore, когда снова допустимо и есть место;
+//   discard — значение некорректно навсегда (нет в данных, дубль, поле не используется классом) → удаляется без сохранения.
+// Зависимости разрешаются по порядку: владения навыками → выборы подкласса → экспертность → … → книга → подготовленные.
+// После каждого изменения лимиты пересчитываются, поэтому лимит подготовленных считается по уже восстановленной книге.
+function normOrder(p) {
+  if (p === "languages") return 0; if (p === "classSkills") return 1; if (p.startsWith("subOpt.")) return 2;
+  if (p.startsWith("expertise.")) return 3; if (p === "langExtra") return 4; if (p === "cantrips" || p === "altCantrips") return 6;
+  if (p === "spells") return 7; if (p === "prepared") return 8; return 5;
+}
 function normalize(ch, opts = {}) {
   const changes = []; const cid = ch.classId || "_";
   ch.stash = ch.stash || {}; const st = ch.stash[cid] || (ch.stash[cid] = {});
-  const limits = choiceLimits(ch);
-  for (const lim of limits) {
-    const cur = (getPath(ch, lim.path) || []).slice(); const seen = new Set(); const keep = []; const removed = [];
-    for (const v of cur) { const k = String(v); if (seen.has(k) || !lim.ok(v) || keep.length >= (lim.hardMax ?? lim.max)) { if (!seen.has(k)) removed.push(v); } else keep.push(v); seen.add(k); }
+  const same = (a, b) => String(a) === String(b);
+  const done = new Set(); let limits = choiceLimits(ch);
+  for (;;) {
+    const lim = limits.filter(l => !done.has(l.path)).sort((a, b) => normOrder(a.path) - normOrder(b.path))[0];
+    if (!lim) break; done.add(lim.path);
+    const exists = lim.exists || (() => true);
+    const cap = lim.hardMax ?? lim.max;
+    const cur = (getPath(ch, lim.path) || []).slice(); const keep = [], stashed = [], dropped = [];
+    for (const v of cur) {
+      if (keep.some(x => same(x, v)) || stashed.some(x => same(x, v))) { dropped.push(v); continue; } // дубль
+      if (lim.discard || !exists(v)) { dropped.push(v); continue; }
+      if (!lim.ok(v) || keep.length >= cap) stashed.push(v); else keep.push(v);
+    }
     const restored = [];
-    if (opts.restore && st[lim.path] && keep.length < lim.max) {
-      for (const v of st[lim.path]) { if (keep.length >= lim.max) break; if (!keep.some(x => String(x) === String(v)) && lim.ok(v)) { keep.push(v); restored.push(v); } }
+    if (opts.restore && st[lim.path] && !lim.discard && keep.length < lim.max) {
+      for (const v of st[lim.path]) { if (keep.length >= lim.max) break; if (exists(v) && lim.ok(v) && !keep.some(x => same(x, v))) { keep.push(v); restored.push(v); } }
     }
-    if (removed.length || restored.length) {
+    const old = st[lim.path] || [];
+    const nextStash = [...stashed, ...old.filter(v => exists(v) && !restored.some(x => same(x, v)) && !keep.some(x => same(x, v)) && !stashed.some(x => same(x, v)))];
+    const stashChanged = nextStash.length !== old.length || nextStash.some((v, i) => !same(v, old[i]));
+    if (lim.discard) delete st[lim.path]; else if (nextStash.length) st[lim.path] = nextStash; else delete st[lim.path];
+    if (stashed.length || dropped.length || restored.length) {
       setPath(ch, lim.path, keep);
-      const rest = (st[lim.path] || []).filter(v => !restored.some(x => String(x) === String(v)) && !keep.some(x => String(x) === String(v)));
-      const stashed = removed.filter(v => !lim.silent);
-      st[lim.path] = [...stashed, ...rest.filter(v => !stashed.some(x => String(x) === String(v)))];
-      if (!st[lim.path].length) delete st[lim.path];
-      if (!lim.silent || restored.length) changes.push({ path: lim.path, label: lim.label, removed, restored });
-    }
+      if (!lim.quiet || restored.length) changes.push({ path: lim.path, label: lim.label, removed: [...stashed, ...dropped], stashed, dropped, restored });
+      limits = choiceLimits(ch); // зависимые лимиты пересчитываются по новому состоянию
+    } else if (stashChanged) limits = choiceLimits(ch);
   }
   // боевой стиль: недоступен до нужного уровня — откладываем
   const c = IDX.cls[ch.classId];
   if (c && c.meta.style) {
-    if (ch.style && ch.level < c.meta.style.level) { st.style = ch.style; changes.push({ path: "style", label: "Боевой стиль", removed: [ch.style], restored: [] }); ch.style = null; }
-    else if (!ch.style && opts.restore && st.style && ch.level >= c.meta.style.level) { ch.style = st.style; delete st.style; changes.push({ path: "style", label: "Боевой стиль", removed: [], restored: [ch.style] }); }
+    if (ch.style && ch.level < c.meta.style.level) { st.style = ch.style; changes.push({ path: "style", label: "Боевой стиль", removed: [ch.style], stashed: [ch.style], dropped: [], restored: [] }); ch.style = null; }
+    else if (!ch.style && opts.restore && st.style && ch.level >= c.meta.style.level) { ch.style = st.style; delete st.style; changes.push({ path: "style", label: "Боевой стиль", removed: [], stashed: [], dropped: [], restored: [ch.style] }); }
   }
   if (!Object.keys(st).length) delete ch.stash[cid];
+  if (!Object.keys(ch.stash).length) delete ch.stash;
   return changes;
 }
 // что изменится, если применить fn к персонажу (для подтверждения перед сменой уровня/класса)
 function previewChange(ch, fn) {
   const tmp = JSON.parse(JSON.stringify(ch)); fn(tmp);
   const ch2 = normalize(tmp, { restore: true });
-  return { after: tmp, changes: ch2 };
+  // что после изменения придётся выбрать заново (нечего вернуть из отложенного) — показывается ДО подтверждения
+  const was = new Set(validate(ch).filter(i => i.sev === "error").map(i => i.key + "|" + i.kind));
+  const need = validate(tmp).filter(i => i.sev === "error" && i.kind === "missing" && !was.has(i.key + "|missing"));
+  return { after: tmp, changes: ch2, need };
 }
 function changeItemName(path, v) {
   if (/spells|cantrips|prepared|altCantrips/.test(path)) return (IDX.spell[v] || {}).name || v;
@@ -254,7 +279,7 @@ function validate(ch) {
   }
   // языки и списки с лимитами
   choiceLimits(ch).forEach(lim => {
-    if (lim.silent && !(getPath(ch, lim.path) || []).length) return;
+    if (!lim.max && !(getPath(ch, lim.path) || []).length) return;
     const arr = getPath(ch, lim.path) || []; const bad = arr.filter(v => !lim.ok(v)); const dup = arr.length - new Set(arr.map(String)).size;
     const max = lim.hardMax ?? lim.max;
     if (bad.length) push("error", { kind: "invalid", step: lim.step, key: lim.key, title: lim.label + ": недоступный выбор", reason: "Сейчас это выбрать нельзя (уровень, класс, книги или условия)", cur: bad.map(v => changeItemName(lim.path, v)).join(", "), allowed: lim.max ? "до " + lim.max : "ничего", fix: "trim", n: arr.length, max: lim.max });

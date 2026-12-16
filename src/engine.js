@@ -172,9 +172,9 @@ function toolOptions(from) {
 function uid() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); }
 function newChar() {
   return {
-    v: 1, id: uid(), created: Date.now(), updated: Date.now(),
+    v: 2, id: uid(), created: Date.now(), updated: Date.now(),
     name: "", level: 1,
-    classId: null, subclassId: null,
+    classId: null, subclassId: null, subOpt: {},
     bgId: null, bgMode: "21", bgPlus2: null, bgPlus1: null,
     speciesId: null, sp: {}, // variant, size, spAbility, skill_*, ancestry, originFeat
     languages: [],
